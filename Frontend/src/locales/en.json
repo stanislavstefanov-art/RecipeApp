@@ -31,7 +31,12 @@
     "import": "Import",
     "critique": "Critique",
     "scale": "Scale",
-    "review": "Review"
+    "review": "Review",
+    "installBanner": {
+      "message": "Install RecipesApp for quick access",
+      "install": "Install",
+      "dismiss": "Not now"
+    }
   },
   "recipes": {
     "title": "Recipes",

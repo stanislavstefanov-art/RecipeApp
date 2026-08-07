@@ -31,7 +31,12 @@
     "import": "Импортирай",
     "critique": "Критика",
     "scale": "Промени порциите",
-    "review": "Преглед"
+    "review": "Преглед",
+    "installBanner": {
+      "message": "Инсталирай RecipesApp за бърз достъп",
+      "install": "Инсталирай",
+      "dismiss": "Не сега"
+    }
   },
   "recipes": {
     "title": "Рецепти",
