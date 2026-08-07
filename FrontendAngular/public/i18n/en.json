@@ -36,7 +36,12 @@
     "scale": "Scale",
     "review": "Review",
     "clearAllData": "Clear all data",
-    "confirmClearAllData": "This will permanently delete all your recipes, persons, households, meal plans, shopping lists, and expenses. This cannot be undone. Are you sure?"
+    "confirmClearAllData": "This will permanently delete all your recipes, persons, households, meal plans, shopping lists, and expenses. This cannot be undone. Are you sure?",
+    "installBanner": {
+      "message": "Install RecipesApp for quick access",
+      "install": "Install",
+      "dismiss": "Not now"
+    }
   },
   "recipes": {
     "title": "Recipes",
