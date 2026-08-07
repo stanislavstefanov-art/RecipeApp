@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, APP_INITIALIZER, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideTranslateService, provideTranslateLoader } from '@ngx-translate/core';
@@ -7,6 +7,7 @@ import { provideServiceWorker } from '@angular/service-worker';
 
 import { routes } from './app.routes';
 import { authInterceptor } from './core/auth.interceptor';
+import { initInstallPrompt } from './core/install-prompt.store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,5 +24,6 @@ export const appConfig: ApplicationConfig = {
       enabled: true,
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    { provide: APP_INITIALIZER, useValue: initInstallPrompt, multi: true },
   ]
 };
