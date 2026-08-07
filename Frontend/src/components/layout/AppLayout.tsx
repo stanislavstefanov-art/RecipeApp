@@ -4,6 +4,7 @@ import { useUiStore } from "../../stores/uiStore";
 import { ToastViewport } from "../ui/ToastViewport";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { UserMenu } from "../../features/auth/components/UserMenu";
+import { InstallBanner } from "../ui/InstallBanner";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive
@@ -103,6 +104,7 @@ export function AppLayout() {
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
+      <InstallBanner />
     </div>
   );
 }
