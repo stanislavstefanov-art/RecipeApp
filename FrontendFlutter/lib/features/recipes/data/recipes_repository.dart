@@ -26,8 +26,18 @@ class RecipesRepository {
 
   final AppDatabase _db;
 
+  /// Fires on the first read and whenever any recipe table changes. Watching only `recipes` would miss edits that
+  /// touch just a child table (adding an ingredient or step, rating), so the screens would not refresh.
+  Stream<void> _anyRecipeDataChange() => _db.customSelect('SELECT 1', readsFrom: {
+        _db.recipes,
+        _db.recipeIngredients,
+        _db.recipeSteps,
+        _db.recipeRatings,
+      }).watch();
+
   /// All recipes, name-sorted in Dart (SQLite NOCASE only folds ASCII; names are often Cyrillic).
-  Stream<List<RecipeListItem>> watchAll() => _db.select(_db.recipes).watch().asyncMap((rows) async {
+  Stream<List<RecipeListItem>> watchAll() => _anyRecipeDataChange().asyncMap((_) async {
+        final rows = await _db.select(_db.recipes).get();
         final ingredients = await (_db.select(_db.recipeIngredients)
               ..orderBy([(i) => OrderingTerm(expression: i.position)]))
             .get();
@@ -42,8 +52,8 @@ class RecipesRepository {
         return items;
       });
 
-  Stream<RecipeDetail?> watchDetail(String id) =>
-      (_db.select(_db.recipes)..where((r) => r.id.equals(id))).watchSingleOrNull().asyncMap((row) async {
+  Stream<RecipeDetail?> watchDetail(String id) => _anyRecipeDataChange().asyncMap((_) async {
+        final row = await (_db.select(_db.recipes)..where((r) => r.id.equals(id))).getSingleOrNull();
         if (row == null) return null;
         final ingredients = await (_db.select(_db.recipeIngredients)
               ..where((i) => i.recipeId.equals(id))
@@ -59,7 +69,6 @@ class RecipesRepository {
             .get();
         return RecipeDetail(recipe: row, ingredients: ingredients, steps: steps, ratings: ratings);
       });
-
   Future<Set<String>> allIds() async {
     final query = _db.selectOnly(_db.recipes)..addColumns([_db.recipes.id]);
     return {for (final row in await query.get()) row.read(_db.recipes.id)!};

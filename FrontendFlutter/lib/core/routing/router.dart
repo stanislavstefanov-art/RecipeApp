@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
+import '../../features/conflicts/screens/conflicts_screen.dart';
+import '../../features/recipes/screens/new_recipe_screen.dart';
 import '../../features/recipes/screens/recipe_detail_screen.dart';
 import '../../features/recipes/screens/recipe_list_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
@@ -33,9 +35,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/recipes',
             builder: (_, _) => const RecipeListScreen(),
             routes: [
+              GoRoute(path: 'new', builder: (_, _) => const NewRecipeScreen()),
               GoRoute(path: ':id', builder: (_, state) => RecipeDetailScreen(recipeId: state.pathParameters['id']!)),
             ],
           ),
+          GoRoute(path: '/conflicts', builder: (_, _) => const ConflictsScreen()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
         ],
       ),

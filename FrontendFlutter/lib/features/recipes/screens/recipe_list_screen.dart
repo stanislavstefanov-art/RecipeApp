@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/sync/outbox/outbox_command.dart';
 import '../../../core/sync/sync_ports.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
@@ -28,6 +29,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     final l10n = AppLocalizations.of(context);
     final recipes = ref.watch(recipeListProvider);
     final sync = ref.watch(syncControllerProvider).value;
+    final states = ref.watch(recipeOutboxStatesProvider).value ?? const <String, RecipeOutboxState>{};
 
     return Scaffold(
       appBar: AppBar(
@@ -39,6 +41,12 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
             onPressed: () => context.go('/settings'),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        key: const Key('new-recipe-fab'),
+        tooltip: l10n.newRecipeTitle,
+        onPressed: () => context.go('/recipes/new'),
+        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
@@ -62,7 +70,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
               child: recipes.when(
                 loading: () => const _Centered(child: CircularProgressIndicator()),
                 error: (_, _) => _Centered(child: Text(l10n.errorsUnknown)),
-                data: (items) => _body(context, l10n, items, sync),
+                data: (items) => _body(context, l10n, items, sync, states),
               ),
             ),
           ),
@@ -71,7 +79,13 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     );
   }
 
-  Widget _body(BuildContext context, AppLocalizations l10n, List<RecipeListItem> items, SyncStatus? sync) {
+  Widget _body(
+    BuildContext context,
+    AppLocalizations l10n,
+    List<RecipeListItem> items,
+    SyncStatus? sync,
+    Map<String, RecipeOutboxState> states,
+  ) {
     if (items.isEmpty) {
       final meta = sync?.meta;
       final neverSynced = meta?.lastSuccessAt == null;
@@ -114,6 +128,17 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
             l10n.enumsRecipeOrigin('v${r.origin}'),
             if (r.averageStars != null) '★ ${r.averageStars!.toStringAsFixed(1)} (${r.ratingCount})',
           ].join(' · ')),
+          trailing: switch (states[r.id]) {
+            RecipeOutboxState.waiting => Tooltip(
+                message: l10n.recipeWaiting,
+                child: const Icon(Icons.cloud_upload_outlined, key: Key('badge-waiting')),
+              ),
+            RecipeOutboxState.needsAttention => Tooltip(
+                message: l10n.recipeNeedsAttention,
+                child: Icon(Icons.warning_amber, key: const Key('badge-attention'), color: Theme.of(context).colorScheme.error),
+              ),
+            null => null,
+          },
           onTap: () => context.go('/recipes/${r.id}'),
         );
       },

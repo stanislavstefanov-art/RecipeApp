@@ -19,9 +19,21 @@
   "validationRequired": "This field is required.",
   "validationEmail": "Please enter a valid email address.",
   "validationMinLength": "Minimum length is {min} characters.",
-  "@validationMinLength": { "placeholders": { "min": { "type": "int" } } },
+  "@validationMinLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "validationMaxLength": "Maximum length is {max} characters.",
-  "@validationMaxLength": { "placeholders": { "max": { "type": "int" } } },
+  "@validationMaxLength": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "validationPasswordLetter": "Password must contain at least one letter.",
   "validationPasswordDigit": "Password must contain at least one digit.",
   "recipesTitle": "Recipes",
@@ -44,17 +56,53 @@
   "ratingsYourRating": "Your rating",
   "ratingsNoRatings": "No ratings yet.",
   "ratingsCount": "{count, plural, =0{No ratings} =1{1 rating} other{{count} ratings}}",
-  "@ratingsCount": { "placeholders": { "count": { "type": "int" } } },
+  "@ratingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "enumsMealType": "{value, select, v1{Breakfast} v2{Lunch} v3{Dinner} v4{Snack} other{—}}",
-  "@enumsMealType": { "placeholders": { "value": { "type": "String" } } },
+  "@enumsMealType": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "enumsSeason": "{value, select, v0{All Year} v1{Spring} v2{Summer} v3{Autumn} v4{Winter} other{—}}",
-  "@enumsSeason": { "placeholders": { "value": { "type": "String" } } },
+  "@enumsSeason": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "enumsRecipeType": "{value, select, v1{Main dish} v2{Salad} v3{Appetizer} other{—}}",
-  "@enumsRecipeType": { "placeholders": { "value": { "type": "String" } } },
+  "@enumsRecipeType": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "enumsRecipeOrigin": "{value, select, v1{Home} v2{Borrowed} v3{Bought} other{—}}",
-  "@enumsRecipeOrigin": { "placeholders": { "value": { "type": "String" } } },
+  "@enumsRecipeOrigin": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "enumsDifficulty": "{value, select, v1{Easy} v2{Medium} v3{Hard} other{—}}",
-  "@enumsDifficulty": { "placeholders": { "value": { "type": "String" } } },
+  "@enumsDifficulty": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "errorsRecipeNotFound": "Recipe not found.",
   "errorsAuthRequired": "Please log in to continue.",
   "errorsInvalidCredentials": "Wrong email or password.",
@@ -71,7 +119,13 @@
   "settingsLanguageEn": "English",
   "settingsPullInterval": "Check for changes every",
   "settingsHours": "{count, plural, =1{1 hour} other{{count} hours}}",
-  "@settingsHours": { "placeholders": { "count": { "type": "int" } } },
+  "@settingsHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsSync": "Sync",
   "settingsSyncNow": "Sync now",
   "syncNever": "Not synced yet",
@@ -80,9 +134,93 @@
   "syncSignInNeeded": "Sign in again to sync",
   "syncSignInAction": "Sign in",
   "syncMinutesAgo": "{count, plural, =0{Synced just now} =1{Synced 1 min ago} other{Synced {count} min ago}}",
-  "@syncMinutesAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@syncMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "syncHoursAgo": "{count, plural, =1{Synced 1 h ago} other{Synced {count} h ago}}",
-  "@syncHoursAgo": { "placeholders": { "count": { "type": "int" } } },
+  "@syncHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "syncDaysAgo": "{count, plural, =1{Synced 1 day ago} other{Synced {count} days ago}}",
-  "@syncDaysAgo": { "placeholders": { "count": { "type": "int" } } }
+  "@syncDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonNotSet": "Not set",
+  "newRecipeTitle": "New recipe",
+  "newRecipeName": "Recipe name",
+  "newRecipeCreate": "Create",
+  "newRecipeNeedsSync": "Sync once so the app knows your household, then try again.",
+  "editRename": "Rename",
+  "editAddIngredient": "Add ingredient",
+  "editEditIngredient": "Edit ingredient",
+  "editIngredientName": "Name",
+  "editQuantity": "Quantity",
+  "editUnit": "Unit",
+  "editAddStep": "Add step",
+  "editEditStep": "Edit step",
+  "editInstruction": "Instruction",
+  "editMoveUp": "Move up",
+  "editMoveDown": "Move down",
+  "editRate": "Tap a star to rate",
+  "validationNumber": "Enter a number greater than zero.",
+  "syncChangesWaiting": "{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}",
+  "@syncChangesWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNeedsAttention": "{count, plural, =1{1 change needs your attention} other{{count} changes need your attention}}",
+  "@syncNeedsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncReview": "Review",
+  "recipeWaiting": "Waiting to sync",
+  "recipeNeedsAttention": "Needs attention",
+  "conflictsTitle": "Changes needing attention",
+  "conflictsEmpty": "Nothing needs your attention.",
+  "conflictsRecipe": "Recipe: {name}",
+  "@conflictsRecipe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictsYourChange": "Your change",
+  "conflictsServerNow": "On the server now",
+  "conflictsKeepMine": "Keep mine",
+  "conflictsKeepServer": "Keep server",
+  "conflictsDiscard": "Discard",
+  "conflictsNeedsConnection": "Connect to the internet to resolve this.",
+  "conflictKindConflict": "Someone else changed this too",
+  "conflictKindRejected": "The server did not accept this",
+  "conflictKindStale": "Not confirmed for 30 days",
+  "commandLabel": "{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}",
+  "@commandLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -321,4 +321,157 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonNotSet => 'Not set';
+
+  @override
+  String get newRecipeTitle => 'New recipe';
+
+  @override
+  String get newRecipeName => 'Recipe name';
+
+  @override
+  String get newRecipeCreate => 'Create';
+
+  @override
+  String get newRecipeNeedsSync =>
+      'Sync once so the app knows your household, then try again.';
+
+  @override
+  String get editRename => 'Rename';
+
+  @override
+  String get editAddIngredient => 'Add ingredient';
+
+  @override
+  String get editEditIngredient => 'Edit ingredient';
+
+  @override
+  String get editIngredientName => 'Name';
+
+  @override
+  String get editQuantity => 'Quantity';
+
+  @override
+  String get editUnit => 'Unit';
+
+  @override
+  String get editAddStep => 'Add step';
+
+  @override
+  String get editEditStep => 'Edit step';
+
+  @override
+  String get editInstruction => 'Instruction';
+
+  @override
+  String get editMoveUp => 'Move up';
+
+  @override
+  String get editMoveDown => 'Move down';
+
+  @override
+  String get editRate => 'Tap a star to rate';
+
+  @override
+  String get validationNumber => 'Enter a number greater than zero.';
+
+  @override
+  String syncChangesWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting to sync',
+      one: '1 change waiting to sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes need your attention',
+      one: '1 change needs your attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncReview => 'Review';
+
+  @override
+  String get recipeWaiting => 'Waiting to sync';
+
+  @override
+  String get recipeNeedsAttention => 'Needs attention';
+
+  @override
+  String get conflictsTitle => 'Changes needing attention';
+
+  @override
+  String get conflictsEmpty => 'Nothing needs your attention.';
+
+  @override
+  String conflictsRecipe(String name) {
+    return 'Recipe: $name';
+  }
+
+  @override
+  String get conflictsYourChange => 'Your change';
+
+  @override
+  String get conflictsServerNow => 'On the server now';
+
+  @override
+  String get conflictsKeepMine => 'Keep mine';
+
+  @override
+  String get conflictsKeepServer => 'Keep server';
+
+  @override
+  String get conflictsDiscard => 'Discard';
+
+  @override
+  String get conflictsNeedsConnection =>
+      'Connect to the internet to resolve this.';
+
+  @override
+  String get conflictKindConflict => 'Someone else changed this too';
+
+  @override
+  String get conflictKindRejected => 'The server did not accept this';
+
+  @override
+  String get conflictKindStale => 'Not confirmed for 30 days';
+
+  @override
+  String commandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'createRecipe': 'New recipe',
+      'rename': 'Rename',
+      'setType': 'Type',
+      'setOrigin': 'Origin',
+      'setDifficulty': 'Difficulty',
+      'setMealsPerCook': 'Meals per cook',
+      'setSeasonality': 'Seasonality',
+      'setSuitableMealTypes': 'Suitable for',
+      'addIngredient': 'Add ingredient',
+      'updateIngredient': 'Change ingredient',
+      'addStep': 'Add step',
+      'updateStep': 'Change step',
+      'moveStep': 'Move step',
+      'rate': 'Rating',
+      'other': 'Change',
+    });
+    return '$_temp0';
+  }
 }
