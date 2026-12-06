@@ -134,6 +134,17 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -170,6 +181,7 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
     appropriateForMealTypes,
     seasonality,
     myRatingStars,
+    householdId,
     updatedAt,
     version,
   ];
@@ -291,6 +303,15 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
         ),
       );
     }
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -364,6 +385,10 @@ class $RecipesTable extends Recipes with TableInfo<$RecipesTable, RecipeRow> {
         DriftSqlType.int,
         data['${effectivePrefix}my_rating_stars'],
       ),
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -396,6 +421,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
   final String appropriateForMealTypes;
   final int seasonality;
   final int? myRatingStars;
+  final String? householdId;
   final DateTime updatedAt;
   final int version;
   const RecipeRow({
@@ -411,6 +437,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     required this.appropriateForMealTypes,
     required this.seasonality,
     this.myRatingStars,
+    this.householdId,
     required this.updatedAt,
     required this.version,
   });
@@ -439,6 +466,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     if (!nullToAbsent || myRatingStars != null) {
       map['my_rating_stars'] = Variable<int>(myRatingStars);
     }
+    if (!nullToAbsent || householdId != null) {
+      map['household_id'] = Variable<String>(householdId);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['version'] = Variable<int>(version);
     return map;
@@ -466,6 +496,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
       myRatingStars: myRatingStars == null && nullToAbsent
           ? const Value.absent()
           : Value(myRatingStars),
+      householdId: householdId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(householdId),
       updatedAt: Value(updatedAt),
       version: Value(version),
     );
@@ -491,6 +524,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
       ),
       seasonality: serializer.fromJson<int>(json['seasonality']),
       myRatingStars: serializer.fromJson<int?>(json['myRatingStars']),
+      householdId: serializer.fromJson<String?>(json['householdId']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       version: serializer.fromJson<int>(json['version']),
     );
@@ -513,6 +547,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
       ),
       'seasonality': serializer.toJson<int>(seasonality),
       'myRatingStars': serializer.toJson<int?>(myRatingStars),
+      'householdId': serializer.toJson<String?>(householdId),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'version': serializer.toJson<int>(version),
     };
@@ -531,6 +566,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     String? appropriateForMealTypes,
     int? seasonality,
     Value<int?> myRatingStars = const Value.absent(),
+    Value<String?> householdId = const Value.absent(),
     DateTime? updatedAt,
     int? version,
   }) => RecipeRow(
@@ -551,6 +587,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     myRatingStars: myRatingStars.present
         ? myRatingStars.value
         : this.myRatingStars,
+    householdId: householdId.present ? householdId.value : this.householdId,
     updatedAt: updatedAt ?? this.updatedAt,
     version: version ?? this.version,
   );
@@ -584,6 +621,9 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
       myRatingStars: data.myRatingStars.present
           ? data.myRatingStars.value
           : this.myRatingStars,
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       version: data.version.present ? data.version.value : this.version,
     );
@@ -604,6 +644,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
           ..write('appropriateForMealTypes: $appropriateForMealTypes, ')
           ..write('seasonality: $seasonality, ')
           ..write('myRatingStars: $myRatingStars, ')
+          ..write('householdId: $householdId, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('version: $version')
           ..write(')'))
@@ -624,6 +665,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
     appropriateForMealTypes,
     seasonality,
     myRatingStars,
+    householdId,
     updatedAt,
     version,
   );
@@ -643,6 +685,7 @@ class RecipeRow extends DataClass implements Insertable<RecipeRow> {
           other.appropriateForMealTypes == this.appropriateForMealTypes &&
           other.seasonality == this.seasonality &&
           other.myRatingStars == this.myRatingStars &&
+          other.householdId == this.householdId &&
           other.updatedAt == this.updatedAt &&
           other.version == this.version);
 }
@@ -660,6 +703,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
   final Value<String> appropriateForMealTypes;
   final Value<int> seasonality;
   final Value<int?> myRatingStars;
+  final Value<String?> householdId;
   final Value<DateTime> updatedAt;
   final Value<int> version;
   final Value<int> rowid;
@@ -676,6 +720,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     this.appropriateForMealTypes = const Value.absent(),
     this.seasonality = const Value.absent(),
     this.myRatingStars = const Value.absent(),
+    this.householdId = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.version = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -693,6 +738,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     required String appropriateForMealTypes,
     required int seasonality,
     this.myRatingStars = const Value.absent(),
+    this.householdId = const Value.absent(),
     required DateTime updatedAt,
     required int version,
     this.rowid = const Value.absent(),
@@ -719,6 +765,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     Expression<String>? appropriateForMealTypes,
     Expression<int>? seasonality,
     Expression<int>? myRatingStars,
+    Expression<String>? householdId,
     Expression<DateTime>? updatedAt,
     Expression<int>? version,
     Expression<int>? rowid,
@@ -737,6 +784,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
         'appropriate_for_meal_types': appropriateForMealTypes,
       if (seasonality != null) 'seasonality': seasonality,
       if (myRatingStars != null) 'my_rating_stars': myRatingStars,
+      if (householdId != null) 'household_id': householdId,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (version != null) 'version': version,
       if (rowid != null) 'rowid': rowid,
@@ -756,6 +804,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     Value<String>? appropriateForMealTypes,
     Value<int>? seasonality,
     Value<int?>? myRatingStars,
+    Value<String?>? householdId,
     Value<DateTime>? updatedAt,
     Value<int>? version,
     Value<int>? rowid,
@@ -774,6 +823,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
           appropriateForMealTypes ?? this.appropriateForMealTypes,
       seasonality: seasonality ?? this.seasonality,
       myRatingStars: myRatingStars ?? this.myRatingStars,
+      householdId: householdId ?? this.householdId,
       updatedAt: updatedAt ?? this.updatedAt,
       version: version ?? this.version,
       rowid: rowid ?? this.rowid,
@@ -821,6 +871,9 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
     if (myRatingStars.present) {
       map['my_rating_stars'] = Variable<int>(myRatingStars.value);
     }
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -848,6 +901,7 @@ class RecipesCompanion extends UpdateCompanion<RecipeRow> {
           ..write('appropriateForMealTypes: $appropriateForMealTypes, ')
           ..write('seasonality: $seasonality, ')
           ..write('myRatingStars: $myRatingStars, ')
+          ..write('householdId: $householdId, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('version: $version, ')
           ..write('rowid: $rowid')
@@ -2200,6 +2254,729 @@ class SyncStatesCompanion extends UpdateCompanion<SyncStateRow> {
   }
 }
 
+class $OutboxCommandsTable extends OutboxCommands
+    with TableInfo<$OutboxCommandsTable, OutboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OutboxCommandsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recipeIdMeta = const VerificationMeta(
+    'recipeId',
+  );
+  @override
+  late final GeneratedColumn<String> recipeId = GeneratedColumn<String>(
+    'recipe_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetIdMeta = const VerificationMeta(
+    'targetId',
+  );
+  @override
+  late final GeneratedColumn<String> targetId = GeneratedColumn<String>(
+    'target_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _errorCodeMeta = const VerificationMeta(
+    'errorCode',
+  );
+  @override
+  late final GeneratedColumn<String> errorCode = GeneratedColumn<String>(
+    'error_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _errorMessageMeta = const VerificationMeta(
+    'errorMessage',
+  );
+  @override
+  late final GeneratedColumn<String> errorMessage = GeneratedColumn<String>(
+    'error_message',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverSnapshotMeta = const VerificationMeta(
+    'serverSnapshot',
+  );
+  @override
+  late final GeneratedColumn<String> serverSnapshot = GeneratedColumn<String>(
+    'server_snapshot',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _firstSentAtMeta = const VerificationMeta(
+    'firstSentAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firstSentAt = GeneratedColumn<DateTime>(
+    'first_sent_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    type,
+    recipeId,
+    targetId,
+    payload,
+    idempotencyKey,
+    status,
+    errorCode,
+    errorMessage,
+    serverSnapshot,
+    createdAt,
+    firstSentAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'outbox_commands';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OutboxRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('recipe_id')) {
+      context.handle(
+        _recipeIdMeta,
+        recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recipeIdMeta);
+    }
+    if (data.containsKey('target_id')) {
+      context.handle(
+        _targetIdMeta,
+        targetId.isAcceptableOrUnknown(data['target_id']!, _targetIdMeta),
+      );
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('error_code')) {
+      context.handle(
+        _errorCodeMeta,
+        errorCode.isAcceptableOrUnknown(data['error_code']!, _errorCodeMeta),
+      );
+    }
+    if (data.containsKey('error_message')) {
+      context.handle(
+        _errorMessageMeta,
+        errorMessage.isAcceptableOrUnknown(
+          data['error_message']!,
+          _errorMessageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('server_snapshot')) {
+      context.handle(
+        _serverSnapshotMeta,
+        serverSnapshot.isAcceptableOrUnknown(
+          data['server_snapshot']!,
+          _serverSnapshotMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('first_sent_at')) {
+      context.handle(
+        _firstSentAtMeta,
+        firstSentAt.isAcceptableOrUnknown(
+          data['first_sent_at']!,
+          _firstSentAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  OutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OutboxRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      recipeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recipe_id'],
+      )!,
+      targetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_id'],
+      ),
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      errorCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error_code'],
+      ),
+      errorMessage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error_message'],
+      ),
+      serverSnapshot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_snapshot'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      firstSentAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}first_sent_at'],
+      ),
+    );
+  }
+
+  @override
+  $OutboxCommandsTable createAlias(String alias) {
+    return $OutboxCommandsTable(attachedDatabase, alias);
+  }
+}
+
+class OutboxRow extends DataClass implements Insertable<OutboxRow> {
+  final int id;
+
+  /// One of the `OutboxType` names.
+  final String type;
+  final String recipeId;
+
+  /// The ingredient/step the command is about; null for recipe-level commands. Identifies an "edit chain".
+  final String? targetId;
+  final String payload;
+  final String idempotencyKey;
+
+  /// `pending`, `conflict`, `rejected` or `stale`. Anything but `pending` blocks later commands for the same recipe.
+  final String status;
+  final String? errorCode;
+  final String? errorMessage;
+
+  /// The server's version of the recipe (JSON) captured when a 409 came back; used by the conflict screen.
+  final String? serverSnapshot;
+  final DateTime createdAt;
+  final DateTime? firstSentAt;
+  const OutboxRow({
+    required this.id,
+    required this.type,
+    required this.recipeId,
+    this.targetId,
+    required this.payload,
+    required this.idempotencyKey,
+    required this.status,
+    this.errorCode,
+    this.errorMessage,
+    this.serverSnapshot,
+    required this.createdAt,
+    this.firstSentAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['type'] = Variable<String>(type);
+    map['recipe_id'] = Variable<String>(recipeId);
+    if (!nullToAbsent || targetId != null) {
+      map['target_id'] = Variable<String>(targetId);
+    }
+    map['payload'] = Variable<String>(payload);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || errorCode != null) {
+      map['error_code'] = Variable<String>(errorCode);
+    }
+    if (!nullToAbsent || errorMessage != null) {
+      map['error_message'] = Variable<String>(errorMessage);
+    }
+    if (!nullToAbsent || serverSnapshot != null) {
+      map['server_snapshot'] = Variable<String>(serverSnapshot);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || firstSentAt != null) {
+      map['first_sent_at'] = Variable<DateTime>(firstSentAt);
+    }
+    return map;
+  }
+
+  OutboxCommandsCompanion toCompanion(bool nullToAbsent) {
+    return OutboxCommandsCompanion(
+      id: Value(id),
+      type: Value(type),
+      recipeId: Value(recipeId),
+      targetId: targetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetId),
+      payload: Value(payload),
+      idempotencyKey: Value(idempotencyKey),
+      status: Value(status),
+      errorCode: errorCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorCode),
+      errorMessage: errorMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorMessage),
+      serverSnapshot: serverSnapshot == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverSnapshot),
+      createdAt: Value(createdAt),
+      firstSentAt: firstSentAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(firstSentAt),
+    );
+  }
+
+  factory OutboxRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OutboxRow(
+      id: serializer.fromJson<int>(json['id']),
+      type: serializer.fromJson<String>(json['type']),
+      recipeId: serializer.fromJson<String>(json['recipeId']),
+      targetId: serializer.fromJson<String?>(json['targetId']),
+      payload: serializer.fromJson<String>(json['payload']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      status: serializer.fromJson<String>(json['status']),
+      errorCode: serializer.fromJson<String?>(json['errorCode']),
+      errorMessage: serializer.fromJson<String?>(json['errorMessage']),
+      serverSnapshot: serializer.fromJson<String?>(json['serverSnapshot']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      firstSentAt: serializer.fromJson<DateTime?>(json['firstSentAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'type': serializer.toJson<String>(type),
+      'recipeId': serializer.toJson<String>(recipeId),
+      'targetId': serializer.toJson<String?>(targetId),
+      'payload': serializer.toJson<String>(payload),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'status': serializer.toJson<String>(status),
+      'errorCode': serializer.toJson<String?>(errorCode),
+      'errorMessage': serializer.toJson<String?>(errorMessage),
+      'serverSnapshot': serializer.toJson<String?>(serverSnapshot),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'firstSentAt': serializer.toJson<DateTime?>(firstSentAt),
+    };
+  }
+
+  OutboxRow copyWith({
+    int? id,
+    String? type,
+    String? recipeId,
+    Value<String?> targetId = const Value.absent(),
+    String? payload,
+    String? idempotencyKey,
+    String? status,
+    Value<String?> errorCode = const Value.absent(),
+    Value<String?> errorMessage = const Value.absent(),
+    Value<String?> serverSnapshot = const Value.absent(),
+    DateTime? createdAt,
+    Value<DateTime?> firstSentAt = const Value.absent(),
+  }) => OutboxRow(
+    id: id ?? this.id,
+    type: type ?? this.type,
+    recipeId: recipeId ?? this.recipeId,
+    targetId: targetId.present ? targetId.value : this.targetId,
+    payload: payload ?? this.payload,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    status: status ?? this.status,
+    errorCode: errorCode.present ? errorCode.value : this.errorCode,
+    errorMessage: errorMessage.present ? errorMessage.value : this.errorMessage,
+    serverSnapshot: serverSnapshot.present
+        ? serverSnapshot.value
+        : this.serverSnapshot,
+    createdAt: createdAt ?? this.createdAt,
+    firstSentAt: firstSentAt.present ? firstSentAt.value : this.firstSentAt,
+  );
+  OutboxRow copyWithCompanion(OutboxCommandsCompanion data) {
+    return OutboxRow(
+      id: data.id.present ? data.id.value : this.id,
+      type: data.type.present ? data.type.value : this.type,
+      recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
+      targetId: data.targetId.present ? data.targetId.value : this.targetId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      status: data.status.present ? data.status.value : this.status,
+      errorCode: data.errorCode.present ? data.errorCode.value : this.errorCode,
+      errorMessage: data.errorMessage.present
+          ? data.errorMessage.value
+          : this.errorMessage,
+      serverSnapshot: data.serverSnapshot.present
+          ? data.serverSnapshot.value
+          : this.serverSnapshot,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      firstSentAt: data.firstSentAt.present
+          ? data.firstSentAt.value
+          : this.firstSentAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxRow(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('targetId: $targetId, ')
+          ..write('payload: $payload, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('status: $status, ')
+          ..write('errorCode: $errorCode, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('serverSnapshot: $serverSnapshot, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('firstSentAt: $firstSentAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    type,
+    recipeId,
+    targetId,
+    payload,
+    idempotencyKey,
+    status,
+    errorCode,
+    errorMessage,
+    serverSnapshot,
+    createdAt,
+    firstSentAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OutboxRow &&
+          other.id == this.id &&
+          other.type == this.type &&
+          other.recipeId == this.recipeId &&
+          other.targetId == this.targetId &&
+          other.payload == this.payload &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.status == this.status &&
+          other.errorCode == this.errorCode &&
+          other.errorMessage == this.errorMessage &&
+          other.serverSnapshot == this.serverSnapshot &&
+          other.createdAt == this.createdAt &&
+          other.firstSentAt == this.firstSentAt);
+}
+
+class OutboxCommandsCompanion extends UpdateCompanion<OutboxRow> {
+  final Value<int> id;
+  final Value<String> type;
+  final Value<String> recipeId;
+  final Value<String?> targetId;
+  final Value<String> payload;
+  final Value<String> idempotencyKey;
+  final Value<String> status;
+  final Value<String?> errorCode;
+  final Value<String?> errorMessage;
+  final Value<String?> serverSnapshot;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> firstSentAt;
+  const OutboxCommandsCompanion({
+    this.id = const Value.absent(),
+    this.type = const Value.absent(),
+    this.recipeId = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.status = const Value.absent(),
+    this.errorCode = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.serverSnapshot = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.firstSentAt = const Value.absent(),
+  });
+  OutboxCommandsCompanion.insert({
+    this.id = const Value.absent(),
+    required String type,
+    required String recipeId,
+    this.targetId = const Value.absent(),
+    required String payload,
+    required String idempotencyKey,
+    this.status = const Value.absent(),
+    this.errorCode = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.serverSnapshot = const Value.absent(),
+    required DateTime createdAt,
+    this.firstSentAt = const Value.absent(),
+  }) : type = Value(type),
+       recipeId = Value(recipeId),
+       payload = Value(payload),
+       idempotencyKey = Value(idempotencyKey),
+       createdAt = Value(createdAt);
+  static Insertable<OutboxRow> custom({
+    Expression<int>? id,
+    Expression<String>? type,
+    Expression<String>? recipeId,
+    Expression<String>? targetId,
+    Expression<String>? payload,
+    Expression<String>? idempotencyKey,
+    Expression<String>? status,
+    Expression<String>? errorCode,
+    Expression<String>? errorMessage,
+    Expression<String>? serverSnapshot,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? firstSentAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (recipeId != null) 'recipe_id': recipeId,
+      if (targetId != null) 'target_id': targetId,
+      if (payload != null) 'payload': payload,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (status != null) 'status': status,
+      if (errorCode != null) 'error_code': errorCode,
+      if (errorMessage != null) 'error_message': errorMessage,
+      if (serverSnapshot != null) 'server_snapshot': serverSnapshot,
+      if (createdAt != null) 'created_at': createdAt,
+      if (firstSentAt != null) 'first_sent_at': firstSentAt,
+    });
+  }
+
+  OutboxCommandsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? type,
+    Value<String>? recipeId,
+    Value<String?>? targetId,
+    Value<String>? payload,
+    Value<String>? idempotencyKey,
+    Value<String>? status,
+    Value<String?>? errorCode,
+    Value<String?>? errorMessage,
+    Value<String?>? serverSnapshot,
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? firstSentAt,
+  }) {
+    return OutboxCommandsCompanion(
+      id: id ?? this.id,
+      type: type ?? this.type,
+      recipeId: recipeId ?? this.recipeId,
+      targetId: targetId ?? this.targetId,
+      payload: payload ?? this.payload,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      status: status ?? this.status,
+      errorCode: errorCode ?? this.errorCode,
+      errorMessage: errorMessage ?? this.errorMessage,
+      serverSnapshot: serverSnapshot ?? this.serverSnapshot,
+      createdAt: createdAt ?? this.createdAt,
+      firstSentAt: firstSentAt ?? this.firstSentAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (recipeId.present) {
+      map['recipe_id'] = Variable<String>(recipeId.value);
+    }
+    if (targetId.present) {
+      map['target_id'] = Variable<String>(targetId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (errorCode.present) {
+      map['error_code'] = Variable<String>(errorCode.value);
+    }
+    if (errorMessage.present) {
+      map['error_message'] = Variable<String>(errorMessage.value);
+    }
+    if (serverSnapshot.present) {
+      map['server_snapshot'] = Variable<String>(serverSnapshot.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (firstSentAt.present) {
+      map['first_sent_at'] = Variable<DateTime>(firstSentAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxCommandsCompanion(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('targetId: $targetId, ')
+          ..write('payload: $payload, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('status: $status, ')
+          ..write('errorCode: $errorCode, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('serverSnapshot: $serverSnapshot, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('firstSentAt: $firstSentAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2209,6 +2986,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RecipeStepsTable recipeSteps = $RecipeStepsTable(this);
   late final $RecipeRatingsTable recipeRatings = $RecipeRatingsTable(this);
   late final $SyncStatesTable syncStates = $SyncStatesTable(this);
+  late final $OutboxCommandsTable outboxCommands = $OutboxCommandsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2219,6 +2997,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     recipeSteps,
     recipeRatings,
     syncStates,
+    outboxCommands,
   ];
 }
 
@@ -2236,6 +3015,7 @@ typedef $$RecipesTableCreateCompanionBuilder =
       required String appropriateForMealTypes,
       required int seasonality,
       Value<int?> myRatingStars,
+      Value<String?> householdId,
       required DateTime updatedAt,
       required int version,
       Value<int> rowid,
@@ -2254,6 +3034,7 @@ typedef $$RecipesTableUpdateCompanionBuilder =
       Value<String> appropriateForMealTypes,
       Value<int> seasonality,
       Value<int?> myRatingStars,
+      Value<String?> householdId,
       Value<DateTime> updatedAt,
       Value<int> version,
       Value<int> rowid,
@@ -2325,6 +3106,11 @@ class $$RecipesTableFilterComposer
 
   ColumnFilters<int> get myRatingStars => $composableBuilder(
     column: $table.myRatingStars,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2408,6 +3194,11 @@ class $$RecipesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2480,6 +3271,11 @@ class $$RecipesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
@@ -2527,6 +3323,7 @@ class $$RecipesTableTableManager
                 Value<String> appropriateForMealTypes = const Value.absent(),
                 Value<int> seasonality = const Value.absent(),
                 Value<int?> myRatingStars = const Value.absent(),
+                Value<String?> householdId = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -2543,6 +3340,7 @@ class $$RecipesTableTableManager
                 appropriateForMealTypes: appropriateForMealTypes,
                 seasonality: seasonality,
                 myRatingStars: myRatingStars,
+                householdId: householdId,
                 updatedAt: updatedAt,
                 version: version,
                 rowid: rowid,
@@ -2561,6 +3359,7 @@ class $$RecipesTableTableManager
                 required String appropriateForMealTypes,
                 required int seasonality,
                 Value<int?> myRatingStars = const Value.absent(),
+                Value<String?> householdId = const Value.absent(),
                 required DateTime updatedAt,
                 required int version,
                 Value<int> rowid = const Value.absent(),
@@ -2577,6 +3376,7 @@ class $$RecipesTableTableManager
                 appropriateForMealTypes: appropriateForMealTypes,
                 seasonality: seasonality,
                 myRatingStars: myRatingStars,
+                householdId: householdId,
                 updatedAt: updatedAt,
                 version: version,
                 rowid: rowid,
@@ -3411,6 +4211,352 @@ typedef $$SyncStatesTableProcessedTableManager =
       SyncStateRow,
       PrefetchHooks Function()
     >;
+typedef $$OutboxCommandsTableCreateCompanionBuilder =
+    OutboxCommandsCompanion Function({
+      Value<int> id,
+      required String type,
+      required String recipeId,
+      Value<String?> targetId,
+      required String payload,
+      required String idempotencyKey,
+      Value<String> status,
+      Value<String?> errorCode,
+      Value<String?> errorMessage,
+      Value<String?> serverSnapshot,
+      required DateTime createdAt,
+      Value<DateTime?> firstSentAt,
+    });
+typedef $$OutboxCommandsTableUpdateCompanionBuilder =
+    OutboxCommandsCompanion Function({
+      Value<int> id,
+      Value<String> type,
+      Value<String> recipeId,
+      Value<String?> targetId,
+      Value<String> payload,
+      Value<String> idempotencyKey,
+      Value<String> status,
+      Value<String?> errorCode,
+      Value<String?> errorMessage,
+      Value<String?> serverSnapshot,
+      Value<DateTime> createdAt,
+      Value<DateTime?> firstSentAt,
+    });
+
+class $$OutboxCommandsTableFilterComposer
+    extends Composer<_$AppDatabase, $OutboxCommandsTable> {
+  $$OutboxCommandsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get errorCode => $composableBuilder(
+    column: $table.errorCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverSnapshot => $composableBuilder(
+    column: $table.serverSnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firstSentAt => $composableBuilder(
+    column: $table.firstSentAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$OutboxCommandsTableOrderingComposer
+    extends Composer<_$AppDatabase, $OutboxCommandsTable> {
+  $$OutboxCommandsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get errorCode => $composableBuilder(
+    column: $table.errorCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverSnapshot => $composableBuilder(
+    column: $table.serverSnapshot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firstSentAt => $composableBuilder(
+    column: $table.firstSentAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$OutboxCommandsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OutboxCommandsTable> {
+  $$OutboxCommandsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get recipeId =>
+      $composableBuilder(column: $table.recipeId, builder: (column) => column);
+
+  GeneratedColumn<String> get targetId =>
+      $composableBuilder(column: $table.targetId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get errorCode =>
+      $composableBuilder(column: $table.errorCode, builder: (column) => column);
+
+  GeneratedColumn<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get serverSnapshot => $composableBuilder(
+    column: $table.serverSnapshot,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get firstSentAt => $composableBuilder(
+    column: $table.firstSentAt,
+    builder: (column) => column,
+  );
+}
+
+class $$OutboxCommandsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OutboxCommandsTable,
+          OutboxRow,
+          $$OutboxCommandsTableFilterComposer,
+          $$OutboxCommandsTableOrderingComposer,
+          $$OutboxCommandsTableAnnotationComposer,
+          $$OutboxCommandsTableCreateCompanionBuilder,
+          $$OutboxCommandsTableUpdateCompanionBuilder,
+          (
+            OutboxRow,
+            BaseReferences<_$AppDatabase, $OutboxCommandsTable, OutboxRow>,
+          ),
+          OutboxRow,
+          PrefetchHooks Function()
+        > {
+  $$OutboxCommandsTableTableManager(
+    _$AppDatabase db,
+    $OutboxCommandsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$OutboxCommandsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutboxCommandsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutboxCommandsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> recipeId = const Value.absent(),
+                Value<String?> targetId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> errorCode = const Value.absent(),
+                Value<String?> errorMessage = const Value.absent(),
+                Value<String?> serverSnapshot = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> firstSentAt = const Value.absent(),
+              }) => OutboxCommandsCompanion(
+                id: id,
+                type: type,
+                recipeId: recipeId,
+                targetId: targetId,
+                payload: payload,
+                idempotencyKey: idempotencyKey,
+                status: status,
+                errorCode: errorCode,
+                errorMessage: errorMessage,
+                serverSnapshot: serverSnapshot,
+                createdAt: createdAt,
+                firstSentAt: firstSentAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String type,
+                required String recipeId,
+                Value<String?> targetId = const Value.absent(),
+                required String payload,
+                required String idempotencyKey,
+                Value<String> status = const Value.absent(),
+                Value<String?> errorCode = const Value.absent(),
+                Value<String?> errorMessage = const Value.absent(),
+                Value<String?> serverSnapshot = const Value.absent(),
+                required DateTime createdAt,
+                Value<DateTime?> firstSentAt = const Value.absent(),
+              }) => OutboxCommandsCompanion.insert(
+                id: id,
+                type: type,
+                recipeId: recipeId,
+                targetId: targetId,
+                payload: payload,
+                idempotencyKey: idempotencyKey,
+                status: status,
+                errorCode: errorCode,
+                errorMessage: errorMessage,
+                serverSnapshot: serverSnapshot,
+                createdAt: createdAt,
+                firstSentAt: firstSentAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OutboxCommandsTable, OutboxRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $OutboxCommandsTable,
+                    OutboxRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OutboxCommandsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OutboxCommandsTable,
+      OutboxRow,
+      $$OutboxCommandsTableFilterComposer,
+      $$OutboxCommandsTableOrderingComposer,
+      $$OutboxCommandsTableAnnotationComposer,
+      $$OutboxCommandsTableCreateCompanionBuilder,
+      $$OutboxCommandsTableUpdateCompanionBuilder,
+      (
+        OutboxRow,
+        BaseReferences<_$AppDatabase, $OutboxCommandsTable, OutboxRow>,
+      ),
+      OutboxRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3425,4 +4571,6 @@ class $AppDatabaseManager {
       $$RecipeRatingsTableTableManager(_db, _db.recipeRatings);
   $$SyncStatesTableTableManager get syncStates =>
       $$SyncStatesTableTableManager(_db, _db.syncStates);
+  $$OutboxCommandsTableTableManager get outboxCommands =>
+      $$OutboxCommandsTableTableManager(_db, _db.outboxCommands);
 }

@@ -122,6 +122,7 @@ class RecipesRepository {
         appropriateForMealTypes: r.appropriateForMealTypes.join(','),
         seasonality: r.seasonality,
         myRatingStars: Value(r.myRatingStars),
+        householdId: Value(r.householdId),
         updatedAt: r.updatedAt,
         version: r.version,
       );
