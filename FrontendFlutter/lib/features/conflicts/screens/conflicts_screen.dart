@@ -55,10 +55,14 @@ class _ConflictCardState extends ConsumerState<_ConflictCard> {
   Future<void> _run(Future<void> Function() action) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    // Resolving changes the outbox, which removes this card (and disposes this widget) while `action` is still
+    // finishing. Anything needed afterwards must be captured now: using `ref` after the await would throw and be
+    // reported as a failure even though the resolve succeeded.
+    final scheduler = ref.read(editSyncSchedulerProvider);
     setState(() => _busy = true);
     try {
       await action();
-      ref.read(editSyncSchedulerProvider).noteEdit();
+      scheduler.noteEdit();
     } on NetworkException {
       messenger.showSnackBar(SnackBar(content: Text(l10n.conflictsNeedsConnection)));
     } on ServerUnavailableException {

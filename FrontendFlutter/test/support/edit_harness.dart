@@ -72,14 +72,18 @@ class EditHarness {
   late final ConflictResolver resolver;
   late final NoopEditScheduler scheduler;
 
-  List<Override> get overrides => [
+  List<Override> get overrides => overridesWith();
+
+  /// The standard overrides; pass [resolver] to substitute a different conflict resolver (a provider can only be
+  /// overridden once per container, so this must replace the default rather than add a second override).
+  List<Override> overridesWith({ConflictResolver? conflictResolver}) => [
         recipesRepositoryProvider.overrideWithValue(repo),
         recipeEditorProvider.overrideWithValue(editor),
         editSyncSchedulerProvider.overrideWithValue(scheduler),
         outboxCountsProvider.overrideWith((ref) => outbox.watchCounts()),
         recipeOutboxStatesProvider.overrideWith((ref) => outbox.watchRecipeStates()),
         parkedCommandsProvider.overrideWith((ref) => outbox.watchParked()),
-        conflictResolverProvider.overrideWithValue(resolver),
+        conflictResolverProvider.overrideWithValue(conflictResolver ?? resolver),
         syncControllerProvider.overrideWith(FakeSyncController.new),
       ];
 
