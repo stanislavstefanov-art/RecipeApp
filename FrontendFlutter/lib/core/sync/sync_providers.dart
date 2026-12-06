@@ -8,6 +8,7 @@ import '../auth/auth_providers.dart';
 import '../db/app_database.dart';
 import '../settings/settings_providers.dart';
 import 'drift_sync_state_store.dart';
+import 'outbox/outbox_repository.dart';
 import 'sync_engine.dart';
 import 'sync_ports.dart';
 import 'sync_schedule.dart';
@@ -21,13 +22,19 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
+final outboxRepositoryProvider = Provider<OutboxRepository>((ref) => OutboxRepository(ref.watch(databaseProvider)));
+
 final syncStateStoreProvider = Provider<SyncStateStore>((ref) => DriftSyncStateStore(ref.watch(databaseProvider)));
 
 final syncEngineProvider = Provider<SyncEngine>((ref) {
   final hours = ref.watch(settingsProvider.select((s) => s.pullIntervalHours));
   return SyncEngine(
     resources: [
-      RecipesSyncResource(RecipesSyncApi(ref.watch(apiClientProvider)), ref.watch(recipesRepositoryProvider)),
+      RecipesSyncResource(
+        RecipesSyncApi(ref.watch(apiClientProvider)),
+        ref.watch(recipesRepositoryProvider),
+        ref.watch(outboxRepositoryProvider),
+      ),
     ],
     state: ref.watch(syncStateStoreProvider),
     schedule: SyncSchedule(interval: Duration(hours: hours)),
