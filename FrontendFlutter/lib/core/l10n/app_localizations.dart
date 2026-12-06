@@ -1,0 +1,572 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bg.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('bg'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get appTitle;
+
+  /// No description provided for @navRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get navRecipes;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get commonLoading;
+
+  /// No description provided for @commonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get commonError;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get authDisplayName;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get authNoAccount;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authWelcomeBack;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authWelcome;
+
+  /// No description provided for @authLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get authLogout;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get validationRequired;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get validationEmail;
+
+  /// No description provided for @validationMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum length is {min} characters.'**
+  String validationMinLength(int min);
+
+  /// No description provided for @validationMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum length is {max} characters.'**
+  String validationMaxLength(int max);
+
+  /// No description provided for @validationPasswordLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one letter.'**
+  String get validationPasswordLetter;
+
+  /// No description provided for @validationPasswordDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one digit.'**
+  String get validationPasswordDigit;
+
+  /// No description provided for @recipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesTitle;
+
+  /// No description provided for @recipesNoRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipes yet.'**
+  String get recipesNoRecipes;
+
+  /// No description provided for @recipesNoRecipesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes you add on the web appear here after syncing.'**
+  String get recipesNoRecipesDesc;
+
+  /// No description provided for @recipesNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No recipes match your search.'**
+  String get recipesNoMatches;
+
+  /// No description provided for @recipesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or ingredient'**
+  String get recipesSearchHint;
+
+  /// No description provided for @recipesIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get recipesIngredients;
+
+  /// No description provided for @recipesSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get recipesSteps;
+
+  /// No description provided for @recipesNoIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients added yet.'**
+  String get recipesNoIngredients;
+
+  /// No description provided for @recipesNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps added yet.'**
+  String get recipesNoSteps;
+
+  /// No description provided for @recipesSeasonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonality'**
+  String get recipesSeasonality;
+
+  /// No description provided for @recipesType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get recipesType;
+
+  /// No description provided for @recipesOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get recipesOrigin;
+
+  /// No description provided for @recipesDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get recipesDifficulty;
+
+  /// No description provided for @recipesMealsPerCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals per cook'**
+  String get recipesMealsPerCook;
+
+  /// No description provided for @recipesAppropriateFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable for'**
+  String get recipesAppropriateFor;
+
+  /// No description provided for @recipesNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe is no longer available.'**
+  String get recipesNotFound;
+
+  /// No description provided for @ratingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings'**
+  String get ratingsTitle;
+
+  /// No description provided for @ratingsYourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get ratingsYourRating;
+
+  /// No description provided for @ratingsNoRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet.'**
+  String get ratingsNoRatings;
+
+  /// No description provided for @ratingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No ratings} =1{1 rating} other{{count} ratings}}'**
+  String ratingsCount(int count);
+
+  /// No description provided for @enumsMealType.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Breakfast} v2{Lunch} v3{Dinner} v4{Snack} other{—}}'**
+  String enumsMealType(String value);
+
+  /// No description provided for @enumsSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v0{All Year} v1{Spring} v2{Summer} v3{Autumn} v4{Winter} other{—}}'**
+  String enumsSeason(String value);
+
+  /// No description provided for @enumsRecipeType.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Main dish} v2{Salad} v3{Appetizer} other{—}}'**
+  String enumsRecipeType(String value);
+
+  /// No description provided for @enumsRecipeOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Home} v2{Borrowed} v3{Bought} other{—}}'**
+  String enumsRecipeOrigin(String value);
+
+  /// No description provided for @enumsDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Easy} v2{Medium} v3{Hard} other{—}}'**
+  String enumsDifficulty(String value);
+
+  /// No description provided for @errorsRecipeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe not found.'**
+  String get errorsRecipeNotFound;
+
+  /// No description provided for @errorsAuthRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to continue.'**
+  String get errorsAuthRequired;
+
+  /// No description provided for @errorsInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get errorsInvalidCredentials;
+
+  /// No description provided for @errorsEmailExists.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get errorsEmailExists;
+
+  /// No description provided for @errorsAuthProviderMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is registered with a password — log in that way instead.'**
+  String get errorsAuthProviderMismatch;
+
+  /// No description provided for @errorsSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get errorsSessionExpired;
+
+  /// No description provided for @errorsNotAMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this household.'**
+  String get errorsNotAMember;
+
+  /// No description provided for @errorsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach the server. Check your connection.'**
+  String get errorsNetwork;
+
+  /// No description provided for @errorsServerWaking.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is starting up. Try again in a minute.'**
+  String get errorsServerWaking;
+
+  /// No description provided for @errorsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get errorsUnknown;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Български'**
+  String get settingsLanguageBg;
+
+  /// No description provided for @settingsLanguageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEn;
+
+  /// No description provided for @settingsPullInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for changes every'**
+  String get settingsPullInterval;
+
+  /// No description provided for @settingsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String settingsHours(int count);
+
+  /// No description provided for @settingsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get settingsSync;
+
+  /// No description provided for @settingsSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get settingsSyncNow;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed — will retry later'**
+  String get syncFailed;
+
+  /// No description provided for @syncSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to sync'**
+  String get syncSignInNeeded;
+
+  /// No description provided for @syncSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get syncSignInAction;
+
+  /// No description provided for @syncMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Synced just now} =1{Synced 1 min ago} other{Synced {count} min ago}}'**
+  String syncMinutesAgo(int count);
+
+  /// No description provided for @syncHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Synced 1 h ago} other{Synced {count} h ago}}'**
+  String syncHoursAgo(int count);
+
+  /// No description provided for @syncDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Synced 1 day ago} other{Synced {count} days ago}}'**
+  String syncDaysAgo(int count);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bg', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
