@@ -90,7 +90,7 @@ public static class RecipesEndpoints
 
         group.MapPut("/{id:guid}", async (Guid id, UpdateRecipeRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new UpdateRecipeCommand(id, request.Name), ct);
+            var result = await sender.Send(new UpdateRecipeCommand(id, request.Name, request.ExpectedName), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
@@ -118,43 +118,43 @@ public static class RecipesEndpoints
 
         group.MapPut("/{id:guid}/ingredients/{ingredientId:guid}", async (Guid id, Guid ingredientId, UpdateIngredientInRecipeRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new UpdateIngredientInRecipeCommand(id, ingredientId, request.Name, request.Quantity, request.Unit), ct);
+            var result = await sender.Send(new UpdateIngredientInRecipeCommand(id, ingredientId, request.Name, request.Quantity, request.Unit, request.ExpectedName, request.ExpectedQuantity, request.ExpectedUnit), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/difficulty", async (Guid id, SetRecipeDifficultyRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetRecipeDifficultyCommand(id, request.DifficultyLevel), ct);
+            var result = await sender.Send(new SetRecipeDifficultyCommand(id, request.DifficultyLevel, request.ExpectedDifficultyLevel, request.HasExpectedDifficulty), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/type", async (Guid id, SetRecipeTypeRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetRecipeTypeCommand(id, request.RecipeType), ct);
+            var result = await sender.Send(new SetRecipeTypeCommand(id, request.RecipeType, request.ExpectedValue), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/origin", async (Guid id, SetRecipeOriginRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetRecipeOriginCommand(id, request.Origin), ct);
+            var result = await sender.Send(new SetRecipeOriginCommand(id, request.Origin, request.ExpectedValue), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/meals-per-cook", async (Guid id, SetMealsPerCookRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetMealsPerCookCommand(id, request.MealsPerCook), ct);
+            var result = await sender.Send(new SetMealsPerCookCommand(id, request.MealsPerCook, request.ExpectedValue), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/appropriate-for", async (Guid id, SetAppropriateForRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetAppropriateForMealTypesCommand(id, request.MealTypes), ct);
+            var result = await sender.Send(new SetAppropriateForMealTypesCommand(id, request.MealTypes, request.ExpectedMealTypes), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
         group.MapPut("/{id:guid}/seasonality", async (Guid id, SetSeasonalityRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new SetSeasonalityCommand(id, request.Seasonality), ct);
+            var result = await sender.Send(new SetSeasonalityCommand(id, request.Seasonality, request.ExpectedValue), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
@@ -166,7 +166,7 @@ public static class RecipesEndpoints
 
         group.MapPut("/{id:guid}/steps/{stepId:guid}", async (Guid id, Guid stepId, UpdateStepRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new UpdateStepCommand(id, stepId, request.Instruction), ct);
+            var result = await sender.Send(new UpdateStepCommand(id, stepId, request.Instruction, request.ExpectedInstruction), ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
 
@@ -308,20 +308,20 @@ public static class RecipesEndpoints
 
 public sealed record CreateRecipeRequest(string Name, Guid HouseholdId, int RecipeType = 1, bool IsImported = false, int? DifficultyLevel = null, int Origin = 1, Guid? Id = null);
 
-public sealed record SetRecipeDifficultyRequest(int? DifficultyLevel);
+public sealed record SetRecipeDifficultyRequest(int? DifficultyLevel, int? ExpectedDifficultyLevel = null, bool HasExpectedDifficulty = false);
 
-public sealed record SetRecipeTypeRequest(int RecipeType);
+public sealed record SetRecipeTypeRequest(int RecipeType, int? ExpectedValue = null);
 
-public sealed record SetRecipeOriginRequest(int Origin);
+public sealed record SetRecipeOriginRequest(int Origin, int? ExpectedValue = null);
 
-public sealed record SetMealsPerCookRequest(int MealsPerCook);
+public sealed record SetMealsPerCookRequest(int MealsPerCook, int? ExpectedValue = null);
 
-public sealed record SetAppropriateForRequest(IReadOnlyList<int> MealTypes);
+public sealed record SetAppropriateForRequest(IReadOnlyList<int> MealTypes, IReadOnlyList<int>? ExpectedMealTypes = null);
 
 public sealed record ImportRecipeRequest(string Text);
 public sealed record ImportRecipeFromUrlRequest(string SourceUrl);
 
-public sealed record UpdateRecipeRequest(string Name);
+public sealed record UpdateRecipeRequest(string Name, string? ExpectedName = null);
 
 public sealed record SuggestIngredientSubstitutionsRequest(string IngredientName, string? RecipeContext, string? DietaryGoal);
 
@@ -335,12 +335,12 @@ public sealed record ScaleRecipeRequest(int FromServings, int ToServings);
 
 public sealed record BatchAnalyzeRequest(IReadOnlyList<Guid> RecipeIds);
 
-public sealed record UpdateIngredientInRecipeRequest(string Name, decimal Quantity, string Unit);
+public sealed record UpdateIngredientInRecipeRequest(string Name, decimal Quantity, string Unit, string? ExpectedName = null, decimal? ExpectedQuantity = null, string? ExpectedUnit = null);
 
 public sealed record RateRecipeRequest(int Stars, string? Comment);
 
-public sealed record UpdateStepRequest(string Instruction);
+public sealed record UpdateStepRequest(string Instruction, string? ExpectedInstruction = null);
 
 public sealed record MoveStepRequest(string Direction);
 
-public sealed record SetSeasonalityRequest(int Seasonality);
+public sealed record SetSeasonalityRequest(int Seasonality, int? ExpectedValue = null);
