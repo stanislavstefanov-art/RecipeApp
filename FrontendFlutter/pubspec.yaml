@@ -63,6 +63,7 @@ dev_dependencies:
   mocktail: ^1.0.5
   sqlite3: ^3.5.2
   fake_async: ^1.3.3
+  flutter_launcher_icons: 0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -106,3 +107,16 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Launcher icon: chef's hat with a utensil medal. The SVGs in assets/icon/src are the source of truth;
+# regenerate with tool/icon/render-icons.ps1, then `dart run flutter_launcher_icons`, then tool/icon/verify_icons.py.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
+  # The foreground is already drawn inside the adaptive-icon safe zone (verify_icons.py checks it), so do not
+  # let the tool shrink it a second time with its default 16% inset.
+  adaptive_icon_foreground_inset: 0
