@@ -274,3 +274,36 @@ Dates and numbers formatted with the app language's locale.
   independent frontend.
 - ADR `Docs/adr/0003-flutter-android-frontend.md`: why a third frontend (native voice input, offline-first, Android
   features), and the sync approach decision.
+
+---
+
+## Verification note (2026-12-06)
+
+Ran:
+- `dotnet build Backend/Recipes.sln` — succeeded. `dotnet test Backend/Recipes.sln --filter "Category!=Docker"` — 105 passed
+  (34 domain, 71 application), including the new stamping, `SyncRecipes` handler and validator tests.
+- Smoke test of `GET /api/recipes/sync` against the local mock-mode API: full pull (version 1), empty incremental pull,
+  incremental pull after adding an ingredient (version 2, ingredient present), `ids=` pull, future `changedSince` → 400,
+  deleted recipe absent from `liveIds`.
+- `flutter analyze` — no issues. `flutter test` — 67 passed (sync engine/schedule, drift repository and state store,
+  search, DTOs, API errors, session, settings, status text, error messages, ARB parity, auth/list/detail/settings screens).
+- `flutter build apk --debug` — succeeded.
+
+Not run (and why):
+- `RecipesSyncEndpointTests` (Testcontainers) — Docker is not installed on this machine. It compiles; run it in CI.
+- Manual emulator/device checklist — not run; no emulator is configured, and a physical phone was connected but was not
+  touched. See `FrontendFlutter/README.md` for the steps.
+- `npm run build` for `Frontend` — `node_modules` is not installed here. The web apps only receive two appended
+  `RecipeDto` fields.
+- `/architecture-check` was done by hand (see the plan, Task 24): the new slice uses `IRecipeSyncReader`, not
+  `IRecipesDbContext`; it has a validator; no AI use. Pre-existing `IRecipesDbContext` references in the Users and Auth
+  handlers are untouched.
+
+Deviations from this spec are listed at the top of `Docs/Plans/FL-1-flutter-foundation.md`.
+
+Known gap found while smoke-testing: an empty `changedSince=` query value returns 500 instead of 400 (the .NET binder
+throws before validation). The Flutter client never sends it.
+
+## Deploy checklist (owner)
+
+- Apply migration `AddRecipeSyncFields` to Azure SQL.
