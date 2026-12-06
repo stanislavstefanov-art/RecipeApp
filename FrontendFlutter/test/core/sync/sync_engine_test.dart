@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recipes_flutter/core/api/api_exceptions.dart';
+import 'package:recipes_flutter/core/sync/outbox/outbox_pusher.dart';
 import 'package:recipes_flutter/core/sync/sync_engine.dart';
 import 'package:recipes_flutter/core/sync/sync_ports.dart';
 import 'package:recipes_flutter/core/sync/sync_schedule.dart';
@@ -194,5 +195,97 @@ void main() {
 
     expect(second.status, SyncRunStatus.busy);
     expect((await first).status, SyncRunStatus.synced);
+  });
+
+  group('with queued edits', () {
+    final order = <String>[];
+
+    SyncEngine engineWith(Future<PushResult> Function() push, {DateTime? oldestPending}) => SyncEngine(
+          resources: [resource],
+          state: state,
+          schedule: const SyncSchedule(interval: Duration(hours: 6)),
+          clock: () => now,
+          push: push,
+          oldestPendingAt: () async => oldestPending,
+        );
+
+    setUp(order.clear);
+
+    test('pushes first, then pulls', () async {
+      resource.onChanges = (_) {
+        order.add('pull');
+        return batch();
+      };
+      final e = engineWith(() async {
+        order.add('push');
+        return const PushResult(sent: 2);
+      });
+
+      final result = await e.run();
+
+      expect(order, ['push', 'pull']);
+      expect(result.status, SyncRunStatus.synced);
+      expect(result.pushed, 2);
+    });
+
+    test('recipes whose queue drained are re-fetched by id even if the pull did not return them', () async {
+      resource.local = {'r1'};
+      resource.onChanges = (_) => batch(live: ['r1']);
+      final e = engineWith(() async => const PushResult(sent: 1, drainedRecipeIds: {'r1'}));
+
+      await e.run();
+
+      expect(resource.idCalls, [
+        ['r1'],
+      ]);
+    });
+
+    test('a push that hits 401 stops the run before pulling', () async {
+      resource.onChanges = (_) {
+        order.add('pull');
+        return batch();
+      };
+      final e = engineWith(() async => throw const UnauthorizedException());
+
+      final result = await e.run();
+
+      expect(result.status, SyncRunStatus.signInNeeded);
+      expect(order, isEmpty);
+    });
+
+    test('a push that hits the network error backs off like a failed pull', () async {
+      final e = engineWith(() async => throw const NetworkException());
+
+      final result = await e.run();
+
+      expect(result.status, SyncRunStatus.failed);
+      expect(state.meta.nextAttemptAt, now.add(const Duration(minutes: 15)));
+    });
+
+    test('queued edits older than 6 h trigger a run even inside the pull interval', () async {
+      state.meta = SyncMeta(lastSuccessAt: now.subtract(const Duration(hours: 1)));
+      resource.onChanges = (_) => batch();
+      final e = engineWith(() async => const PushResult(sent: 1),
+          oldestPending: now.subtract(const Duration(hours: 7)));
+
+      expect((await e.run()).status, SyncRunStatus.synced);
+    });
+
+    test('afterEdit runs only when the server was reached within 45 minutes', () async {
+      state.meta = SyncMeta(
+        lastSuccessAt: now.subtract(const Duration(hours: 1)),
+        lastServerContactAt: now.subtract(const Duration(minutes: 20)),
+      );
+      resource.onChanges = (_) => batch();
+      final e = engineWith(() async => const PushResult(sent: 1));
+
+      expect((await e.run(afterEdit: true)).status, SyncRunStatus.synced);
+
+      state.meta = SyncMeta(
+        lastSuccessAt: now.subtract(const Duration(hours: 1)),
+        lastServerContactAt: now.subtract(const Duration(hours: 2)),
+      );
+      expect((await e.run(afterEdit: true)).status, SyncRunStatus.notDue);
+    });
   });
 }
