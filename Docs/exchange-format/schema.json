@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lifestylebuddy.local/exchange-format/v1/schema.json",
+  "title": "LifeStyleBuddy Activity Exchange Format (v1)",
+  "description": "Matches lib/core/data_import.dart exactly as of 2026-09-12. See ACTIVITY-EXCHANGE-FORMAT.md for the human-readable version, including attribute-mapping guidance this schema cannot express.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["timestamp", "attribute", "title"],
+    "additionalProperties": true,
+    "properties": {
+      "timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601. UTC with a trailing Z is what LifeStyleBuddy's own exporter produces and what you should produce too."
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Free text. Optional -- if absent, LifeStyleBuddy fills in a default from `attribute`. An empty string is treated as absent."
+      },
+      "attribute": {
+        "type": "string",
+        "enum": ["STR", "INT", "CHA", "EXP", "str", "int", "cha", "exp"],
+        "description": "Case-insensitive, but only these four codes are valid. See ACTIVITY-EXCHANGE-FORMAT.md's attribute-mapping table."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Non-empty after trimming whitespace. Shown to the user on their timeline."
+      },
+      "attributes": {
+        "type": "object",
+        "description": "Free-form metadata. Must be a JSON object if present -- an array or string here rejects the whole file. Unrecognised keys are stored, not stripped.",
+        "properties": {
+          "duration_min": { "type": "number", "minimum": 0 },
+          "distance_km": { "type": "number", "minimum": 0 },
+          "pages": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": true
+      },
+      "points": {
+        "type": "number",
+        "description": "Read by nothing. LifeStyleBuddy always recomputes the real score from `attributes`. Include it or don't; it has no effect."
+      }
+    }
+  }
+}

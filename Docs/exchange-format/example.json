@@ -1,0 +1,35 @@
+[
+  {
+    "timestamp": "2026-06-01T18:00:00.000Z",
+    "category": "cooking",
+    "attribute": "INT",
+    "title": "Tried a new pad thai recipe",
+    "attributes": { "duration_min": 45 }
+  },
+  {
+    "timestamp": "2026-06-03T07:15:00.000Z",
+    "category": "cycling",
+    "attribute": "STR",
+    "title": "Coastal loop",
+    "attributes": { "distance_km": 32, "duration_min": 78, "elevation_m": 410 }
+  },
+  {
+    "timestamp": "2026-06-05T20:00:00.000Z",
+    "category": "reading",
+    "attribute": "INT",
+    "title": "Finished a novel",
+    "attributes": { "pages": 60, "isbn": "978-0-000-00000-0" }
+  },
+  {
+    "timestamp": "2026-06-07T00:00:00.000Z",
+    "category": "museum",
+    "attribute": "EXP",
+    "title": "The Rijksmuseum"
+  },
+  {
+    "timestamp": "2026-06-08T19:00:00.000Z",
+    "category": "friends",
+    "attribute": "CHA",
+    "title": "Dinner with old university friends"
+  }
+]

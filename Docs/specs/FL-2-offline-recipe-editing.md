@@ -86,13 +86,17 @@ values. Rating stays an upsert (already retry-safe).
   `rate`.
 
 ### Editing = local apply + enqueue, in one transaction
-`RecipeEditor` (one method per edit) writes the optimistic change to drift and appends/merges the outbox command.
-- **Expected values** are captured from the *server baseline*, i.e. the value before the first pending edit of that
-  field, not the value after earlier offline edits.
-- **Coalescing:** a new edit for the same (recipe, target field/item) merges into the existing `pending` command
-  (keeps its `expected`, replaces the new value). Updates to an item whose `addIngredient`/`addStep`/`createRecipe`
-  is still pending are folded into that command's payload. This avoids false conflicts from A→B→C chains.
-- Moving a step up/down offline reorders locally and queues `moveStep` (not coalesced; each has its own key).
+`RecipeEditor` (one method per edit) writes the optimistic change to drift and appends the outbox command.
+- **Chaining (replaces the originally planned coalescing).** Each overwriting command carries "the value the user
+  saw". When an earlier command for the same field/item (same recipe, type, target) is still queued, that is the
+  *earlier command's value*; otherwise it is the local value, which equals the server's. So A→B→C queues
+  `(B, expected A)` then `(C, expected B)`, which replay in order without a false conflict, and no merging logic is
+  needed. Edits to items added offline need nothing special: the add replays first, then the update's expected values
+  match what the add created.
+- If a chain conflicts, **Keep server** drops the whole chain (the later commands' expected values would be stale),
+  **Keep mine** re-queues just the conflicted command against the server's value and the rest of the chain follows.
+- Moving a step up/down offline reorders locally and queues `moveStep` (each has its own idempotency key).
+- Edits that change nothing (same value, a move past either end) queue nothing.
 
 ### Pull must not clobber pending edits
 `applyPull` skips any recipe that has outbox commands (any status); it is refreshed after its queue drains.
@@ -134,7 +138,7 @@ mismatch → 409, no expected → applies, missing → 404); `ConflictCheck` uni
 tests (replay, different path 422, no header untouched, purge); migration generated; Testcontainers endpoint tests
 (run in CI; Docker is not installed locally); local mock-mode smoke test.
 
-Flutter: outbox repository (enqueue, coalesce, expected capture, ordering, per-recipe blocking); `RecipeEditor` per
+Flutter: outbox repository (enqueue, chain lookup, ordering, per-recipe blocking); `RecipeEditor` per
 command (local row + command); replay adapter per command (request path/body/headers) with a fake client; push engine
 (success, 409 → conflict + snapshot, 404/400 → rejected, 401, network backoff, 503 Retry-After, stale 30 days,
 blocking only same recipe, push-then-pull order, schedule rules incl. 45-min rule and 6 h stale outbox); pull skip for
@@ -150,3 +154,34 @@ Apply migration `AddIdempotencyRecords` to Azure SQL (FL-1's `AddRecipeSyncField
 
 ## Non-goals (FL-2)
 Image upload and deletes (FL-2.1); variations; AI features (FL-9); shopping lists/meal plans (FL-3/6); household picker (FL-7).
+
+---
+
+## Verification note (2026-12-06)
+
+Ran:
+- `dotnet build Backend/Recipes.sln` — succeeded. `dotnet test Backend/Recipes.sln --filter "Category!=Docker"` — 166 passed
+  (41 domain, 117 application, 8 API unit tests incl. the idempotency middleware).
+- Mock-mode smoke test over HTTP: create with a client id sent twice (one recipe), ingredient with a client id sent
+  twice (one row), rename with a stale expected name → 409 `Recipe.Conflict`, rename with the right expected name →
+  204, rename already applied with a stale expected → 204, move step twice with one `Idempotency-Key` → moved once and
+  replayed, same key on another path → 422, type with a stale expected → 409, step id used by another recipe → 409,
+  `householdId` present on the DTO.
+- `flutter analyze` — no issues. `flutter test` — 178 passed (outbox repository, editor, HTTP mapping, pusher,
+  resolver, schedule/engine, descriptions, schema v1→v2 migration, repository streams, and widget tests for
+  new recipe, every edit control, status counts, badges and the conflicts screen).
+
+Not run:
+- `RecipesOfflineEditingEndpointTests` (Testcontainers) — Docker is not installed locally. It compiles; CI runs it.
+- A manual device/emulator pass. A physical phone was connected but was not touched.
+
+Found while building (fixed): the recipe list and detail streams watched only the `recipes` table, so edits that
+touch only a child table (add ingredient/step, rate) would not have refreshed the screen. Both now watch all four
+recipe tables (regression tests in `recipes_repository_test.dart`).
+
+Known limits (by design, see the scope cut): image upload and deletes are FL-2.1; the household for a new recipe is the
+phone's most common one (picker in FL-7); with no recipe on the phone yet, "New recipe" asks to sync first; resolving a
+conflict needs a connection.
+
+## Deploy checklist (owner)
+Apply, in order: `AddRecipeSyncFields` (FL-1), then `AddIdempotencyRecords` (FL-2) to Azure SQL.
