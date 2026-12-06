@@ -2,6 +2,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Recipes.Application.Abstractions;
 using Recipes.Application.Common.AI;
 using Recipes.Application.Expenses.ExtractReceipt;
@@ -112,6 +113,8 @@ public static class DependencyInjection
         services.AddScoped<IDomainEventDispatcher, MediatRDomainEventDispatcher>();
         services.AddScoped<IRecipesDbContext>(sp => sp.GetRequiredService<RecipesDbContext>());
         services.AddScoped<IRecipeRepository, RecipeRepository>();
+        services.AddScoped<IRecipeSyncReader, RecipeRepository>();
+        services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ICookingLogRepository, CookingLogRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IShoppingListRepository, ShoppingListRepository>();
