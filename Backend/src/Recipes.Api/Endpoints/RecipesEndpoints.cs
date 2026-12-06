@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Recipes.Api.Extensions;
 using Recipes.Application.Recipes.AddIngredientToRecipe;
 using Recipes.Application.Recipes.AddRecipeVariation;
@@ -13,6 +14,7 @@ using Recipes.Application.Recipes.ImportRecipeFromUrl;
 using Recipes.Application.Recipes.ListRecipes;
 using Recipes.Application.Recipes.SearchRecipesByIngredient;
 using Recipes.Application.Recipes.SuggestIngredientSubstitutions;
+using Recipes.Application.Recipes.SyncRecipes;
 using Recipes.Application.Recipes.BatchAnalyseRecipes;
 using Recipes.Application.Recipes.ReviewRecipeDraft;
 using Recipes.Application.Recipes.CritiqueRecipe;
@@ -72,6 +74,12 @@ public static class RecipesEndpoints
         {
             var result = await sender.Send(new ListRecipesQuery(), ct);
             return result.ToHttpResult(recipes => Results.Ok(recipes));
+        });
+
+        group.MapGet("/sync", async (DateTimeOffset? changedSince, [FromQuery] Guid[]? ids, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new SyncRecipesQuery(changedSince, ids), ct);
+            return result.ToHttpResult(sync => Results.Ok(sync));
         });
 
         group.MapGet("/search", async (string ingredient, ISender sender, CancellationToken ct) =>
