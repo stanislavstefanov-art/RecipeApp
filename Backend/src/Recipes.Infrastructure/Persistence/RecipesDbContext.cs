@@ -42,6 +42,7 @@ public sealed class RecipesDbContext : DbContext, IRecipesDbContext
     public DbSet<RecipeRating> RecipeRatings => Set<RecipeRating>();
     public DbSet<CookingLogEntry> CookingLogEntries => Set<CookingLogEntry>();
     public DbSet<MeasurementUnit> MeasurementUnits => Set<MeasurementUnit>();
+    public DbSet<IdempotencyRecord> IdempotencyRecords => Set<IdempotencyRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

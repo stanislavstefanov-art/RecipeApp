@@ -143,6 +143,7 @@ app.UseCors("Frontend");
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<Recipes.Api.Idempotency.IdempotencyMiddleware>();
 
 app.MapHealthChecks("/health").AllowAnonymous();
 
