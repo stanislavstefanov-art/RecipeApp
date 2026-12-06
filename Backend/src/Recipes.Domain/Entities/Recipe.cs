@@ -31,6 +31,12 @@ public sealed class Recipe : Entity
 
     public string? ImageUrl { get; private set; }
 
+    /// <summary>Last change to the recipe or anything inside it. Maintained by persistence, not by callers.</summary>
+    public DateTimeOffset UpdatedAt { get; private set; }
+
+    /// <summary>Starts at 1 and increments once per saved change to the aggregate. Maintained by persistence.</summary>
+    public int Version { get; private set; }
+
     public IReadOnlyCollection<RecipeIngredient> Ingredients => _ingredients.AsReadOnly();
     public IReadOnlyCollection<RecipeStep> Steps => _steps.AsReadOnly();
     public IReadOnlyCollection<RecipeVariation> Variations => _variations.AsReadOnly();

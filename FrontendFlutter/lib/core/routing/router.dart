@@ -1,0 +1,44 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/screens/login_screen.dart';
+import '../../features/auth/screens/register_screen.dart';
+import '../../features/recipes/screens/recipe_detail_screen.dart';
+import '../../features/recipes/screens/recipe_list_screen.dart';
+import '../../features/settings/screens/settings_screen.dart';
+import '../auth/auth_providers.dart';
+import '../sync/sync_lifecycle_trigger.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final signedIn = ValueNotifier<bool>(ref.read(sessionProvider) != null);
+  ref.listen(sessionProvider, (_, next) => signedIn.value = next != null);
+  ref.onDispose(signedIn.dispose);
+
+  return GoRouter(
+    initialLocation: '/recipes',
+    refreshListenable: signedIn,
+    redirect: (context, state) {
+      final atAuth = state.matchedLocation == '/login' || state.matchedLocation == '/register';
+      if (!signedIn.value) return atAuth ? null : '/login';
+      return atAuth ? '/recipes' : null;
+    },
+    routes: [
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      ShellRoute(
+        builder: (_, _, child) => SyncLifecycleTrigger(child: child),
+        routes: [
+          GoRoute(
+            path: '/recipes',
+            builder: (_, _) => const RecipeListScreen(),
+            routes: [
+              GoRoute(path: ':id', builder: (_, state) => RecipeDetailScreen(recipeId: state.pathParameters['id']!)),
+            ],
+          ),
+          GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+        ],
+      ),
+    ],
+  );
+});

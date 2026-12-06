@@ -404,6 +404,16 @@ namespace Recipes.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(0);
 
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetimeoffset")
+                        .HasDefaultValueSql("SYSDATETIMEOFFSET()");
+
+                    b.Property<int>("Version")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.Property<string>("_appropriateForMealTypes")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -416,6 +426,8 @@ namespace Recipes.Infrastructure.Migrations
 
                     b.HasIndex("HouseholdId")
                         .HasFilter("[HouseholdId] IS NOT NULL");
+
+                    b.HasIndex("UpdatedAt");
 
                     b.ToTable("Recipes", (string)null);
                 });

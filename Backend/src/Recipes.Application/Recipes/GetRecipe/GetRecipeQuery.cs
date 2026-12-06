@@ -20,7 +20,9 @@ public sealed record RecipeDto(
     int Origin,
     int MealsPerCook,
     IReadOnlyList<int> AppropriateForMealTypes,
-    int Seasonality);
+    int Seasonality,
+    DateTimeOffset UpdatedAt = default,
+    int Version = 0);
 
 public sealed record IngredientDto(Guid Id, string Name, decimal Quantity, string Unit);
 

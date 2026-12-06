@@ -72,6 +72,16 @@ public sealed class RecipeConfiguration : IEntityTypeConfiguration<Recipe>
             .IsRequired(false)
             .HasMaxLength(2048);
 
+        builder.Property(r => r.UpdatedAt)
+            .IsRequired()
+            .HasDefaultValueSql("SYSDATETIMEOFFSET()");
+
+        builder.Property(r => r.Version)
+            .IsRequired()
+            .HasDefaultValue(1);
+
+        builder.HasIndex(r => r.UpdatedAt);
+
         builder.HasIndex(r => r.HouseholdId)
             .HasFilter("[HouseholdId] IS NOT NULL");
 

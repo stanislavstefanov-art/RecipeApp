@@ -5,7 +5,7 @@ using Recipes.Domain.Repositories;
 
 namespace Recipes.Infrastructure.Persistence;
 
-public sealed class RecipeRepository : IRecipeRepository
+public sealed class RecipeRepository : IRecipeRepository, IRecipeSyncReader
 {
     private readonly RecipesDbContext _db;
 
@@ -62,4 +62,44 @@ public sealed class RecipeRepository : IRecipeRepository
 
     public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
         => await _db.SaveChangesAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<RecipeSyncIndexEntry>> GetSyncIndexAsync(CancellationToken cancellationToken = default)
+    {
+        var rows = await _db.Recipes
+            .AsNoTracking()
+            .Select(r => new { r.Id, r.HouseholdId })
+            .ToListAsync(cancellationToken);
+        return rows.Select(r => new RecipeSyncIndexEntry(r.Id, r.HouseholdId)).ToList();
+    }
+
+    public async Task<IReadOnlyList<Recipe>> GetChangedWithDetailsAsync(
+        DateTimeOffset? changedSince,
+        CancellationToken cancellationToken = default)
+    {
+        var query = WithDetails();
+        if (changedSince is { } since)
+        {
+            query = query.Where(r => r.UpdatedAt > since);
+        }
+        return await query.ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Recipe>> GetByIdsWithDetailsAsync(
+        IReadOnlyCollection<RecipeId> ids,
+        CancellationToken cancellationToken = default)
+    {
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+        var idList = ids.ToList();
+        return await WithDetails().Where(r => idList.Contains(r.Id)).ToListAsync(cancellationToken);
+    }
+
+    private IQueryable<Recipe> WithDetails() => _db.Recipes
+        .AsNoTracking()
+        .AsSplitQuery()
+        .Include(r => r.Ingredients)
+        .Include(r => r.Steps)
+        .Include(r => r.Ratings);
 }

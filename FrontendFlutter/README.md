@@ -1,0 +1,32 @@
+# RecipesApp — Flutter (Android)
+
+Offline-first Android client for the RecipesApp API. Third, independent frontend (see
+`Docs/adr/0003-flutter-android-frontend.md`). Phase FL-1: sign-in, sync pull, recipes read-only
+(`Docs/specs/FL-1-flutter-foundation.md`).
+
+## Commands (from `FrontendFlutter/`)
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # drift code
+flutter gen-l10n                                           # ARB -> AppLocalizations
+flutter analyze
+flutter test
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5106
+```
+
+## Running against the local API
+
+1. From the repo root: `dotnet run --project Backend/src/Recipes.Api` (mock mode seeds `demo@local` / `demo1234`).
+2. **Emulator:** the default `API_BASE_URL` (`http://10.0.2.2:5106`) reaches the host's `localhost:5106`.
+3. **Physical phone:** run the API with `--launch-profile http-lan` (listens on all interfaces, so allow it through
+   the Windows firewall), then `flutter run --dart-define=API_BASE_URL=http://<pc-lan-ip>:5106`.
+4. Debug builds allow plain HTTP; release builds are HTTPS-only.
+
+## Notes
+
+- One local database per user (`recipes_<userId>`); logging out keeps it on the device.
+- Languages: Bulgarian (default) and English, chosen in Settings (not from the device language). Translations are
+  `lib/core/l10n/app_{bg,en}.arb`; enum labels are ICU `select` messages keyed `v<int>`, e.g.
+  `l10n.enumsRecipeType('v${recipe.recipeType}')`.
+- In widget tests that watch a drift stream, call `unmountScreen(tester)` at the end (see `test/support/pump_app.dart`).
