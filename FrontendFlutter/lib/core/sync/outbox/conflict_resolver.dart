@@ -8,23 +8,17 @@ import 'outbox_repository.dart';
 /// What the user can do with an edit that could not be applied. Every choice needs the server's current version of
 /// the recipe: the snapshot saved when the 409 came back, or a fresh fetch (which fails offline — nothing changes then).
 class ConflictResolver {
-  ConflictResolver({
-    required RecipesRepository repository,
-    required OutboxRepository outbox,
-    required OutboxSender sender,
-  })  : _repository = repository,
-        _outbox = outbox,
-        _sender = sender;
+  ConflictResolver({required this.repository, required this.outbox, required this.sender});
 
-  final RecipesRepository _repository;
-  final OutboxRepository _outbox;
-  final OutboxSender _sender;
+  final RecipesRepository repository;
+  final OutboxRepository outbox;
+  final OutboxSender sender;
 
   /// Keep my change: re-queue it, now "seeing" the server's value, so it overwrites that value.
   Future<void> keepMine(OutboxCommand command) async {
     final server = await _server(command);
     if (server == null) {
-      await _outbox.park(
+      await outbox.park(
         command.id,
         OutboxStatus.rejected,
         errorCode: 'Recipe.NotFound',
@@ -35,7 +29,7 @@ class ConflictResolver {
 
     final payload = _withServerAsExpected(command, server);
     if (payload == null) {
-      await _outbox.park(
+      await outbox.park(
         command.id,
         OutboxStatus.rejected,
         errorCode: command.type == OutboxType.updateStep ? 'Step.NotFound' : 'Ingredient.NotFound',
@@ -43,14 +37,14 @@ class ConflictResolver {
       );
       return;
     }
-    await _outbox.requeue(command.id, payload: payload);
+    await outbox.requeue(command.id, payload: payload);
   }
 
   /// Keep the server's version: drop my edits to that field and show the server's value.
   Future<void> keepServer(OutboxCommand command) async {
     final server = await _server(command);
     final chain = [
-      for (final c in await _outbox.all())
+      for (final c in await outbox.all())
         if (c.recipeId == command.recipeId && c.type == command.type && c.targetId == command.targetId) c,
     ];
     await _dropAndRestore(command.recipeId, chain, server);
@@ -59,7 +53,7 @@ class ConflictResolver {
   /// Throw away a refused or stale edit — and everything that depended on it.
   Future<void> discard(OutboxCommand command) async {
     final server = await _server(command);
-    final all = await _outbox.all();
+    final all = await outbox.all();
     final dropped = [
       for (final c in all)
         if (c.recipeId == command.recipeId &&
@@ -74,22 +68,22 @@ class ConflictResolver {
   Future<void> _dropAndRestore(String recipeId, List<OutboxCommand> dropped, Map<String, dynamic>? server) async {
     if (server == null) {
       // Gone from the server: nothing left to keep.
-      await _outbox.deleteAllForRecipe(recipeId);
-      await _repository.applyPull(upserts: [], removeIds: {recipeId});
+      await outbox.deleteAllForRecipe(recipeId);
+      await repository.applyPull(upserts: [], removeIds: {recipeId});
       return;
     }
 
     for (final c in dropped) {
-      await _outbox.delete(c.id);
+      await outbox.delete(c.id);
     }
 
-    if (!(await _outbox.recipeIdsWithCommands()).contains(recipeId)) {
-      await _repository.applyPull(upserts: [RecipeDto.fromJson(server)], removeIds: {});
+    if (!(await outbox.recipeIdsWithCommands()).contains(recipeId)) {
+      await repository.applyPull(upserts: [RecipeDto.fromJson(server)], removeIds: {});
       return;
     }
 
     for (final c in dropped) {
-      await _repository.restoreFromServer(recipeId, c.type, c.targetId, server);
+      await repository.restoreFromServer(recipeId, c.type, c.targetId, server);
     }
   }
 
@@ -98,7 +92,7 @@ class ConflictResolver {
     final saved = command.serverSnapshot;
     if (saved != null) return saved;
     try {
-      return await _sender.fetchRecipe(command.recipeId);
+      return await sender.fetchRecipe(command.recipeId);
     } on ApiProblemException catch (e) {
       if (e.statusCode == 404) return null;
       rethrow;

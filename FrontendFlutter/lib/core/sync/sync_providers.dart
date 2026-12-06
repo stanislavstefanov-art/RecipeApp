@@ -8,6 +8,10 @@ import '../auth/auth_providers.dart';
 import '../db/app_database.dart';
 import '../settings/settings_providers.dart';
 import 'drift_sync_state_store.dart';
+import 'outbox/conflict_resolver.dart';
+import 'outbox/http_outbox_sender.dart';
+import 'outbox/outbox_command.dart';
+import 'outbox/outbox_pusher.dart';
 import 'outbox/outbox_repository.dart';
 import 'sync_engine.dart';
 import 'sync_ports.dart';
@@ -24,6 +28,22 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 final outboxRepositoryProvider = Provider<OutboxRepository>((ref) => OutboxRepository(ref.watch(databaseProvider)));
 
+final outboxSenderProvider = Provider<OutboxSender>((ref) => HttpOutboxSender(ref.watch(apiClientProvider)));
+
+final outboxCountsProvider = StreamProvider<OutboxCounts>((ref) => ref.watch(outboxRepositoryProvider).watchCounts());
+
+final recipeOutboxStatesProvider =
+    StreamProvider<Map<String, RecipeOutboxState>>((ref) => ref.watch(outboxRepositoryProvider).watchRecipeStates());
+
+final parkedCommandsProvider =
+    StreamProvider<List<OutboxCommand>>((ref) => ref.watch(outboxRepositoryProvider).watchParked());
+
+final conflictResolverProvider = Provider<ConflictResolver>((ref) => ConflictResolver(
+      repository: ref.watch(recipesRepositoryProvider),
+      outbox: ref.watch(outboxRepositoryProvider),
+      sender: ref.watch(outboxSenderProvider),
+    ));
+
 final syncStateStoreProvider = Provider<SyncStateStore>((ref) => DriftSyncStateStore(ref.watch(databaseProvider)));
 
 final syncEngineProvider = Provider<SyncEngine>((ref) {
@@ -38,6 +58,8 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
     ],
     state: ref.watch(syncStateStoreProvider),
     schedule: SyncSchedule(interval: Duration(hours: hours)),
+    push: OutboxPusher(ref.watch(outboxRepositoryProvider), ref.watch(outboxSenderProvider)).push,
+    oldestPendingAt: ref.watch(outboxRepositoryProvider).oldestPendingCreatedAt,
   );
 });
 
@@ -55,10 +77,10 @@ class SyncController extends AsyncNotifier<SyncStatus> {
   Future<SyncStatus> build() async => SyncStatus(meta: await ref.watch(syncStateStoreProvider).readMeta());
 
   /// [manual] = pull-to-refresh / "Sync now": ignores the schedule and back-off.
-  Future<SyncRunResult> sync({bool manual = false}) async {
+  Future<SyncRunResult> sync({bool manual = false, bool afterEdit = false}) async {
     final store = ref.read(syncStateStoreProvider);
     state = AsyncData(SyncStatus(meta: state.value?.meta ?? await store.readMeta(), running: manual));
-    final result = await ref.read(syncEngineProvider).run(manual: manual);
+    final result = await ref.read(syncEngineProvider).run(manual: manual, afterEdit: afterEdit);
     state = AsyncData(SyncStatus(meta: await store.readMeta()));
     return result;
   }
