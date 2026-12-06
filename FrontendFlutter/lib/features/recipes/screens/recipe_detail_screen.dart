@@ -51,8 +51,12 @@ class RecipeDetailScreen extends ConsumerWidget {
 
 /// Runs an edit and restarts the quiet period after which a push may happen.
 Future<void> _edit(WidgetRef ref, Future<void> Function(RecipeEditor editor) action) async {
-  await action(ref.read(recipeEditorProvider));
-  ref.read(editSyncSchedulerProvider).noteEdit();
+  // Capture before awaiting: the screen may be gone (user pressed Back) by the time the edit finishes, and `ref`
+  // must not be used after that. The edit is saved and should still arm the push timer.
+  final editor = ref.read(recipeEditorProvider);
+  final scheduler = ref.read(editSyncSchedulerProvider);
+  await action(editor);
+  scheduler.noteEdit();
 }
 
 class _DetailBody extends ConsumerWidget {

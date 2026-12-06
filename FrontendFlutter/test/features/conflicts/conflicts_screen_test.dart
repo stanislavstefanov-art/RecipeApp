@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:recipes_flutter/core/api/api_exceptions.dart';
+import 'package:recipes_flutter/core/sync/outbox/conflict_resolver.dart';
 import 'package:recipes_flutter/core/sync/outbox/outbox_command.dart';
 import 'package:recipes_flutter/features/conflicts/screens/conflicts_screen.dart';
 
@@ -52,6 +53,29 @@ void main() {
     return (await h.outbox.all()).single;
   }
 
+  testWidgets('resolving shows no error toast even when the card is removed before the action returns', (tester) async {
+    // On a real phone the database lives in a background isolate, so frames render *during* the action and the card is
+    // already gone when it finishes. A resolver that keeps going after its work is done reproduces that.
+    final slow = _SlowResolver(h);
+    final c = await parkRename(snapshot: server(name: 'Theirs'));
+    await pumpRouted(tester, routes, '/conflicts', h.overridesWith(conflictResolver: slow));
+
+    await tester.tap(find.byKey(Key('keep-server-${c.id}')));
+    // Small steps: render frames (which drop the card) while the resolver is still finishing.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 10));
+    await tester.pump(const Duration(milliseconds: 10));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+
+    expect(await h.outbox.all(), isEmpty);
+    expect(find.byKey(const Key('conflicts-empty')), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing, reason: 'the resolve succeeded; an error toast would be wrong');
+    expect(h.scheduler.edits, greaterThan(0), reason: 'the edit-sync timer must still be armed after the card is gone');
+
+    await unmountAll(tester);
+  });
+
   testWidgets('with nothing parked it says so', (tester) async {
     await open(tester);
 
@@ -85,6 +109,7 @@ void main() {
     expect((await h.repo.watchDetail('r1').first)!.recipe.name, 'Theirs');
     expect(find.byKey(const Key('conflicts-empty')), findsOneWidget);
     expect(h.scheduler.edits, greaterThan(0));
+    expect(find.byType(SnackBar), findsNothing, reason: 'a successful resolve must not show an error toast');
 
     await unmountAll(tester);
   });
@@ -100,6 +125,7 @@ void main() {
     expect(again.status, OutboxStatus.pending);
     expect(again.payload, {'name': 'Mine', 'expectedName': 'Theirs'});
     expect(find.byKey(const Key('conflicts-empty')), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing, reason: 'a successful resolve must not show an error toast');
 
     await unmountAll(tester);
   });
@@ -117,6 +143,7 @@ void main() {
 
     expect(await h.outbox.all(), isEmpty);
     expect((await h.repo.watchDetail('r1').first)!.recipe.name, 'Soup');
+    expect(find.byType(SnackBar), findsNothing, reason: 'a successful discard must not show an error toast');
 
     await unmountAll(tester);
   });
@@ -145,4 +172,15 @@ void main() {
 
     await unmountAll(tester);
   });
+}
+
+/// Does the real work, then keeps the future pending a little longer so the screen rebuilds (and drops the card) first.
+class _SlowResolver extends ConflictResolver {
+  _SlowResolver(EditHarness h) : super(repository: h.repo, outbox: h.outbox, sender: h.sender);
+
+  @override
+  Future<void> keepServer(OutboxCommand command) async {
+    await super.keepServer(command);
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+  }
 }
