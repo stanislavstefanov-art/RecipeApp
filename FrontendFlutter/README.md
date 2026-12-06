@@ -35,3 +35,13 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5106
   `lib/core/l10n/app_{bg,en}.arb`; enum labels are ICU `select` messages keyed `v<int>`, e.g.
   `l10n.enumsRecipeType('v${recipe.recipeType}')`.
 - In widget tests that watch a drift stream, call `unmountScreen(tester)` at the end (see `test/support/pump_app.dart`).
+
+## Launcher icon
+
+Chef's hat with a utensil medal (see `Docs/specs/FL-ICON-1-launcher-icon.md`). The SVGs in `assets/icon/src` are the source of truth; after editing one run:
+
+```powershell
+pwsh tool/icon/render-icons.ps1
+dart run flutter_launcher_icons
+python tool/icon/verify_icons.py
+```
