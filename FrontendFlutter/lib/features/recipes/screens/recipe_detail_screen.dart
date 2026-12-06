@@ -115,7 +115,9 @@ class _DetailBody extends ConsumerWidget {
             label: Text('${l10n.recipesOrigin}: ${l10n.enumsRecipeOrigin('v${r.origin}')}'),
             onPressed: () => chooseEnum(
               title: l10n.recipesOrigin,
-              options: <int?, String>{for (final v in [1, 2, 3]) v: l10n.enumsRecipeOrigin('v$v')},
+              // The server only lets an existing recipe be switched to Home or Borrowed; Bought (3) can exist
+              // but is refused by PUT /origin, so offering it would just queue an edit that gets rejected.
+              options: <int?, String>{for (final v in [1, 2]) v: l10n.enumsRecipeOrigin('v$v')},
               current: r.origin,
               apply: (e, v) => e.setOrigin(id, v!),
             ),

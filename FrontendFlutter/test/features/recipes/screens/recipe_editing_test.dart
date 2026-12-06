@@ -107,6 +107,23 @@ void main() {
       await unmountAll(tester);
     });
 
+    testWidgets('origin can only be changed to Home or Borrowed (the server refuses Bought)', (tester) async {
+      await openDetail(tester);
+
+      await tester.tap(find.byKey(const Key('chip-origin')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('option-1')), findsOneWidget);
+      expect(find.byKey(const Key('option-2')), findsOneWidget);
+      expect(find.byKey(const Key('option-3')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('option-2')));
+      await tester.pumpAndSettle();
+      expect((await h.outbox.all()).single.payload, {'value': 2, 'expected': 1});
+
+      await unmountAll(tester);
+    });
+
     testWidgets('choosing a type through the chip queues setType', (tester) async {
       await openDetail(tester);
 
