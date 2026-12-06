@@ -8,13 +8,16 @@ namespace Recipes.Infrastructure.Persistence;
 public sealed class RecipesDbContext : DbContext, IRecipesDbContext
 {
     private readonly IDomainEventDispatcher _dispatcher;
+    private readonly TimeProvider _time;
 
     public RecipesDbContext(
         DbContextOptions<RecipesDbContext> options,
-        IDomainEventDispatcher dispatcher)
+        IDomainEventDispatcher dispatcher,
+        TimeProvider? time = null)
         : base(options)
     {
         _dispatcher = dispatcher;
+        _time = time ?? TimeProvider.System;
     }
 
     public DbSet<Recipe> Recipes => Set<Recipe>();
@@ -63,5 +66,17 @@ public sealed class RecipesDbContext : DbContext, IRecipesDbContext
             await _dispatcher.DispatchAsync(events, cancellationToken);
 
         return result;
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        RecipeSyncFieldsStamper.Stamp(ChangeTracker, _time.GetUtcNow());
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        RecipeSyncFieldsStamper.Stamp(ChangeTracker, _time.GetUtcNow());
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
 }
