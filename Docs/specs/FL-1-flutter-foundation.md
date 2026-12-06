@@ -140,8 +140,8 @@ cannot generate `rowversion`, and the integer works identically on in-memory and
 - `SyncRecipesQuery(DateTimeOffset? ChangedSince, IReadOnlyList<Guid>? Ids) : IRequest<ErrorOr<RecipeSyncDto>>`
 - `SyncRecipesValidator` — `ChangedSince` not in the future (allow 5 min clock skew); `Ids` at most 200 entries.
 - `SyncRecipesHandler` — scope = `ICurrentUser.GetHouseholdIdsAsync` exactly like `ListRecipesHandler`.
-  `items` = visible recipes with `UpdatedAt > ChangedSince` (all when null) **union** visible recipes whose id is in
-  `Ids`; `liveIds` = ids of all visible recipes; `serverTime` = `TimeProvider` now, captured **before** querying (so
+  `items`: no parameters → all visible recipes; `ChangedSince` only → visible recipes with `UpdatedAt > ChangedSince`;
+  `Ids` only → just those visible recipes; both → union; `liveIds` = ids of all visible recipes; `serverTime` = `TimeProvider` now, captured **before** querying (so
   a change committed during the query is picked up next time rather than lost).
 - `RecipeSyncDto(DateTimeOffset ServerTime, IReadOnlyList<RecipeDto> Items, IReadOnlyList<Guid> LiveIds)`.
 - `RecipeDto` gains `UpdatedAt` and `Version` (appended; web apps ignore unknown fields). The mapping from
