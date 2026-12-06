@@ -12,5 +12,9 @@ public sealed class AddStepToRecipeValidator : AbstractValidator<AddStepToRecipe
         RuleFor(x => x.Instruction)
             .NotEmpty()
             .MaximumLength(1000);
+
+        RuleFor(x => x.Id)
+            .NotEqual(Guid.Empty)
+            .When(x => x.Id.HasValue);
     }
 }

@@ -5,7 +5,7 @@ using Recipes.Domain.Repositories;
 
 namespace Recipes.Infrastructure.Persistence;
 
-public sealed class RecipeRepository : IRecipeRepository, IRecipeSyncReader
+public sealed class RecipeRepository : IRecipeRepository, IRecipeSyncReader, IRecipeChildIdLookup
 {
     private readonly RecipesDbContext _db;
 
@@ -95,6 +95,14 @@ public sealed class RecipeRepository : IRecipeRepository, IRecipeSyncReader
         var idList = ids.ToList();
         return await WithDetails().Where(r => idList.Contains(r.Id)).ToListAsync(cancellationToken);
     }
+
+    public Task<bool> IngredientIdUsedByOtherRecipeAsync(
+        RecipeIngredientId id, RecipeId recipeId, CancellationToken cancellationToken = default)
+        => _db.Ingredients.AsNoTracking().AnyAsync(i => i.Id == id && i.RecipeId != recipeId, cancellationToken);
+
+    public Task<bool> StepIdUsedByOtherRecipeAsync(
+        RecipeStepId id, RecipeId recipeId, CancellationToken cancellationToken = default)
+        => _db.RecipeSteps.AsNoTracking().AnyAsync(s => s.Id == id && s.RecipeId != recipeId, cancellationToken);
 
     private IQueryable<Recipe> WithDetails() => _db.Recipes
         .AsNoTracking()

@@ -48,7 +48,7 @@ public static class RecipesEndpoints
 
         group.MapPost("/", async (CreateRecipeRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new CreateRecipeCommand(request.Name, request.HouseholdId, request.RecipeType, request.IsImported, request.DifficultyLevel, request.Origin), ct);
+            var result = await sender.Send(new CreateRecipeCommand(request.Name, request.HouseholdId, request.RecipeType, request.IsImported, request.DifficultyLevel, request.Origin, request.Id), ct);
             return result.ToHttpResult(response => Results.Created($"/api/recipes/{response.Id}", response));
         });
 
@@ -97,7 +97,7 @@ public static class RecipesEndpoints
         group.MapPost("/{id:guid}/ingredients", async (Guid id, AddIngredientToRecipeRequest request, ISender sender, CancellationToken ct) =>
         {
             var result = await sender.Send(
-                new AddIngredientToRecipeCommand(id, request.Name, request.Quantity, request.Unit),
+                new AddIngredientToRecipeCommand(id, request.Name, request.Quantity, request.Unit, request.Id),
                 ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
@@ -105,7 +105,7 @@ public static class RecipesEndpoints
         group.MapPost("/{id:guid}/steps", async (Guid id, AddStepToRecipeRequest request, ISender sender, CancellationToken ct) =>
         {
             var result = await sender.Send(
-                new AddStepToRecipeCommand(id, request.Instruction),
+                new AddStepToRecipeCommand(id, request.Instruction, request.Id),
                 ct);
             return result.ToHttpResult(_ => Results.NoContent());
         });
@@ -306,7 +306,7 @@ public static class RecipesEndpoints
     }
 }
 
-public sealed record CreateRecipeRequest(string Name, Guid HouseholdId, int RecipeType = 1, bool IsImported = false, int? DifficultyLevel = null, int Origin = 1);
+public sealed record CreateRecipeRequest(string Name, Guid HouseholdId, int RecipeType = 1, bool IsImported = false, int? DifficultyLevel = null, int Origin = 1, Guid? Id = null);
 
 public sealed record SetRecipeDifficultyRequest(int? DifficultyLevel);
 

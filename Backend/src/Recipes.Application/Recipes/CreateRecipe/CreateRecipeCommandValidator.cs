@@ -12,5 +12,9 @@ public sealed class CreateRecipeCommandValidator : AbstractValidator<CreateRecip
 
         RuleFor(x => x.HouseholdId)
             .NotEmpty();
+
+        RuleFor(x => x.Id)
+            .NotEqual(Guid.Empty)
+            .When(x => x.Id.HasValue);
     }
 }

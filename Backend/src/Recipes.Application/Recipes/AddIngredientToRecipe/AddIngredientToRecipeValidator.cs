@@ -18,6 +18,10 @@ public sealed class AddIngredientToRecipeValidator : AbstractValidator<AddIngred
 
         RuleFor(x => x.Quantity)
             .GreaterThan(0);
+
+        RuleFor(x => x.Id)
+            .NotEqual(Guid.Empty)
+            .When(x => x.Id.HasValue);
     }
 }
 
