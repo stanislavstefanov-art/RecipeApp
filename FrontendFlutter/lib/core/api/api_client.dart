@@ -27,7 +27,11 @@ class ApiClient {
   Future<Object?> getJson(String path, {Map<String, Object?>? query}) =>
       _send(() => _dio.get<Object?>(path, queryParameters: query));
 
-  Future<Object?> postJson(String path, Object body) => _send(() => _dio.post<Object?>(path, data: body));
+  Future<Object?> postJson(String path, Object body, {Map<String, String>? headers}) =>
+      _send(() => _dio.post<Object?>(path, data: body, options: Options(headers: headers)));
+
+  Future<Object?> putJson(String path, Object body, {Map<String, String>? headers}) =>
+      _send(() => _dio.put<Object?>(path, data: body, options: Options(headers: headers)));
 
   Future<Object?> _send(Future<Response<Object?>> Function() call) async {
     try {
