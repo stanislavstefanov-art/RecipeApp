@@ -8,10 +8,12 @@ namespace Recipes.Application.Recipes.AddStepToRecipe;
 public sealed class AddStepToRecipeHandler : IRequestHandler<AddStepToRecipeCommand, ErrorOr<Success>>
 {
     private readonly IRecipeRepository _repository;
+    private readonly IRecipeChildIdLookup _childIds;
 
-    public AddStepToRecipeHandler(IRecipeRepository repository)
+    public AddStepToRecipeHandler(IRecipeRepository repository, IRecipeChildIdLookup childIds)
     {
         _repository = repository;
+        _childIds = childIds;
     }
 
     public async Task<ErrorOr<Success>> Handle(
@@ -19,7 +21,6 @@ public sealed class AddStepToRecipeHandler : IRequestHandler<AddStepToRecipeComm
         CancellationToken cancellationToken)
     {
         var recipeId = RecipeId.From(request.RecipeId);
-
         var recipe = await _repository.GetByIdAsync(recipeId, cancellationToken);
 
         if (recipe is null)
@@ -27,8 +28,23 @@ public sealed class AddStepToRecipeHandler : IRequestHandler<AddStepToRecipeComm
             return Error.NotFound("Recipe.NotFound", $"Recipe '{request.RecipeId}' was not found.");
         }
 
-        recipe.AddStep(request.Instruction);
-        await _repository.SaveChangesAsync(cancellationToken);
+        RecipeStepId? clientId = null;
+        if (request.Id.HasValue)
+        {
+            clientId = RecipeStepId.From(request.Id.Value);
+            if (await _childIds.StepIdUsedByOtherRecipeAsync(clientId.Value, recipeId, cancellationToken))
+            {
+                return Error.Conflict("Step.IdInUse", "This step id is already in use.");
+            }
+        }
+
+        var alreadyThere = clientId.HasValue && recipe.Steps.Any(s => s.Id == clientId.Value);
+        recipe.AddStep(request.Instruction, clientId);
+
+        if (!alreadyThere)
+        {
+            await _repository.SaveChangesAsync(cancellationToken);
+        }
 
         return Result.Success;
     }

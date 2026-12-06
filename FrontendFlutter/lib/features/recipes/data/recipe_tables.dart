@@ -16,6 +16,7 @@ class Recipes extends Table {
   TextColumn get appropriateForMealTypes => text()();
   IntColumn get seasonality => integer()();
   IntColumn get myRatingStars => integer().nullable()();
+  TextColumn get householdId => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
   IntColumn get version => integer()();
 

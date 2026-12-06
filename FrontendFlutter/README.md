@@ -1,8 +1,13 @@
 # RecipesApp — Flutter (Android)
 
 Offline-first Android client for the RecipesApp API. Third, independent frontend (see
-`Docs/adr/0003-flutter-android-frontend.md`). Phase FL-1: sign-in, sync pull, recipes read-only
-(`Docs/specs/FL-1-flutter-foundation.md`).
+`Docs/adr/0003-flutter-android-frontend.md`).
+
+- **FL-1** (`Docs/specs/FL-1-flutter-foundation.md`): sign-in, sync pull, recipes read-only.
+- **FL-2** (`Docs/specs/FL-2-offline-recipe-editing.md`): create and edit recipes offline (name, attributes,
+  ingredients, steps, ratings). Edits are applied locally at once and queued in an outbox; the next sync pushes them,
+  then pulls. An edit that someone else also changed on the same field is never overwritten silently: it appears under
+  **Changes needing attention** (Keep mine / Keep server / Discard). Deletes and image upload come in FL-2.1.
 
 ## Commands (from `FrontendFlutter/`)
 

@@ -1,28 +1,37 @@
 import 'dart:math';
 
 import '../api/api_exceptions.dart';
+import 'outbox/outbox_pusher.dart';
 import 'sync_ports.dart';
 import 'sync_schedule.dart';
 
 enum SyncRunStatus { synced, notDue, busy, failed, signInNeeded }
 
 class SyncRunResult {
-  const SyncRunResult(this.status, {this.changed = 0});
+  const SyncRunResult(this.status, {this.changed = 0, this.pushed = 0, this.parked = 0});
 
   final SyncRunStatus status;
 
-  /// Records upserted or removed locally in this run.
+  /// Records upserted or removed locally by the pull.
   final int changed;
+
+  /// Queued edits the server accepted.
+  final int pushed;
+
+  /// Queued edits parked this run (conflicts and rejections) that need the user.
+  final int parked;
 }
 
-/// Pull-only sync (FL-1). Pure Dart over ports so it is tested without Flutter.
-/// The watermark is the server's `serverTime`, written only after the resource committed the pull.
+/// One sync run: push the queued edits, then pull what changed. Pure Dart over ports so it is tested without
+/// Flutter. The watermark is the server's `serverTime`, written only after the resource committed the pull.
 class SyncEngine {
   SyncEngine({
     required this.resources,
     required this.state,
     required this.schedule,
     DateTime Function()? clock,
+    this.push,
+    this.oldestPendingAt,
   }) : _clock = clock ?? (() => DateTime.now().toUtc());
 
   static const maxIdsPerRequest = 200;
@@ -31,17 +40,26 @@ class SyncEngine {
   final SyncStateStore state;
   final SyncSchedule schedule;
   final DateTime Function() _clock;
+
+  /// Replays the offline edit queue; null when the app has no editing (pull-only).
+  final Future<PushResult> Function()? push;
+
+  /// When the oldest queued edit was made, for the "never wait more than 6 h" rule.
+  final Future<DateTime?> Function()? oldestPendingAt;
   bool _running = false;
 
-  Future<SyncRunResult> run({bool manual = false}) async {
+  /// [manual] = the user asked (ignores the schedule and back-off). [afterEdit] = the debounced run after an edit
+  /// (only if the server was reached recently).
+  Future<SyncRunResult> run({bool manual = false, bool afterEdit = false}) async {
     if (_running) return const SyncRunResult(SyncRunStatus.busy);
     _running = true;
     try {
       final meta = await state.readMeta();
       final startedAt = _clock();
-      if (!schedule.isDue(meta, startedAt, manual: manual)) {
-        return const SyncRunResult(SyncRunStatus.notDue);
-      }
+      final due = afterEdit
+          ? push != null && schedule.isDueAfterEdit(meta, startedAt)
+          : schedule.isDue(meta, startedAt, manual: manual, oldestPendingAt: await oldestPendingAt?.call());
+      if (!due) return const SyncRunResult(SyncRunStatus.notDue);
       return await _runDue(meta, startedAt);
     } finally {
       _running = false;
@@ -50,9 +68,11 @@ class SyncEngine {
 
   Future<SyncRunResult> _runDue(SyncMeta meta, DateTime startedAt) async {
     try {
+      final pushed = await push?.call() ?? const PushResult();
       var changed = 0;
       for (final resource in resources) {
-        changed += await _pull(resource);
+        final refetch = resource.kind == 'recipes' ? pushed.drainedRecipeIds : const <String>{};
+        changed += await _pull(resource, refetch);
       }
       final finishedAt = _clock();
       await state.writeMeta(SyncMeta(
@@ -61,7 +81,7 @@ class SyncEngine {
         lastServerContactAt: finishedAt,
         lastOutcome: SyncOutcome.synced,
       ));
-      return SyncRunResult(SyncRunStatus.synced, changed: changed);
+      return SyncRunResult(SyncRunStatus.synced, changed: changed, pushed: pushed.sent, parked: pushed.parked);
     } on UnauthorizedException {
       await state.writeMeta(SyncMeta(
         lastAttemptAt: startedAt,
@@ -93,13 +113,16 @@ class SyncEngine {
         lastOutcome: SyncOutcome.failed,
       ));
 
-  Future<int> _pull(SyncResource resource) async {
+  Future<int> _pull(SyncResource resource, Set<String> refetch) async {
     final watermark = await state.readWatermark(resource.kind);
     final first = await resource.fetchChanges(watermark);
     final local = await resource.localIds();
     final live = first.liveIds.toSet();
 
-    final missing = live.difference(local).difference(first.itemIds.toSet()).toList();
+    // Unknown locally (e.g. a household was joined) or just drained from the outbox (the pull skipped it while
+    // it had queued edits): fetch by id.
+    final wanted = {...live.difference(local), ...refetch.intersection(live)}..removeAll(first.itemIds);
+    final missing = wanted.toList();
     final batches = [first];
     for (var i = 0; i < missing.length; i += maxIdsPerRequest) {
       batches.add(await resource.fetchByIds(missing.sublist(i, min(i + maxIdsPerRequest, missing.length))));

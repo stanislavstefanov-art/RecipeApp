@@ -48,8 +48,14 @@ public sealed class Recipe : Entity
 
     private Recipe() { }
 
-    public Recipe(string name, HouseholdId? householdId = null)
+    /// <param name="id">Optional client-supplied id (offline-created recipes); generated when omitted.</param>
+    public Recipe(string name, HouseholdId? householdId = null, RecipeId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         Name = new RecipeName(name);
         HouseholdId = householdId;
         RaiseDomainEvent(new RecipeCreated(Id, Name));
@@ -68,7 +74,8 @@ public sealed class Recipe : Entity
         RaiseDomainEvent(new RecipeRenamed(Id, Name));
     }
 
-    public void AddIngredient(string name, decimal quantity, string unit)
+    /// <param name="id">Optional client-supplied id. Re-adding an id already in this recipe is a no-op (retry-safe).</param>
+    public RecipeIngredient AddIngredient(string name, decimal quantity, string unit, RecipeIngredientId? id = null)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -80,7 +87,16 @@ public sealed class Recipe : Entity
             throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
         }
 
-        var ingredient = new RecipeIngredient(Id, name.Trim(), quantity, unit?.Trim() ?? string.Empty);
+        if (id.HasValue)
+        {
+            var existing = _ingredients.SingleOrDefault(i => i.Id == id.Value);
+            if (existing is not null)
+            {
+                return existing;
+            }
+        }
+
+        var ingredient = new RecipeIngredient(Id, name.Trim(), quantity, unit?.Trim() ?? string.Empty, id);
         _ingredients.Add(ingredient);
 
         RaiseDomainEvent(new RecipeIngredientAdded(
@@ -89,18 +105,32 @@ public sealed class Recipe : Entity
             ingredient.Name,
             ingredient.Quantity,
             ingredient.Unit));
+
+        return ingredient;
     }
 
-    public void AddStep(string instruction)
+    /// <param name="id">Optional client-supplied id. Re-adding an id already in this recipe is a no-op (retry-safe).</param>
+    public RecipeStep AddStep(string instruction, RecipeStepId? id = null)
     {
         if (string.IsNullOrWhiteSpace(instruction))
         {
             throw new ArgumentException("Step instruction cannot be empty.", nameof(instruction));
         }
 
-        var step = new RecipeStep(Id, _steps.Count + 1, instruction.Trim());
+        if (id.HasValue)
+        {
+            var existing = _steps.SingleOrDefault(s => s.Id == id.Value);
+            if (existing is not null)
+            {
+                return existing;
+            }
+        }
+
+        var step = new RecipeStep(Id, _steps.Count + 1, instruction.Trim(), id);
         _steps.Add(step);
         RaiseDomainEvent(new StepAdded(Id, step.Order, step.Instruction));
+
+        return step;
     }
 
     public bool RemoveIngredient(RecipeIngredientId ingredientId)

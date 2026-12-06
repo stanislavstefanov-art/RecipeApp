@@ -12,8 +12,13 @@ public sealed class RecipeIngredient
 
     private RecipeIngredient() { }
 
-    internal RecipeIngredient(RecipeId recipeId, string name, decimal quantity, string unit)
+    internal RecipeIngredient(RecipeId recipeId, string name, decimal quantity, string unit, RecipeIngredientId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         RecipeId = recipeId;
         Name = name;
         Quantity = quantity;

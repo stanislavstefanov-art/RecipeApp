@@ -21,7 +21,7 @@ class _FakeSyncController extends SyncController {
   Future<SyncStatus> build() async => SyncStatus(meta: meta);
 
   @override
-  Future<SyncRunResult> sync({bool manual = false}) async => const SyncRunResult(SyncRunStatus.synced);
+  Future<SyncRunResult> sync({bool manual = false, bool afterEdit = false}) async => const SyncRunResult(SyncRunStatus.synced);
 }
 
 void main() {

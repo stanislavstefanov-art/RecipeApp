@@ -18,6 +18,7 @@ class RecipeDto {
     required this.myRatingStars,
     required this.updatedAt,
     required this.version,
+    this.householdId,
   });
 
   factory RecipeDto.fromJson(Map<String, dynamic> j) => RecipeDto(
@@ -40,6 +41,7 @@ class RecipeDto {
         myRatingStars: (j['myRating'] as Map<String, dynamic>?)?['stars'] as int?,
         updatedAt: DateTime.parse(j['updatedAt'] as String).toUtc(),
         version: j['version'] as int? ?? 0,
+        householdId: j['householdId'] as String?,
       );
 
   final String id;
@@ -59,6 +61,7 @@ class RecipeDto {
   final int? myRatingStars;
   final DateTime updatedAt;
   final int version;
+  final String? householdId;
 }
 
 class IngredientDto {

@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "status": "proposed, drafted 2026-10-03; see VOICE-REQUIREMENTS.md",
+  "source": "ToDoApp shipped behaviour (parse_voice_date.dart, parse_voice_task.dart, match_voice_command.dart, voice_phrases.dart, l10n/app_*.arb) and SportActivityTracker voice_command_parser.dart. Wording copied verbatim; nothing here is newly invented except test vectors.",
+  "languages": {
+    "en": { "recognizerTag": "en_US", "ttsTag": "en-US" },
+    "bg": { "recognizerTag": "bg_BG", "ttsTag": "bg-BG" }
+  },
+  "tts": { "speechRate": 0.48, "stopCurrentFirst": true },
+  "dates": {
+    "defaultHour": 9,
+    "order": ["today", "tomorrow", "weekday"],
+    "weekdayResolution": "first such weekday strictly after today",
+    "en": {
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    },
+    "bg": {
+      "today": "днес",
+      "tomorrow": "утре",
+      "weekdays": ["понеделник", "вторник", "сряда", "четвъртък", "петък", "събота", "неделя"]
+    }
+  },
+  "priority": {
+    "en": {
+      "high": ["high priority", "urgent", "important"],
+      "medium": ["medium priority"],
+      "low": ["low priority"]
+    },
+    "bg": {
+      "high": ["висок приоритет", "спешно", "важно"],
+      "medium": ["среден приоритет"],
+      "low": ["нисък приоритет"]
+    }
+  },
+  "commands": {
+    "note": "The whole lower-cased, trimmed utterance must match; <x> is the item title with an optional date word.",
+    "en": {
+      "complete": ["mark <x> as done", "mark <x> done", "complete <x>", "finish <x>"],
+      "delete": ["delete <x>", "remove <x>"]
+    },
+    "bg": {
+      "complete": ["маркирай <x> като готово", "маркирай <x> готово", "завърши <x>", "приключи <x>"],
+      "delete": ["изтрий <x>", "премахни <x>"]
+    }
+  },
+  "phrases": {
+    "en": {
+      "quickAddListening": "Listening for a new task…",
+      "commandListening": "Say a command, e.g. \"mark buy milk as done\"",
+      "commandCompleted": "Completed \"{title}\"",
+      "commandDeleted": "Deleted \"{title}\"",
+      "commandNotUnderstood": "Sorry, I didn't understand that command",
+      "briefingEmpty": "You have no tasks due today. Enjoy the day!",
+      "briefingIntroOne": "You have 1 task due today:",
+      "briefingIntroMany": "You have {count} tasks due today:",
+      "briefingItem": "{title} at {time}",
+      "headsUp": "In {minutes} {minuteWord}: {title}",
+      "minuteOne": "minute",
+      "minuteMany": "minutes",
+      "now": "Now: {title}",
+      "sample": "This is how a voice reminder sounds"
+    },
+    "bg": {
+      "quickAddListening": "Слушам за нова задача…",
+      "commandListening": "Кажете команда, напр. „маркирай купи мляко като готово“",
+      "commandCompleted": "Завършено „{title}“",
+      "commandDeleted": "Изтрито „{title}“",
+      "commandNotUnderstood": "Съжалявам, не разбрах тази команда",
+      "briefingEmpty": "Нямате задачи за днес. Приятен ден!",
+      "briefingIntroOne": "Имате 1 задача за днес:",
+      "briefingIntroMany": "Имате {count} задачи за днес:",
+      "briefingItem": "{title} в {time}",
+      "headsUp": "След {minutes} {minuteWord}: {title}",
+      "minuteOne": "минута",
+      "minuteMany": "минути",
+      "now": "Сега: {title}",
+      "sample": "Така ще звучи гласовото напомняне"
+    }
+  },
+  "reminders": {
+    "leadPresetsMinutes": [5, 10, 15, 30],
+    "defaultLeadMinutes": 10,
+    "headsUpRequestCodeOffset": 1000000,
+    "settingsKeys": { "enabled": "voice_reminders_enabled", "lead": "voice_reminders_lead" }
+  },
+  "domains": {
+    "sport": {
+      "status": "from SportActivityTracker voice_command_parser.dart; matching there uses a Unicode-aware LEADING word boundary ((?<![\\p{L}\\p{N}]) with unicode:true), longest pattern first. Numbers: digits only. Sets and kg patterns are English-only today (gap: BG).",
+      "exercises": {
+        "Push-Up": { "en": ["push-up", "push up", "pushup"], "bg": ["лицева опора", "лицеви опори"] },
+        "Pull-Up": { "en": ["pull-up", "pull up", "pullup"], "bg": ["набиране", "набирания"] },
+        "Bench Press": { "en": ["bench press", "bench"], "bg": ["лежанка", "бенч"] },
+        "Deadlift": { "en": ["deadlift"], "bg": ["мъртва тяга"] },
+        "Squat": { "en": ["squat"], "bg": ["клек", "клекове"] },
+        "Lunge": { "en": ["lunge"], "bg": ["напад", "напади"] },
+        "Curl": { "en": ["curl"], "bg": ["бицепс", "сгъване", "сгъвания"] },
+        "Row": { "en": ["row"], "bg": ["гребане"] }
+      },
+      "sessionCommands": {
+        "status": "EN only today. BG equivalents are not defined; the owner or the Sport spec must supply them before this counts as conformant.",
+        "en": { "advance": ["done", "next"], "skipRest": ["skip"] },
+        "bg": { "advance": [], "skipRest": [] }
+      }
+    }
+  },
+  "testVectors": {
+    "reference": { "now": "2026-10-03T12:00:00", "weekdayOfNow": "Saturday" },
+    "parse": [
+      { "lang": "en", "say": "buy milk tomorrow urgent", "title": "buy milk", "priority": "high", "due": "2026-10-04T09:00:00" },
+      { "lang": "en", "say": "call mom on monday", "title": "call mom on", "priority": null, "due": "2026-10-05T09:00:00", "note": "connector stays: accepted rough edge" },
+      { "lang": "en", "say": "say hello saturday", "title": "say hello", "priority": null, "due": "2026-10-10T09:00:00", "note": "today's own weekday means next week" },
+      { "lang": "en", "say": "water the plants low priority", "title": "water the plants", "priority": "low", "due": null },
+      { "lang": "en", "say": "today", "title": "today", "priority": null, "due": "2026-10-03T09:00:00", "note": "nothing remains, so the whole utterance is the title" },
+      { "lang": "bg", "say": "купи мляко утре спешно", "title": "купи мляко", "priority": "high", "due": "2026-10-04T09:00:00" },
+      { "lang": "bg", "say": "обади се на мама в неделя", "title": "обади се на мама в", "priority": null, "due": "2026-10-04T09:00:00" }
+    ],
+    "matchItems": {
+      "en": [
+        { "id": "A", "title": "buy milk", "day": "2026-10-03", "done": false },
+        { "id": "B", "title": "buy bread", "day": "2026-10-03", "done": false },
+        { "id": "C", "title": "buy milk", "day": "2026-10-04", "done": false },
+        { "id": "D", "title": "pay rent", "day": "2026-10-03", "done": true }
+      ],
+      "bg": [
+        { "id": "E", "title": "купи мляко", "day": "2026-10-03", "done": false },
+        { "id": "F", "title": "купи хляб", "day": "2026-10-03", "done": false }
+      ]
+    },
+    "match": [
+      { "lang": "en", "say": "mark buy bread as done", "result": "Complete", "id": "B" },
+      { "lang": "en", "say": "mark buy bread done", "result": "Complete", "id": "B" },
+      { "lang": "en", "say": "complete buy milk", "result": "Unrecognized", "note": "A and C tie on the exact title" },
+      { "lang": "en", "say": "complete buy milk tomorrow", "result": "Complete", "id": "C", "note": "date word disambiguates" },
+      { "lang": "en", "say": "complete buy", "result": "Unrecognized", "note": "substring ties across A, B, C" },
+      { "lang": "en", "say": "finish pay rent", "result": "Unrecognized", "note": "complete ignores items already done" },
+      { "lang": "en", "say": "delete pay rent", "result": "Delete", "id": "D" },
+      { "lang": "en", "say": "buy bread", "result": "Unrecognized", "note": "no command pattern" },
+      { "lang": "bg", "say": "маркирай купи мляко като готово", "result": "Complete", "id": "E" },
+      { "lang": "bg", "say": "завърши купи хляб", "result": "Complete", "id": "F" },
+      { "lang": "bg", "say": "премахни купи", "result": "Unrecognized", "note": "E and F tie on substring" }
+    ],
+    "plan": [
+      { "lang": "en", "title": "Dentist", "start": "2026-10-03T12:25:00", "leadMinutes": 10, "notificationId": 7,
+        "alerts": [
+          { "requestCode": 1000007, "at": "2026-10-03T12:15:00", "text": "In 10 minutes: Dentist", "localeTag": "en-US" },
+          { "requestCode": 7, "at": "2026-10-03T12:25:00", "text": "Now: Dentist", "localeTag": "en-US" }
+        ] },
+      { "lang": "en", "title": "Dentist", "start": "2026-10-03T12:25:00", "leadMinutes": 30, "notificationId": 7,
+        "alerts": [ { "requestCode": 7, "at": "2026-10-03T12:25:00", "text": "Now: Dentist", "localeTag": "en-US" } ],
+        "note": "heads-up time already passed, so it is not scheduled" },
+      { "lang": "en", "title": "Dentist", "start": "2026-10-03T11:00:00", "leadMinutes": 10, "notificationId": 7, "alerts": [],
+        "note": "start in the past: nothing" },
+      { "lang": "bg", "title": "Зъболекар", "start": "2026-10-03T12:25:00", "leadMinutes": 5, "notificationId": 9,
+        "alerts": [
+          { "requestCode": 1000009, "at": "2026-10-03T12:20:00", "text": "След 5 минути: Зъболекар", "localeTag": "bg-BG" },
+          { "requestCode": 9, "at": "2026-10-03T12:25:00", "text": "Сега: Зъболекар", "localeTag": "bg-BG" }
+        ] }
+    ],
+    "phrases": [
+      { "lang": "en", "headsUpMinutes": 1, "title": "Call", "text": "In 1 minute: Call" },
+      { "lang": "bg", "headsUpMinutes": 1, "title": "Обаждане", "text": "След 1 минута: Обаждане" }
+    ]
+  }
+}

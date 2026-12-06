@@ -31,7 +31,22 @@ public sealed class CreateRecipeHandler : IRequestHandler<CreateRecipeCommand, E
             return Error.Forbidden("Recipe.HouseholdAccessDenied", "You are not a member of the specified household.");
         }
 
-        var recipe = new Recipe(request.Name, householdId);
+        RecipeId? clientId = null;
+        if (request.Id.HasValue)
+        {
+            clientId = RecipeId.From(request.Id.Value);
+            var existing = await _repository.GetByIdAsync(clientId.Value, cancellationToken);
+            if (existing is not null)
+            {
+                // A retry of an offline create whose response was lost: same recipe, nothing to do.
+                var mine = existing.HouseholdId.HasValue && memberIds.Contains(existing.HouseholdId.Value);
+                return mine
+                    ? new CreateRecipeResponse(existing.Id.Value)
+                    : Error.Conflict("Recipe.IdInUse", "This recipe id is already in use.");
+            }
+        }
+
+        var recipe = new Recipe(request.Name, householdId, clientId);
         recipe.SetRecipeType((RecipeType)request.RecipeType);
         recipe.SetOrigin((RecipeOrigin)request.Origin);
         if (request.DifficultyLevel.HasValue)

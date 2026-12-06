@@ -114,6 +114,8 @@ public static class DependencyInjection
         services.AddScoped<IRecipesDbContext>(sp => sp.GetRequiredService<RecipesDbContext>());
         services.AddScoped<IRecipeRepository, RecipeRepository>();
         services.AddScoped<IRecipeSyncReader, RecipeRepository>();
+        services.AddScoped<IRecipeChildIdLookup, RecipeRepository>();
+        services.AddScoped<IIdempotencyStore, IdempotencyStore>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ICookingLogRepository, CookingLogRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();

@@ -321,4 +321,157 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonSave => 'Запази';
+
+  @override
+  String get commonCancel => 'Отказ';
+
+  @override
+  String get commonNotSet => 'Не е зададено';
+
+  @override
+  String get newRecipeTitle => 'Нова рецепта';
+
+  @override
+  String get newRecipeName => 'Име на рецептата';
+
+  @override
+  String get newRecipeCreate => 'Създай';
+
+  @override
+  String get newRecipeNeedsSync =>
+      'Синхронизирайте веднъж, за да научи приложението вашето домакинство, и опитайте пак.';
+
+  @override
+  String get editRename => 'Преименувай';
+
+  @override
+  String get editAddIngredient => 'Добави съставка';
+
+  @override
+  String get editEditIngredient => 'Промени съставка';
+
+  @override
+  String get editIngredientName => 'Име';
+
+  @override
+  String get editQuantity => 'Количество';
+
+  @override
+  String get editUnit => 'Мерна единица';
+
+  @override
+  String get editAddStep => 'Добави стъпка';
+
+  @override
+  String get editEditStep => 'Промени стъпка';
+
+  @override
+  String get editInstruction => 'Инструкция';
+
+  @override
+  String get editMoveUp => 'Премести нагоре';
+
+  @override
+  String get editMoveDown => 'Премести надолу';
+
+  @override
+  String get editRate => 'Докоснете звезда, за да оцените';
+
+  @override
+  String get validationNumber => 'Въведете число, по-голямо от нула.';
+
+  @override
+  String syncChangesWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count промени чакат синхронизация',
+      one: '1 промяна чака синхронизация',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count промени изискват вашето внимание',
+      one: '1 промяна изисква вашето внимание',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncReview => 'Прегледай';
+
+  @override
+  String get recipeWaiting => 'Чака синхронизация';
+
+  @override
+  String get recipeNeedsAttention => 'Изисква внимание';
+
+  @override
+  String get conflictsTitle => 'Промени, които изискват внимание';
+
+  @override
+  String get conflictsEmpty => 'Нищо не изисква вашето внимание.';
+
+  @override
+  String conflictsRecipe(String name) {
+    return 'Рецепта: $name';
+  }
+
+  @override
+  String get conflictsYourChange => 'Вашата промяна';
+
+  @override
+  String get conflictsServerNow => 'На сървъра сега';
+
+  @override
+  String get conflictsKeepMine => 'Запази моята';
+
+  @override
+  String get conflictsKeepServer => 'Запази сървърната';
+
+  @override
+  String get conflictsDiscard => 'Отхвърли';
+
+  @override
+  String get conflictsNeedsConnection =>
+      'Свържете се с интернет, за да разрешите това.';
+
+  @override
+  String get conflictKindConflict => 'Някой друг също е променил това';
+
+  @override
+  String get conflictKindRejected => 'Сървърът не прие това';
+
+  @override
+  String get conflictKindStale => 'Непотвърдено повече от 30 дни';
+
+  @override
+  String commandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'createRecipe': 'Нова рецепта',
+      'rename': 'Преименуване',
+      'setType': 'Вид',
+      'setOrigin': 'Произход',
+      'setDifficulty': 'Трудност',
+      'setMealsPerCook': 'Хранения от едно готвене',
+      'setSeasonality': 'Сезонност',
+      'setSuitableMealTypes': 'Подходяща за',
+      'addIngredient': 'Добавяне на съставка',
+      'updateIngredient': 'Промяна на съставка',
+      'addStep': 'Добавяне на стъпка',
+      'updateStep': 'Промяна на стъпка',
+      'moveStep': 'Преместване на стъпка',
+      'rate': 'Оценка',
+      'other': 'Промяна',
+    });
+    return '$_temp0';
+  }
 }

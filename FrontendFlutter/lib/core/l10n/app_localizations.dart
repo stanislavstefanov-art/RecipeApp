@@ -535,6 +535,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Synced 1 day ago} other{Synced {count} days ago}}'**
   String syncDaysAgo(int count);
+
+  /// No description provided for @commonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSave;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @commonNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get commonNotSet;
+
+  /// No description provided for @newRecipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New recipe'**
+  String get newRecipeTitle;
+
+  /// No description provided for @newRecipeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe name'**
+  String get newRecipeName;
+
+  /// No description provided for @newRecipeCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get newRecipeCreate;
+
+  /// No description provided for @newRecipeNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get newRecipeNeedsSync;
+
+  /// No description provided for @editRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get editRename;
+
+  /// No description provided for @editAddIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredient'**
+  String get editAddIngredient;
+
+  /// No description provided for @editEditIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get editEditIngredient;
+
+  /// No description provided for @editIngredientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get editIngredientName;
+
+  /// No description provided for @editQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get editQuantity;
+
+  /// No description provided for @editUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get editUnit;
+
+  /// No description provided for @editAddStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get editAddStep;
+
+  /// No description provided for @editEditStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit step'**
+  String get editEditStep;
+
+  /// No description provided for @editInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Instruction'**
+  String get editInstruction;
+
+  /// No description provided for @editMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get editMoveUp;
+
+  /// No description provided for @editMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get editMoveDown;
+
+  /// No description provided for @editRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get editRate;
+
+  /// No description provided for @validationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than zero.'**
+  String get validationNumber;
+
+  /// No description provided for @syncChangesWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}'**
+  String syncChangesWaiting(int count);
+
+  /// No description provided for @syncNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change needs your attention} other{{count} changes need your attention}}'**
+  String syncNeedsAttention(int count);
+
+  /// No description provided for @syncReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get syncReview;
+
+  /// No description provided for @recipeWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get recipeWaiting;
+
+  /// No description provided for @recipeNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get recipeNeedsAttention;
+
+  /// No description provided for @conflictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes needing attention'**
+  String get conflictsTitle;
+
+  /// No description provided for @conflictsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs your attention.'**
+  String get conflictsEmpty;
+
+  /// No description provided for @conflictsRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe: {name}'**
+  String conflictsRecipe(String name);
+
+  /// No description provided for @conflictsYourChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Your change'**
+  String get conflictsYourChange;
+
+  /// No description provided for @conflictsServerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'On the server now'**
+  String get conflictsServerNow;
+
+  /// No description provided for @conflictsKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get conflictsKeepMine;
+
+  /// No description provided for @conflictsKeepServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep server'**
+  String get conflictsKeepServer;
+
+  /// No description provided for @conflictsDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get conflictsDiscard;
+
+  /// No description provided for @conflictsNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to resolve this.'**
+  String get conflictsNeedsConnection;
+
+  /// No description provided for @conflictKindConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed this too'**
+  String get conflictKindConflict;
+
+  /// No description provided for @conflictKindRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept this'**
+  String get conflictKindRejected;
+
+  /// No description provided for @conflictKindStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed for 30 days'**
+  String get conflictKindStale;
+
+  /// No description provided for @commandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}'**
+  String commandLabel(String type);
 }
 
 class _AppLocalizationsDelegate

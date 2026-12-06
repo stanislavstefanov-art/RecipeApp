@@ -32,6 +32,7 @@ public static class RecipeDtoMapper
             recipe.AppropriateForMealTypes.Select(m => (int)m).ToList(),
             (int)recipe.Seasonality,
             recipe.UpdatedAt,
-            recipe.Version);
+            recipe.Version,
+            recipe.HouseholdId?.Value);
     }
 }

@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recipes_flutter/core/db/app_database.dart';
@@ -39,6 +40,40 @@ void main() {
     expect(await repo.allIds(), {'r2'});
     expect(await repo.watchDetail('r1').first, isNull);
     expect(await db.select(db.recipeIngredients).get(), hasLength(1));
+  });
+
+  test('watchDetail emits again when only a child table changes (an ingredient is added offline)', () async {
+    await repo.applyPull(upserts: [recipeDto(ingredients: ['Salt'])], removeIds: {});
+    final emissions = <List<String>>[];
+    final sub = repo.watchDetail('r1').listen((d) => emissions.add([for (final i in d!.ingredients) i.name]));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    await db.into(db.recipeIngredients).insert(RecipeIngredientsCompanion.insert(
+          id: 'new',
+          recipeId: 'r1',
+          name: 'Pepper',
+          quantity: 1,
+          unit: 'g',
+          position: 5,
+        ));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await sub.cancel();
+
+    expect(emissions.last, ['Salt', 'Pepper']);
+  });
+
+  test('watchAll emits again when an ingredient changes, so ingredient search stays current', () async {
+    await repo.applyPull(upserts: [recipeDto(ingredients: ['Salt'])], removeIds: {});
+    final emissions = <List<String>>[];
+    final sub = repo.watchAll().listen((l) => emissions.add(l.single.ingredientNames));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    await (db.update(db.recipeIngredients)..where((i) => i.id.equals('r1-i0')))
+        .write(const RecipeIngredientsCompanion(name: Value('Sea salt')));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await sub.cancel();
+
+    expect(emissions.last, ['Sea salt']);
   });
 
   test('watchDetail orders steps by order', () async {

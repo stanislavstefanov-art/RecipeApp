@@ -6,6 +6,7 @@ RecipeDto recipeDto({
   List<String> ingredients = const ['Salt'],
   List<String> steps = const ['Boil'],
   int version = 1,
+  String? householdId = 'h1',
 }) =>
     RecipeDto(
       id: id,
@@ -30,4 +31,5 @@ RecipeDto recipeDto({
       myRatingStars: 5,
       updatedAt: DateTime.utc(2026, 12, 5),
       version: version,
+      householdId: householdId,
     );
