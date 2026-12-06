@@ -11,8 +11,13 @@ public sealed class RecipeStep
 
     private RecipeStep() { }
 
-    internal RecipeStep(RecipeId recipeId, int order, string instruction)
+    internal RecipeStep(RecipeId recipeId, int order, string instruction, RecipeStepId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         RecipeId = recipeId;
         Order = order;
         Instruction = instruction;
