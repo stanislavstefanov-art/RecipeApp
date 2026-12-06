@@ -98,6 +98,8 @@ class OutboxRepository {
 
   Future<void> delete(int id) => (_db.delete(_t)..where((c) => c.id.equals(id))).go();
 
+  Future<void> deleteAllForRecipe(String recipeId) => (_db.delete(_t)..where((c) => c.recipeId.equals(recipeId))).go();
+
   Future<void> deleteChain(String recipeId, OutboxType type, String? targetId) =>
       (_db.delete(_t)..where((c) => c.recipeId.equals(recipeId) & c.type.equals(type.name) & _targetIs(c, targetId))).go();
 
