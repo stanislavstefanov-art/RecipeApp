@@ -1,9 +1,12 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Recipes.Api.Extensions;
 using Recipes.Application.CookingLog.DeleteCookingEntry;
+using Recipes.Application.CookingLog.ExportLifeStyleBuddy;
 using Recipes.Application.CookingLog.GetRecipeCookingHistory;
 using Recipes.Application.CookingLog.GetRecipeCookingStats;
 using Recipes.Application.CookingLog.LogCookingEntry;
+using Recipes.Application.CookingLog.SyncCookingLog;
 
 namespace Recipes.Api.Endpoints;
 
@@ -18,7 +21,7 @@ public static class CookingLogEndpoints
         group.MapPost("/", async (LogCookingEntryRequest request, ISender sender, CancellationToken ct) =>
         {
             var result = await sender.Send(
-                new LogCookingEntryCommand(request.RecipeId, request.CookedOn, request.Servings, request.Notes, request.PreparedByPersonIds), ct);
+                new LogCookingEntryCommand(request.RecipeId, request.CookedOn, request.Servings, request.Notes, request.PreparedByPersonIds, request.Id), ct);
             return result.ToHttpResult(dto => Results.Created($"/api/cooking-log/{dto.Id}", dto));
         });
 
@@ -32,6 +35,18 @@ public static class CookingLogEndpoints
         {
             var result = await sender.Send(new GetRecipeCookingHistoryQuery(recipeId), ct);
             return result.ToHttpResult(list => Results.Ok(list));
+        });
+
+        group.MapGet("/sync", async (DateTimeOffset? changedSince, [FromQuery] Guid[]? ids, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new SyncCookingLogQuery(changedSince, ids), ct);
+            return result.ToHttpResult(sync => Results.Ok(sync));
+        });
+
+        group.MapGet("/export/lifestylebuddy", async (DateOnly? from, DateOnly? to, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new ExportLifeStyleBuddyQuery(from, to), ct);
+            return result.ToHttpResult(events => Results.Json(events));
         });
 
         group.MapGet("/stats", async (ISender sender, CancellationToken ct) =>
@@ -49,4 +64,5 @@ file sealed record LogCookingEntryRequest(
     DateOnly CookedOn,
     int Servings,
     string? Notes,
-    IReadOnlyList<Guid>? PreparedByPersonIds = null);
+    IReadOnlyList<Guid>? PreparedByPersonIds = null,
+    Guid? Id = null);
