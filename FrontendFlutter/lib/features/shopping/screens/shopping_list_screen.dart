@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/sync/sync_providers.dart';
+import '../../../core/db/app_database.dart';
+import '../../expenses/widgets/ask_expense.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
 import '../data/shopping_repository.dart';
@@ -43,6 +45,32 @@ class ShoppingListScreen extends ConsumerWidget {
     if (confirmed != true) return;
     await _edit(ref, (repo) => repo.deleteList(listId));
     if (context.mounted) context.go('/shopping');
+  }
+
+  /// Ticks the item as bought and records what it cost, offline: one request later buys it and records the expense.
+  Future<void> _purchaseWithExpense(BuildContext context, WidgetRef ref, String? householdId, ShoppingItemRow item) async {
+    final l10n = AppLocalizations.of(context);
+    final expenses = ref.read(expenseRepositoryProvider);
+    final scheduler = ref.read(editSyncSchedulerProvider);
+    final input = await askExpense(
+      context,
+      households: [HouseholdRow(id: householdId ?? '', name: '')],
+      title: l10n.shoppingBoughtWithExpense,
+      categoryLocked: true,
+      initialDescription: item.productName,
+    );
+    if (input == null) return;
+    final d = input.date;
+    await expenses.purchaseWithExpense(
+      listId: listId,
+      itemId: item.id,
+      householdId: householdId,
+      amountCents: input.amountCents,
+      currency: input.currency,
+      expenseDate: '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}',
+      description: input.description,
+    );
+    scheduler.noteEdit();
   }
 
   @override
@@ -121,12 +149,21 @@ class ShoppingListScreen extends ConsumerWidget {
                               style: item.isPurchased ? const TextStyle(decoration: TextDecoration.lineThrough) : null,
                             ),
                             subtitle: Text('${quantity.format(item.quantity)} ${item.unit}'.trimRight()),
-                            secondary: IconButton(
-                              key: Key('remove-${item.id}'),
-                              icon: const Icon(Icons.close),
-                              tooltip: l10n.shoppingRemoveItem,
-                              onPressed: () => _edit(ref, (repo) => repo.removeItem(listId, item.id)),
-                            ),
+                            secondary: Row(mainAxisSize: MainAxisSize.min, children: [
+                              if (!item.isPurchased)
+                                IconButton(
+                                  key: Key('purchase-expense-${item.id}'),
+                                  icon: const Icon(Icons.payments_outlined),
+                                  tooltip: l10n.shoppingBoughtWithExpense,
+                                  onPressed: () => _purchaseWithExpense(context, ref, d.list.householdId, item),
+                                ),
+                              IconButton(
+                                key: Key('remove-${item.id}'),
+                                icon: const Icon(Icons.close),
+                                tooltip: l10n.shoppingRemoveItem,
+                                onPressed: () => _edit(ref, (repo) => repo.removeItem(listId, item.id)),
+                              ),
+                            ]),
                           ),
                         ),
                     ]),

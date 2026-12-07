@@ -93,6 +93,12 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.go('/people'),
           ),
           ListTile(
+            key: const Key('open-expenses'),
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(l10n.expensesTitle),
+            onTap: () => context.go('/expenses'),
+          ),
+          ListTile(
             key: const Key('export-lifestylebuddy'),
             leading: const Icon(Icons.ios_share),
             title: Text(l10n.exportTitle),

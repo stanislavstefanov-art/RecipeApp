@@ -4,6 +4,9 @@ import '../../features/cooking_log/api/cooking_log_api.dart';
 import '../../features/cooking_log/data/cooking_log_outbox.dart';
 import '../../features/cooking_log/data/cooking_log_repository.dart';
 import '../../features/cooking_log/data/cooking_log_sync_resource.dart';
+import '../../features/expenses/api/expense_sync_api.dart';
+import '../../features/expenses/data/expense_outbox.dart';
+import '../../features/expenses/data/expense_repository.dart';
 import '../../features/meal_plans/api/meal_plan_sync_api.dart';
 import '../../features/meal_plans/data/meal_plan_outbox.dart';
 import '../../features/meal_plans/data/meal_plan_repository.dart';
@@ -71,6 +74,16 @@ final mealPlanSenderProvider = Provider<MealPlanSender>((ref) => HttpMealPlanSen
 
 final referenceRepositoryProvider = Provider<ReferenceRepository>((ref) => ReferenceRepository(ref.watch(databaseProvider)));
 
+final expenseOutboxProvider = Provider<ExpenseOutbox>((ref) => ExpenseOutbox(ref.watch(databaseProvider)));
+
+final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) => ExpenseRepository(
+      ref.watch(databaseProvider),
+      ref.watch(expenseOutboxProvider),
+      ref.watch(shoppingOutboxProvider),
+    ));
+
+final expenseSenderProvider = Provider<ExpenseSender>((ref) => HttpExpenseSender(ref.watch(apiClientProvider)));
+
 final outboxCountsProvider = StreamProvider<OutboxCounts>((ref) => ref.watch(outboxRepositoryProvider).watchCounts());
 
 final recipeOutboxStatesProvider =
@@ -111,6 +124,11 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         ref.watch(mealPlanRepositoryProvider),
         ref.watch(mealPlanOutboxProvider),
       ),
+      ExpenseSyncResource(
+        ExpenseSyncApi(ref.watch(apiClientProvider)),
+        ref.watch(expenseRepositoryProvider),
+        ref.watch(expenseOutboxProvider),
+      ),
       ReferenceSyncResource(ReferenceApi(ref.watch(apiClientProvider)), ref.watch(referenceRepositoryProvider)),
     ],
     state: ref.watch(syncStateStoreProvider),
@@ -120,10 +138,11 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
       final shopping = await ShoppingPusher(ref.read(shoppingOutboxProvider), ref.read(shoppingSenderProvider)).push();
       final cooking = await CookingLogPusher(ref.read(cookingLogOutboxProvider), ref.read(cookingLogSenderProvider)).push();
       final plans = await MealPlanPusher(ref.read(mealPlanOutboxProvider), ref.read(mealPlanSenderProvider)).push();
+      final expenses = await ExpensePusher(ref.read(expenseOutboxProvider), ref.read(expenseSenderProvider)).push();
       return PushResult(
-        sent: recipes.sent + shopping.sent + cooking.sent + plans.sent,
+        sent: recipes.sent + shopping.sent + cooking.sent + plans.sent + expenses.sent,
         conflicts: recipes.conflicts,
-        rejected: recipes.rejected + shopping.rejected + cooking.rejected + plans.rejected,
+        rejected: recipes.rejected + shopping.rejected + cooking.rejected + plans.rejected + expenses.rejected,
         drainedRecipeIds: recipes.drainedRecipeIds,
         drainedListIds: shopping.drainedListIds,
       );
@@ -134,6 +153,7 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         await ref.read(shoppingOutboxProvider).oldestPendingCreatedAt(),
         await ref.read(cookingLogOutboxProvider).oldestPendingCreatedAt(),
         await ref.read(mealPlanOutboxProvider).oldestPendingCreatedAt(),
+        await ref.read(expenseOutboxProvider).oldestPendingCreatedAt(),
       ].whereType<DateTime>().toList()
         ..sort();
       return times.isEmpty ? null : times.first;

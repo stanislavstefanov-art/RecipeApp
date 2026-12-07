@@ -92,6 +92,18 @@
   "editDeleteRecipe": "Изтрий рецептата",
   "editDeleteRecipeConfirm": "Да изтрия ли тази рецепта с всичко в нея?",
   "editRemove": "Премахни",
+  "expensesTitle": "Разходи",
+  "expensesTotal": "Общо",
+  "expensesNone": "Няма разходи този месец.",
+  "expensesRejectedTitle": "Някои разходи не можаха да бъдат запазени",
+  "expenseAdd": "Добави разход",
+  "expenseAmount": "Сума",
+  "expenseCategory": "Категория",
+  "expenseDescription": "Бележка (по желание)",
+  "expenseHousehold": "Домакинство",
+  "expenseNeedsHousehold": "Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.",
+  "shoppingBoughtWithExpense": "Купено, с разход",
+  "enumsExpenseCategory": "{value, select, v1{Храна} v2{Транспорт} v3{Жилище} v4{Сметки} v5{Развлечения} v6{Здраве} v7{Друго} other{Друго}}",
   "plansTitle": "Менюта",
   "plansEmpty": "Още няма менюта",
   "plansEmptyDesc": "Менютата, които правите в уеб приложението, се показват тук и могат да се гледат без връзка.",
@@ -203,5 +215,5 @@
   "shoppingRejectedTitle": "Някои промени в пазаруването не можаха да бъдат запазени",
   "shoppingDismiss": "Затвори",
   "shoppingNeedsSync": "Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.",
-  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} other{Промяна}}"
+  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} purchaseWithExpense{Купено, с разход} other{Промяна}}"
 }

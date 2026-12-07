@@ -6,6 +6,7 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/conflicts/screens/conflicts_screen.dart';
 import '../../features/cooking/screens/cooking_screen.dart';
+import '../../features/expenses/screens/expenses_screen.dart';
 import '../../features/meal_plans/screens/meal_plan_screen.dart';
 import '../../features/meal_plans/screens/meal_plans_screen.dart';
 import '../../features/people/screens/people_screen.dart';
@@ -65,6 +66,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(path: ':id', builder: (_, state) => ShoppingListScreen(listId: state.pathParameters['id']!)),
             ],
           ),
+          GoRoute(path: '/expenses', builder: (_, _) => const ExpensesScreen()),
           GoRoute(path: '/people', builder: (_, _) => const PeopleScreen()),
           GoRoute(path: '/conflicts', builder: (_, _) => const ConflictsScreen()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/cooking_log/data/cooking_log_tables.dart';
+import '../../features/expenses/data/expense_tables.dart';
 import '../../features/meal_plans/data/meal_plan_tables.dart';
 import '../../features/people/data/reference_tables.dart';
 import '../../features/recipes/data/recipe_tables.dart';
@@ -31,6 +32,8 @@ part 'app_database.g.dart';
   RefPersons,
   RefHouseholdPersons,
   RefProducts,
+  ExpenseEntries,
+  ExpenseOutboxCommands,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -38,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -73,6 +76,11 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(refProducts);
             // A database older than v5 got meal_plan_entries (already with this column) from the step above.
             if (from >= 5) await m.addColumn(mealPlanEntries, mealPlanEntries.personIds);
+          }
+          if (from < 7) {
+            // FL-8: expenses and their offline queue.
+            await m.createTable(expenseEntries);
+            await m.createTable(expenseOutboxCommands);
           }
         },
       );
