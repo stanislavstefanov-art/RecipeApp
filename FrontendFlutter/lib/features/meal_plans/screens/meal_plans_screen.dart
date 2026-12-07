@@ -5,12 +5,32 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/sync/sync_providers.dart';
+import '../../recipes/providers/recipe_edit_providers.dart';
+import '../../recipes/widgets/edit_dialogs.dart';
 import '../../../core/sync/sync_status_line.dart';
 import '../data/meal_plan_outbox.dart';
 import '../providers/meal_plan_providers.dart';
 
 class MealPlansScreen extends ConsumerWidget {
   const MealPlansScreen({super.key});
+
+  Future<void> _create(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ref.read(mealPlanRepositoryProvider);
+    final scheduler = ref.read(editSyncSchedulerProvider);
+    final households = await ref.read(referenceRepositoryProvider).households();
+    if (!context.mounted) return;
+    if (households.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.planNeedsHousehold)));
+      return;
+    }
+    final name = await askText(context, title: l10n.planNew, label: l10n.planNewName);
+    if (name == null) return;
+    final id = await repo.createPlan(name: name, householdId: households.first.household.id);
+    scheduler.noteEdit();
+    if (context.mounted) context.go('/plans/$id');
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,6 +52,12 @@ class MealPlansScreen extends ConsumerWidget {
             onPressed: () => context.go('/plans/suggest'),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        key: const Key('new-plan-fab'),
+        tooltip: l10n.planNew,
+        onPressed: () => _create(context, ref),
+        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [

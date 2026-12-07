@@ -439,7 +439,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get plansEmptyDesc =>
-      'Менютата, които правите в уеб приложението, се показват тук и могат да се гледат без връзка.';
+      'Натиснете +, за да направите меню, или го направете в уеб приложението: всички се показват тук и могат да се гледат без връзка.';
 
   @override
   String plansMeals(int count) {
@@ -563,6 +563,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'swapEntries': 'Размяна на хранения',
       'deletePlan': 'Изтриване на меню',
       'addEntry': 'Добавяне на хранене',
+      'createPlan': 'Създаване на план',
       'other': 'Промяна',
     });
     return '$_temp0';
@@ -1053,4 +1054,17 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get shoppingFillDone => 'Добавено към списъка.';
+
+  @override
+  String get planNew => 'Нов план';
+
+  @override
+  String get planNewName => 'Име на плана';
+
+  @override
+  String get planNewCreate => 'Създай';
+
+  @override
+  String get planNeedsHousehold =>
+      'Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.';
 }

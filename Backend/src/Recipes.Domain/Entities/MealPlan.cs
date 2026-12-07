@@ -18,8 +18,13 @@ public sealed class MealPlan : Entity
 
     private MealPlan() { }
 
-    public MealPlan(string name, HouseholdId householdId)
+    public MealPlan(string name, HouseholdId householdId, MealPlanId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         HouseholdId = householdId;
         Rename(name);
         RaiseDomainEvent(new MealPlanCreated(Id, Name));

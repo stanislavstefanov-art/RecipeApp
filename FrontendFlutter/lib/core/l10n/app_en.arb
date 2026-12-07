@@ -197,7 +197,7 @@
   },
   "plansTitle": "Meal plans",
   "plansEmpty": "No meal plans yet",
-  "plansEmptyDesc": "Plans you make in the web app show up here and can be viewed offline.",
+  "plansEmptyDesc": "Tap + to make a plan, or make one in the web app: they all show up here and can be viewed offline.",
   "plansMeals": "{count, plural, =1{1 meal} other{{count} meals}}",
   "@plansMeals": {
     "placeholders": {
@@ -248,7 +248,7 @@
   "planDeleteConfirm": "Delete this meal plan?",
   "planNotFound": "This plan is no longer available.",
   "plansRejectedTitle": "Some meal plan changes could not be saved",
-  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} other{Change}}",
+  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} other{Change}}",
   "@planCommandLabel": {
     "placeholders": {
       "type": {
@@ -472,5 +472,9 @@
   "shoppingFillRecipe": "Recipe",
   "shoppingFillPlan": "Meal plan",
   "shoppingFillGo": "Add",
-  "shoppingFillDone": "Added to the list."
+  "shoppingFillDone": "Added to the list.",
+  "planNew": "New plan",
+  "planNewName": "Plan name",
+  "planNewCreate": "Create",
+  "planNeedsHousehold": "Sync once so the app knows your household, then try again."
 }

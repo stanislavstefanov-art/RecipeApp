@@ -26,10 +26,12 @@ class MealPlanDetail {
 }
 
 /// Local meal plans. Every edit changes the database and queues its command in one transaction, so what the user sees
-/// and what will be sent can never disagree. Plans are created and filled on the server for now (adding a meal needs
-/// persons, FL-7); the phone views them and can remove or swap meals and delete a plan.
+/// and what will be sent can never disagree. Plans can be created on the phone, filled with meals, and have meals removed or
+/// swapped, or be deleted.
 class MealPlanRepository {
   MealPlanRepository(this._db, this._outbox);
+
+  static const _uuid = Uuid();
 
   final AppDatabase _db;
   final MealPlanOutbox _outbox;
@@ -70,6 +72,23 @@ class MealPlanRepository {
   Future<Set<String>> allIds() async => {for (final p in await _db.select(_db.mealPlans).get()) p.id};
 
   // ---- edits (offline)
+
+  /// A new, empty plan with a client-chosen id, usable at once; the server creates it with that id when it next syncs.
+  Future<String> createPlan({required String name, required String householdId}) => _db.transaction(() async {
+        final id = _uuid.v4();
+        await _db.into(_db.mealPlans).insert(MealPlansCompanion.insert(
+              id: id,
+              name: name.trim(),
+              householdId: Value(householdId),
+              updatedAt: DateTime.now().toUtc(),
+            ));
+        await _outbox.enqueue(
+          type: MealPlanCommandType.createPlan,
+          planId: id,
+          payload: {'name': name.trim(), 'householdId': householdId},
+        );
+        return id;
+      });
 
   Future<void> removeEntry(String planId, String entryId) => _db.transaction(() async {
         final exists = await (_db.select(_db.mealPlanEntries)..where((e) => e.id.equals(entryId))).getSingleOrNull();

@@ -29,7 +29,7 @@ public static class MealPlansEndpoints
 
         group.MapPost("/", async (CreateMealPlanRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new CreateMealPlanCommand(request.Name, request.HouseholdId), ct);
+            var result = await sender.Send(new CreateMealPlanCommand(request.Name, request.HouseholdId, request.Id), ct);
             return result.ToHttpResult(response => Results.Created($"/api/meal-plans/{response.Id}", response));
         });
 
@@ -228,7 +228,7 @@ public static class MealPlansEndpoints
     }
 }
 
-public sealed record CreateMealPlanRequest(string Name, Guid HouseholdId);
+public sealed record CreateMealPlanRequest(string Name, Guid HouseholdId, Guid? Id = null);
 public sealed record AddMealPlanEntryRequest(Guid RecipeId, DateOnly PlannedDate, int MealType, int Scope, IReadOnlyList<AddMealPlanEntryAssignmentRequest> Assignments, Guid? Id = null);
 public sealed record AddMealPlanEntryAssignmentRequest(Guid PersonId, Guid AssignedRecipeId, Guid? RecipeVariationId, decimal PortionMultiplier, string? Notes);
 public sealed record SuggestMealPlanRequest(string Name, Guid HouseholdId, DateOnly StartDate, int NumberOfDays, IReadOnlyList<int> MealTypes, string RecipeSource = "all", string RecipeOrigin = "all", IReadOnlyDictionary<int, IReadOnlyList<Guid>>? PersonsPerMealType = null, IReadOnlyList<string>? PriorityIngredients = null);

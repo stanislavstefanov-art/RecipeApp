@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansEmptyDesc =>
-      'Plans you make in the web app show up here and can be viewed offline.';
+      'Tap + to make a plan, or make one in the web app: they all show up here and can be viewed offline.';
 
   @override
   String plansMeals(int count) {
@@ -561,6 +561,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'swapEntries': 'Swap meals',
       'deletePlan': 'Delete plan',
       'addEntry': 'Add meal',
+      'createPlan': 'Create plan',
       'other': 'Change',
     });
     return '$_temp0';
@@ -1049,4 +1050,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingFillDone => 'Added to the list.';
+
+  @override
+  String get planNew => 'New plan';
+
+  @override
+  String get planNewName => 'Plan name';
+
+  @override
+  String get planNewCreate => 'Create';
+
+  @override
+  String get planNeedsHousehold =>
+      'Sync once so the app knows your household, then try again.';
 }
