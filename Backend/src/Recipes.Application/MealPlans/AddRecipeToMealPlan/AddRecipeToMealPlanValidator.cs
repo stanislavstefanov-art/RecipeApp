@@ -9,6 +9,7 @@ public sealed class AddRecipeToMealPlanValidator : AbstractValidator<AddRecipeTo
     {
         RuleFor(x => x.MealPlanId).NotEmpty();
         RuleFor(x => x.RecipeId).NotEmpty();
+        RuleFor(x => x.EntryId).NotEqual(Guid.Empty).When(x => x.EntryId.HasValue);
         RuleFor(x => x.MealType)
             .Must(x => Enum.IsDefined(typeof(MealType), x));
 

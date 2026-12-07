@@ -194,10 +194,42 @@
   "planSwapWith": "Swap with",
   "planRemoveMeal": "Remove from the plan",
   "planDelete": "Delete plan",
+  "planAddMeal": "Add a meal",
+  "planMealRecipe": "Recipe",
+  "planMealType": "Meal",
+  "planMealWho": "Who eats it",
+  "planNoPeople": "No people are known for this household yet. Sync once, or add them in the web app.",
+  "planMealTaken": "Someone already has a meal at that time.",
+  "peopleTitle": "People and households",
+  "peopleEmpty": "No households yet",
+  "peopleEmptyDesc": "Households and the people in them come from the web app. Pull down to sync.",
+  "peopleNoOne": "Nobody in this household yet.",
+  "peopleDiet": "Diet",
+  "peopleHealth": "Health",
+  "peopleBorn": "Born",
+  "peopleNotes": "Notes",
+  "peopleNoDetails": "No details.",
+  "commonClose": "Close",
+  "enumsDietaryPreference": "{value, select, v1{Vegetarian} v2{Pescatarian} v3{Vegan} v4{High protein} other{Other}}",
+  "@enumsDietaryPreference": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "enumsHealthConcern": "{value, select, v1{Diabetes} v2{High blood pressure} v3{Gluten intolerance} other{Other}}",
+  "@enumsHealthConcern": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "planDeleteConfirm": "Delete this meal plan?",
   "planNotFound": "This plan is no longer available.",
   "plansRejectedTitle": "Some meal plan changes could not be saved",
-  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} other{Change}}",
+  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} other{Change}}",
   "@planCommandLabel": {
     "placeholders": {
       "type": {

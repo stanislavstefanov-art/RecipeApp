@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/cooking_log/data/cooking_log_tables.dart';
 import '../../features/meal_plans/data/meal_plan_tables.dart';
+import '../../features/people/data/reference_tables.dart';
 import '../../features/recipes/data/recipe_tables.dart';
 import '../../features/shopping/data/shopping_tables.dart';
 import '../sync/outbox/outbox_table.dart';
@@ -26,6 +27,10 @@ part 'app_database.g.dart';
   MealPlans,
   MealPlanEntries,
   MealPlanOutboxCommands,
+  RefHouseholds,
+  RefPersons,
+  RefHouseholdPersons,
+  RefProducts,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -33,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -59,6 +64,15 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(mealPlans);
             await m.createTable(mealPlanEntries);
             await m.createTable(mealPlanOutboxCommands);
+          }
+          if (from < 6) {
+            // FL-7: households, people and products, and who eats each planned meal.
+            await m.createTable(refHouseholds);
+            await m.createTable(refPersons);
+            await m.createTable(refHouseholdPersons);
+            await m.createTable(refProducts);
+            // A database older than v5 got meal_plan_entries (already with this column) from the step above.
+            if (from >= 5) await m.addColumn(mealPlanEntries, mealPlanEntries.personIds);
           }
         },
       );

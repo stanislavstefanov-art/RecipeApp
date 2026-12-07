@@ -8,8 +8,10 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
+import '../../recipes/providers/recipes_providers.dart';
 import '../data/meal_plan_repository.dart';
 import '../providers/meal_plan_providers.dart';
+import '../widgets/ask_meal.dart';
 
 class MealPlanScreen extends ConsumerWidget {
   const MealPlanScreen({super.key, required this.planId, DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
@@ -70,6 +72,38 @@ class MealPlanScreen extends ConsumerWidget {
     await _edit(ref, (repo) => repo.swapEntries(planId, entry.id, picked.value!));
   }
 
+  Future<void> _addMeal(BuildContext context, WidgetRef ref, MealPlanDetail detail) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ref.read(mealPlanRepositoryProvider);
+    final scheduler = ref.read(editSyncSchedulerProvider);
+    final people = await ref.read(referenceRepositoryProvider).peopleOf(detail.plan.householdId);
+    // Straight from the database: a provider that nothing watches here would still be loading (and empty).
+    final recipes = [for (final r in await ref.read(recipesRepositoryProvider).watchAll().first) r.recipe];
+    if (!context.mounted) return;
+    if (people.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.planNoPeople)));
+      return;
+    }
+    final input = await askMeal(context, recipes: recipes, people: people, today: _clock());
+    if (input == null) return;
+    final d = input.date;
+    final added = await repo.addEntry(
+      planId: planId,
+      recipeId: input.recipe.id,
+      recipeName: input.recipe.name,
+      plannedDate: '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}',
+      mealType: input.mealType,
+      personIds: [for (final p in input.people) p.id],
+      personNames: [for (final p in input.people) p.name],
+    );
+    if (added) {
+      scheduler.noteEdit();
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.planMealTaken)));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -93,6 +127,14 @@ class MealPlanScreen extends ConsumerWidget {
             ),
         ],
       ),
+      floatingActionButton: detail.value == null
+          ? null
+          : FloatingActionButton(
+              key: const Key('add-meal-fab'),
+              tooltip: l10n.planAddMeal,
+              onPressed: () => _addMeal(context, ref, detail.value!),
+              child: const Icon(Icons.add),
+            ),
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.errorsUnknown)),

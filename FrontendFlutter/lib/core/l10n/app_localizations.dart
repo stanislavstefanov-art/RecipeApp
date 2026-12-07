@@ -716,6 +716,114 @@ abstract class AppLocalizations {
   /// **'Delete plan'**
   String get planDelete;
 
+  /// No description provided for @planAddMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meal'**
+  String get planAddMeal;
+
+  /// No description provided for @planMealRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get planMealRecipe;
+
+  /// No description provided for @planMealType.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal'**
+  String get planMealType;
+
+  /// No description provided for @planMealWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who eats it'**
+  String get planMealWho;
+
+  /// No description provided for @planNoPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'No people are known for this household yet. Sync once, or add them in the web app.'**
+  String get planNoPeople;
+
+  /// No description provided for @planMealTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone already has a meal at that time.'**
+  String get planMealTaken;
+
+  /// No description provided for @peopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People and households'**
+  String get peopleTitle;
+
+  /// No description provided for @peopleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No households yet'**
+  String get peopleEmpty;
+
+  /// No description provided for @peopleEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Households and the people in them come from the web app. Pull down to sync.'**
+  String get peopleEmptyDesc;
+
+  /// No description provided for @peopleNoOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody in this household yet.'**
+  String get peopleNoOne;
+
+  /// No description provided for @peopleDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet'**
+  String get peopleDiet;
+
+  /// No description provided for @peopleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get peopleHealth;
+
+  /// No description provided for @peopleBorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born'**
+  String get peopleBorn;
+
+  /// No description provided for @peopleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get peopleNotes;
+
+  /// No description provided for @peopleNoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No details.'**
+  String get peopleNoDetails;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @enumsDietaryPreference.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Vegetarian} v2{Pescatarian} v3{Vegan} v4{High protein} other{Other}}'**
+  String enumsDietaryPreference(String value);
+
+  /// No description provided for @enumsHealthConcern.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Diabetes} v2{High blood pressure} v3{Gluten intolerance} other{Other}}'**
+  String enumsHealthConcern(String value);
+
   /// No description provided for @planDeleteConfirm.
   ///
   /// In en, this message translates to:
@@ -737,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @planCommandLabel.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} other{Change}}'**
+  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} other{Change}}'**
   String planCommandLabel(String type);
 
   /// No description provided for @cookedTitle.

@@ -8,6 +8,7 @@ class MealPlanEntryDto {
     required this.mealType,
     required this.scope,
     required this.people,
+    this.personIds = const [],
     this.saladRecipeName,
   });
 
@@ -22,6 +23,9 @@ class MealPlanEntryDto {
         people: [
           for (final a in j['assignments'] as List? ?? const []) (a as Map<String, dynamic>)['personName'] as String? ?? '',
         ].where((n) => n.isNotEmpty).toList(),
+        personIds: [
+          for (final a in j['assignments'] as List? ?? const []) (a as Map<String, dynamic>)['personId'] as String,
+        ],
       );
 
   final String id;
@@ -32,6 +36,7 @@ class MealPlanEntryDto {
   final int mealType;
   final int scope;
   final List<String> people;
+  final List<String> personIds;
 }
 
 class MealPlanDto {

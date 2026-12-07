@@ -8,7 +8,7 @@ import '../../../core/api/api_exceptions.dart';
 import '../../../core/db/app_database.dart';
 
 /// Names are stored in the database; do not rename them.
-enum MealPlanCommandType { removeEntry, swapEntries, deletePlan }
+enum MealPlanCommandType { removeEntry, swapEntries, deletePlan, addEntry }
 
 enum MealPlanCommandStatus { pending, rejected }
 
@@ -135,6 +135,25 @@ class HttpMealPlanSender implements MealPlanSender {
         );
       case MealPlanCommandType.deletePlan:
         await _client.deleteJson(plan);
+      case MealPlanCommandType.addEntry:
+        final p = c.payload;
+        await _client.postJson('$plan/entries', {
+          'id': p['entryId'],
+          'recipeId': p['recipeId'],
+          'plannedDate': p['plannedDate'],
+          'mealType': p['mealType'],
+          'scope': 1,
+          'assignments': [
+            for (final personId in p['personIds'] as List)
+              {
+                'personId': personId,
+                'assignedRecipeId': p['recipeId'],
+                'recipeVariationId': null,
+                'portionMultiplier': 1,
+                'notes': null,
+              },
+          ],
+        }, headers: {'Idempotency-Key': c.idempotencyKey});
     }
   }
 }

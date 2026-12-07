@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/auth/auth_providers.dart';
@@ -85,6 +86,12 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           ListTile(title: Text(l10n.settingsData)),
+          ListTile(
+            key: const Key('open-people'),
+            leading: const Icon(Icons.groups_outlined),
+            title: Text(l10n.peopleTitle),
+            onTap: () => context.go('/people'),
+          ),
           ListTile(
             key: const Key('export-lifestylebuddy'),
             leading: const Icon(Icons.ios_share),

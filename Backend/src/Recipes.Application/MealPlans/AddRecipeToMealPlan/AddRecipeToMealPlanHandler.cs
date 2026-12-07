@@ -108,7 +108,8 @@ public sealed class AddRecipeToMealPlanHandler
                     : null,
                 PortionMultiplier: x.PortionMultiplier,
                 Notes: x.Notes))
-            .ToList());
+            .ToList(),
+            entryId: request.EntryId is { } entryGuid ? MealPlanEntryId.From(entryGuid) : null);
         }
         catch (InvalidOperationException ex)
         {

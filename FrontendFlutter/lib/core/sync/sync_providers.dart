@@ -8,6 +8,7 @@ import '../../features/meal_plans/api/meal_plan_sync_api.dart';
 import '../../features/meal_plans/data/meal_plan_outbox.dart';
 import '../../features/meal_plans/data/meal_plan_repository.dart';
 import '../../features/meal_plans/data/meal_plan_sync_resource.dart';
+import '../../features/people/data/reference_repository.dart';
 import '../../features/recipes/api/recipes_sync_api.dart';
 import '../../features/recipes/data/recipes_sync_resource.dart';
 import '../../features/recipes/providers/recipes_providers.dart';
@@ -68,6 +69,8 @@ final mealPlanRepositoryProvider = Provider<MealPlanRepository>(
 
 final mealPlanSenderProvider = Provider<MealPlanSender>((ref) => HttpMealPlanSender(ref.watch(apiClientProvider)));
 
+final referenceRepositoryProvider = Provider<ReferenceRepository>((ref) => ReferenceRepository(ref.watch(databaseProvider)));
+
 final outboxCountsProvider = StreamProvider<OutboxCounts>((ref) => ref.watch(outboxRepositoryProvider).watchCounts());
 
 final recipeOutboxStatesProvider =
@@ -108,6 +111,7 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         ref.watch(mealPlanRepositoryProvider),
         ref.watch(mealPlanOutboxProvider),
       ),
+      ReferenceSyncResource(ReferenceApi(ref.watch(apiClientProvider)), ref.watch(referenceRepositoryProvider)),
     ],
     state: ref.watch(syncStateStoreProvider),
     schedule: SyncSchedule(interval: Duration(hours: hours)),
