@@ -20,7 +20,16 @@ public sealed class RemoveMealPlanEntryHandler : IRequestHandler<RemoveMealPlanE
         if (mealPlan is null)
             return Error.NotFound("MealPlan.NotFound", $"Meal plan '{request.MealPlanId}' was not found.");
 
-        mealPlan.RemoveEntry(MealPlanEntryId.From(request.EntryId));
+        try
+        {
+            mealPlan.RemoveEntry(MealPlanEntryId.From(request.EntryId));
+        }
+        catch (InvalidOperationException ex)
+        {
+            // A missing entry is a 404, not a server error: a phone replaying the same removal must be able to tell.
+            return Error.NotFound("MealPlanEntry.NotFound", ex.Message);
+        }
+
         await _repository.SaveChangesAsync(cancellationToken);
         return Result.Success;
     }

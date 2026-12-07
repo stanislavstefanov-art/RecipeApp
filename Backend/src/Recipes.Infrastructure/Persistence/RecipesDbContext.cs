@@ -74,6 +74,7 @@ public sealed class RecipesDbContext : DbContext, IRecipesDbContext
         var now = _time.GetUtcNow();
         RecipeSyncFieldsStamper.Stamp(ChangeTracker, now);
         ShoppingListSyncFieldsStamper.Stamp(ChangeTracker, now);
+        MealPlanSyncFieldsStamper.Stamp(ChangeTracker, now);
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
@@ -82,6 +83,7 @@ public sealed class RecipesDbContext : DbContext, IRecipesDbContext
         var now = _time.GetUtcNow();
         RecipeSyncFieldsStamper.Stamp(ChangeTracker, now);
         ShoppingListSyncFieldsStamper.Stamp(ChangeTracker, now);
+        MealPlanSyncFieldsStamper.Stamp(ChangeTracker, now);
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
 }

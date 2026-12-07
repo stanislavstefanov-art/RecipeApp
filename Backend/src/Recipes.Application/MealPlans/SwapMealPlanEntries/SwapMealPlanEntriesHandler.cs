@@ -20,7 +20,15 @@ public sealed class SwapMealPlanEntriesHandler : IRequestHandler<SwapMealPlanEnt
         if (mealPlan is null)
             return Error.NotFound("MealPlan.NotFound", $"Meal plan '{request.MealPlanId}' was not found.");
 
-        mealPlan.SwapEntries(MealPlanEntryId.From(request.EntryAId), MealPlanEntryId.From(request.EntryBId));
+        try
+        {
+            mealPlan.SwapEntries(MealPlanEntryId.From(request.EntryAId), MealPlanEntryId.From(request.EntryBId));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Error.NotFound("MealPlanEntry.NotFound", ex.Message);
+        }
+
         await _repository.SaveChangesAsync(cancellationToken);
         return Result.Success;
     }

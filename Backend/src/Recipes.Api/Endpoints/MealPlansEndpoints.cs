@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Recipes.Api.Extensions;
 using Recipes.Application.MealPlans.AcceptMealPlanSuggestion;
 using Recipes.Application.MealPlans.AddRecipeToMealPlan;
@@ -13,6 +14,7 @@ using Recipes.Application.MealPlans.SuggestMealPlanMultiAgent;
 using Recipes.Application.MealPlans.DeleteMealPlan;
 using Recipes.Application.MealPlans.RemoveMealPlanEntry;
 using Recipes.Application.MealPlans.SwapMealPlanEntries;
+using Recipes.Application.MealPlans.SyncMealPlans;
 using Recipes.Application.MealPlans.UpdateMealPlanPersonAssignment;
 
 namespace Recipes.Api.Endpoints;
@@ -29,6 +31,12 @@ public static class MealPlansEndpoints
         {
             var result = await sender.Send(new CreateMealPlanCommand(request.Name, request.HouseholdId), ct);
             return result.ToHttpResult(response => Results.Created($"/api/meal-plans/{response.Id}", response));
+        });
+
+        group.MapGet("/sync", async (DateTimeOffset? changedSince, [FromQuery] Guid[]? ids, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new SyncMealPlansQuery(changedSince, ids), ct);
+            return result.ToHttpResult(sync => Results.Ok(sync));
         });
 
         group.MapGet("/{mealPlanId:guid}", async (Guid mealPlanId, ISender sender, CancellationToken ct) =>

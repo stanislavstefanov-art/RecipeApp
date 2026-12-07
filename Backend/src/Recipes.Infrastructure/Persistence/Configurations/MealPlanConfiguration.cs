@@ -29,6 +29,12 @@ public sealed class MealPlanConfiguration : IEntityTypeConfiguration<MealPlan>
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(x => x.UpdatedAt)
+            .IsRequired()
+            .HasDefaultValueSql("SYSDATETIMEOFFSET()");
+
+        builder.HasIndex(x => x.UpdatedAt);
+
         builder.HasMany(x => x.Entries)
             .WithOne()
             .HasForeignKey(x => x.MealPlanId)
