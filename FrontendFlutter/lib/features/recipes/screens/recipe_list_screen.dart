@@ -48,6 +48,12 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
             onPressed: () => context.go('/shopping'),
           ),
           IconButton(
+            key: const Key('import-recipe'),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            tooltip: l10n.importAction,
+            onPressed: () => context.go('/recipes/import'),
+          ),
+          IconButton(
             icon: const Icon(Icons.settings),
             tooltip: l10n.navSettings,
             onPressed: () => context.go('/settings'),

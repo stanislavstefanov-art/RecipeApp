@@ -29,3 +29,15 @@ endpoints. No backend change.
   An unknown currency falls back to the default; a future date falls back to today.
 - Insights: for the month on screen, a dialog with the summary, key findings and suggestions, plus a line when the
   assistant flags the result for review.
+
+## FL-9b
+
+- Recipe page: each ingredient gets a swap button. One call when it is tapped (recipe name sent as context). The dialog
+  lists substitutes with the reason and any quantity advice; "Use this" renames the ingredient through the normal offline
+  edit (quantity and unit kept). Closing changes nothing.
+- Recipe list: an "Import a recipe" button opens a screen with a text box and an address box. The address wins when both
+  are filled. The result is shown as a draft (title, ingredients, steps, a warning when the assistant flags it for
+  review). Only **Create this recipe** makes it: a normal offline recipe (default household, type 1, origin 1), with each
+  ingredient (missing amount becomes 1, missing unit empty) and step added through the offline editor.
+- Local check: text import and substitutions have stub providers; **URL import has none in the backend** (it always calls
+  Claude and fails with "Claude API key is missing" locally), so it can only be tried against a real key.

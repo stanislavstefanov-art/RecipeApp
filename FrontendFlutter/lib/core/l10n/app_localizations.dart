@@ -1423,6 +1423,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The assistant is not sure about this one, so check the figures yourself.'**
   String get insightsNeedsReview;
+
+  /// No description provided for @substituteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitutes for {name}'**
+  String substituteTitle(String name);
+
+  /// No description provided for @substituteFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a substitute'**
+  String get substituteFor;
+
+  /// No description provided for @substituteUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get substituteUse;
+
+  /// No description provided for @substituteNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No substitutes found.'**
+  String get substituteNone;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a recipe'**
+  String get importTitle;
+
+  /// No description provided for @importFromText.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the recipe text'**
+  String get importFromText;
+
+  /// No description provided for @importFromUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Or the address of a web page'**
+  String get importFromUrl;
+
+  /// No description provided for @importRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the recipe'**
+  String get importRead;
+
+  /// No description provided for @importCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create this recipe'**
+  String get importCreate;
+
+  /// No description provided for @importReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this over: the assistant is not sure it read everything correctly.'**
+  String get importReview;
+
+  /// No description provided for @importIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get importIngredients;
+
+  /// No description provided for @importSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get importSteps;
+
+  /// No description provided for @importNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing could be read from that.'**
+  String get importNothing;
+
+  /// No description provided for @importAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a recipe'**
+  String get importAction;
+
+  /// No description provided for @importNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get importNeedsSync;
 }
 
 class _AppLocalizationsDelegate

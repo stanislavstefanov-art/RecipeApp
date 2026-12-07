@@ -401,5 +401,27 @@
   "insightsTitle": "Spending insights",
   "insightsFindings": "What stands out",
   "insightsRecommendations": "Suggestions",
-  "insightsNeedsReview": "The assistant is not sure about this one, so check the figures yourself."
+  "insightsNeedsReview": "The assistant is not sure about this one, so check the figures yourself.",
+  "substituteTitle": "Substitutes for {name}",
+  "substituteFor": "Find a substitute",
+  "substituteUse": "Use this",
+  "substituteNone": "No substitutes found.",
+  "importTitle": "Import a recipe",
+  "importFromText": "Paste the recipe text",
+  "importFromUrl": "Or the address of a web page",
+  "importRead": "Read the recipe",
+  "importCreate": "Create this recipe",
+  "importReview": "Check this over: the assistant is not sure it read everything correctly.",
+  "importIngredients": "Ingredients",
+  "importSteps": "Steps",
+  "importNothing": "Nothing could be read from that.",
+  "importAction": "Import a recipe",
+  "importNeedsSync": "Sync once so the app knows your household, then try again.",
+  "@substituteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
