@@ -8,7 +8,7 @@ import '../../../core/api/api_exceptions.dart';
 import '../../../core/db/app_database.dart';
 
 /// What an offline shopping edit does. Names are stored in the database; do not rename them.
-enum ShoppingCommandType { createList, addItem, setPurchased, removeItem, deleteList }
+enum ShoppingCommandType { createList, addItem, setPurchased, removeItem, deleteList, purchaseWithExpense }
 
 enum ShoppingCommandStatus { pending, rejected }
 
@@ -158,6 +158,14 @@ class HttpShoppingSender implements ShoppingSender {
         }, headers: key);
       case ShoppingCommandType.setPurchased:
         await _client.postJson('$list/items/${c.itemId}/${p['purchased'] == true ? 'purchase' : 'pending'}', const {});
+      case ShoppingCommandType.purchaseWithExpense:
+        await _client.postJson('$list/items/${c.itemId}/purchase-with-expense', {
+          'amount': (p['amountCents'] as int) / 100,
+          'currency': p['currency'],
+          'expenseDate': p['expenseDate'],
+          'description': p['description'],
+          'expenseId': p['expenseId'],
+        }, headers: key);
       case ShoppingCommandType.removeItem:
         await _client.deleteJson('$list/items/${c.itemId}');
       case ShoppingCommandType.deleteList:

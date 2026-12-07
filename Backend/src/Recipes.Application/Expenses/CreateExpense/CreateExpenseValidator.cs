@@ -13,5 +13,6 @@ public sealed class CreateExpenseValidator : AbstractValidator<CreateExpenseComm
         RuleFor(x => x.Category).Must(x => Enum.IsDefined(typeof(ExpenseCategory), x));
         RuleFor(x => x.SourceType).Must(x => Enum.IsDefined(typeof(ExpenseSourceType), x));
         RuleFor(x => x.HouseholdId).NotEmpty();
+        RuleFor(x => x.Id).NotEqual(Guid.Empty).When(x => x.Id.HasValue);
     }
 }

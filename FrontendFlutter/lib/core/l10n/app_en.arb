@@ -176,6 +176,25 @@
   "editDeleteRecipe": "Delete recipe",
   "editDeleteRecipeConfirm": "Delete this recipe and everything in it?",
   "editRemove": "Remove",
+  "expensesTitle": "Expenses",
+  "expensesTotal": "Total",
+  "expensesNone": "No expenses this month.",
+  "expensesRejectedTitle": "Some expenses could not be saved",
+  "expenseAdd": "Add an expense",
+  "expenseAmount": "Amount",
+  "expenseCategory": "Category",
+  "expenseDescription": "Note (optional)",
+  "expenseHousehold": "Household",
+  "expenseNeedsHousehold": "Sync once so the app knows your household, then try again.",
+  "shoppingBoughtWithExpense": "Bought, with an expense",
+  "enumsExpenseCategory": "{value, select, v1{Food} v2{Transport} v3{Housing} v4{Utilities} v5{Entertainment} v6{Health} v7{Other} other{Other}}",
+  "@enumsExpenseCategory": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "plansTitle": "Meal plans",
   "plansEmpty": "No meal plans yet",
   "plansEmptyDesc": "Plans you make in the web app show up here and can be viewed offline.",
@@ -370,7 +389,7 @@
   "shoppingRejectedTitle": "Some shopping changes could not be saved",
   "shoppingDismiss": "Dismiss",
   "shoppingNeedsSync": "Sync once so the app knows your household, then try again.",
-  "shoppingCommandLabel": "{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} other{Change}}",
+  "shoppingCommandLabel": "{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} purchaseWithExpense{Bought, with an expense} other{Change}}",
   "@shoppingCommandLabel": {
     "placeholders": {
       "type": {

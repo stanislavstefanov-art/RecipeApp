@@ -382,6 +382,56 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editRemove => 'Премахни';
 
   @override
+  String get expensesTitle => 'Разходи';
+
+  @override
+  String get expensesTotal => 'Общо';
+
+  @override
+  String get expensesNone => 'Няма разходи този месец.';
+
+  @override
+  String get expensesRejectedTitle =>
+      'Някои разходи не можаха да бъдат запазени';
+
+  @override
+  String get expenseAdd => 'Добави разход';
+
+  @override
+  String get expenseAmount => 'Сума';
+
+  @override
+  String get expenseCategory => 'Категория';
+
+  @override
+  String get expenseDescription => 'Бележка (по желание)';
+
+  @override
+  String get expenseHousehold => 'Домакинство';
+
+  @override
+  String get expenseNeedsHousehold =>
+      'Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.';
+
+  @override
+  String get shoppingBoughtWithExpense => 'Купено, с разход';
+
+  @override
+  String enumsExpenseCategory(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Храна',
+      'v2': 'Транспорт',
+      'v3': 'Жилище',
+      'v4': 'Сметки',
+      'v5': 'Развлечения',
+      'v6': 'Здраве',
+      'v7': 'Друго',
+      'other': 'Друго',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get plansTitle => 'Менюта';
 
   @override
@@ -823,6 +873,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'setPurchased': 'Купено / некупено',
       'removeItem': 'Премахване на продукт',
       'deleteList': 'Изтриване на списък',
+      'purchaseWithExpense': 'Купено, с разход',
       'other': 'Промяна',
     });
     return '$_temp0';

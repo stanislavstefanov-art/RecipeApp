@@ -104,6 +104,25 @@ void main() {
     await db.into(db.refProducts).insert(RefProductsCompanion.insert(id: 'pr1', name: 'Milk'));
     expect(await db.select(db.refPersons).get(), hasLength(1));
     expect(await db.select(db.refHouseholdPersons).get(), hasLength(1));
+
+    // FL-8: expenses and their offline queue.
+    await db.into(db.expenseEntries).insert(ExpenseEntriesCompanion.insert(
+          id: 'x1',
+          amountCents: 1250,
+          currency: 'EUR',
+          expenseDate: '2026-12-07',
+          category: 1,
+          createdAt: DateTime.utc(2026, 12, 7),
+        ));
+    await db.into(db.expenseOutboxCommands).insert(ExpenseOutboxCommandsCompanion.insert(
+          type: 'logExpense',
+          expenseId: 'x1',
+          payload: '{}',
+          idempotencyKey: 'k',
+          createdAt: DateTime.utc(2026, 12, 7),
+        ));
+    expect((await db.select(db.expenseEntries).getSingle()).description, '');
+    expect(await db.select(db.expenseOutboxCommands).get(), hasLength(1));
   });
 
   test('upgrading from schema v5 (meal plans without person ids) adds the column and keeps the meals', () async {

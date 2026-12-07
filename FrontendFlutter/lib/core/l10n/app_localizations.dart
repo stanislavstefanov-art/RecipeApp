@@ -650,6 +650,78 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get editRemove;
 
+  /// No description provided for @expensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTitle;
+
+  /// No description provided for @expensesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get expensesTotal;
+
+  /// No description provided for @expensesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses this month.'**
+  String get expensesNone;
+
+  /// No description provided for @expensesRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some expenses could not be saved'**
+  String get expensesRejectedTitle;
+
+  /// No description provided for @expenseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get expenseAdd;
+
+  /// No description provided for @expenseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get expenseAmount;
+
+  /// No description provided for @expenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get expenseCategory;
+
+  /// No description provided for @expenseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get expenseDescription;
+
+  /// No description provided for @expenseHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Household'**
+  String get expenseHousehold;
+
+  /// No description provided for @expenseNeedsHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get expenseNeedsHousehold;
+
+  /// No description provided for @shoppingBoughtWithExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought, with an expense'**
+  String get shoppingBoughtWithExpense;
+
+  /// No description provided for @enumsExpenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Food} v2{Transport} v3{Housing} v4{Utilities} v5{Entertainment} v6{Health} v7{Other} other{Other}}'**
+  String enumsExpenseCategory(String value);
+
   /// No description provided for @plansTitle.
   ///
   /// In en, this message translates to:
@@ -1319,7 +1391,7 @@ abstract class AppLocalizations {
   /// No description provided for @shoppingCommandLabel.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} other{Change}}'**
+  /// **'{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} purchaseWithExpense{Bought, with an expense} other{Change}}'**
   String shoppingCommandLabel(String type);
 }
 

@@ -65,6 +65,14 @@ public sealed class PurchaseShoppingListItemHandler
             ? $"Purchased from shopping list: {item.ProductName}"
             : request.Description.Trim();
 
+        // A replayed offline purchase (same expense id) must not record the expense twice.
+        ExpenseId? clientExpenseId = request.ExpenseId is { } rawExpense ? ExpenseId.From(rawExpense) : null;
+        if (clientExpenseId is { } expenseId && await _expenseRepository.GetByIdAsync(expenseId, cancellationToken) is not null)
+        {
+            await _shoppingListRepository.SaveChangesAsync(cancellationToken);
+            return Result.Success;
+        }
+
         var expense = new Expense(
             request.Amount,
             request.Currency,
@@ -73,7 +81,8 @@ public sealed class PurchaseShoppingListItemHandler
             description,
             ExpenseSourceType.ShoppingList,
             item.Id.Value,
-            shoppingList.HouseholdId);
+            shoppingList.HouseholdId,
+            clientExpenseId);
 
         await _expenseRepository.AddAsync(expense, cancellationToken);
 

@@ -382,6 +382,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editRemove => 'Remove';
 
   @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get expensesTotal => 'Total';
+
+  @override
+  String get expensesNone => 'No expenses this month.';
+
+  @override
+  String get expensesRejectedTitle => 'Some expenses could not be saved';
+
+  @override
+  String get expenseAdd => 'Add an expense';
+
+  @override
+  String get expenseAmount => 'Amount';
+
+  @override
+  String get expenseCategory => 'Category';
+
+  @override
+  String get expenseDescription => 'Note (optional)';
+
+  @override
+  String get expenseHousehold => 'Household';
+
+  @override
+  String get expenseNeedsHousehold =>
+      'Sync once so the app knows your household, then try again.';
+
+  @override
+  String get shoppingBoughtWithExpense => 'Bought, with an expense';
+
+  @override
+  String enumsExpenseCategory(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Food',
+      'v2': 'Transport',
+      'v3': 'Housing',
+      'v4': 'Utilities',
+      'v5': 'Entertainment',
+      'v6': 'Health',
+      'v7': 'Other',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get plansTitle => 'Meal plans';
 
   @override
@@ -820,6 +869,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'setPurchased': 'Bought / not bought',
       'removeItem': 'Remove item',
       'deleteList': 'Delete list',
+      'purchaseWithExpense': 'Bought, with an expense',
       'other': 'Change',
     });
     return '$_temp0';

@@ -141,7 +141,8 @@ public static class ShoppingListsEndpoints
                     request.Amount,
                     request.Currency,
                     request.ExpenseDate,
-                    request.Description),
+                    request.Description,
+                    request.ExpenseId),
                 ct);
 
             return result.ToHttpResult(_ => Results.NoContent());
@@ -171,4 +172,4 @@ public sealed record CreateShoppingListRequest(string Name, Guid HouseholdId, Gu
 public sealed record AddShoppingListItemRequest(Guid ProductId, decimal Quantity, string Unit);
 public sealed record AddManualShoppingListItemRequest(string ProductName, decimal Quantity, string Unit, Guid? Id = null);
 public sealed record AddRecipesToShoppingListRequest(IReadOnlyList<Guid> RecipeIds);
-public sealed record PurchaseShoppingListItemRequest(decimal Amount, string Currency, DateOnly ExpenseDate, string? Description);
+public sealed record PurchaseShoppingListItemRequest(decimal Amount, string Currency, DateOnly ExpenseDate, string? Description, Guid? ExpenseId = null);
