@@ -50,3 +50,17 @@ endpoints. No backend change.
 - They run on the server's copy, so a recipe created offline and not yet synced answers "not found".
 - Local check: critique and scale have stubs. **Nutrition cannot run locally** (it needs an MCP subprocess the dev server
   does not start and fails with a 500), so it is untested against a live server until production.
+
+## FL-9d
+
+- Meal plans list: a "Suggest a plan" button opens a screen with name, days (1-14), start day, meal types and one of three
+  modes: **quick** (`/suggest`), **several assistants** (`/suggest/multi-agent`) and **reviewed, with checks**
+  (`/workflow/run`, then `/workflow/approve` on acceptance, with optional review notes for escalated plans).
+- The proposed meals are listed by recipe name and day. Nothing exists until **Create this plan** (or **Approve and
+  create**), which calls `/accept-suggestion`, runs a sync, and opens the plans list where the new plan arrives like any
+  other. The household is the first one known; a blocked workflow shows its reason and offers no create button.
+- Not covered: priority ingredients and per-meal people selection (the server defaults apply).
+- Local check: the single suggestion and accept work on the stub (this needed a small backend fix: `RecipeRepository.
+  GetAllAsync` ordered by a converted column, which the in-memory provider cannot translate, so it now sorts in memory).
+  **Multi-agent and workflow have no stub**: they call Claude directly and fail locally without a key (a 401 from
+  Anthropic, so no tokens are spent), so they are untested against a live server until production.

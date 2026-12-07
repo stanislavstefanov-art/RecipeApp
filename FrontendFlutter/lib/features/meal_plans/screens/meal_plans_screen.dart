@@ -24,6 +24,14 @@ class MealPlansScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.plansTitle),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/recipes')),
+        actions: [
+          IconButton(
+            key: const Key('suggest-plan'),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            tooltip: l10n.suggestTitle,
+            onPressed: () => context.go('/plans/suggest'),
+          ),
+        ],
       ),
       body: Column(
         children: [

@@ -12,6 +12,9 @@ class FakeAiApi implements AiApi {
   RecipeCritique? critiqueResult;
   RecipeNutrition? nutritionResult;
   ScaledRecipe? scaled;
+  PlanSuggestion? suggestion;
+  WorkflowRun? workflow;
+  String acceptedPlanId = 'new-plan';
   final List<String> asked = [];
   int receiptCalls = 0;
   int insightCalls = 0;
@@ -70,5 +73,39 @@ class FakeAiApi implements AiApi {
     asked.add('scale:$recipeId:$from>$to');
     if (error != null) throw error!;
     return scaled!;
+  }
+
+  @override
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent}) async {
+    asked.add('plan:${multiAgent ? 'multi' : 'single'}:${request.householdId}:${request.startDate}:${request.days}:${request.mealTypes.join(',')}');
+    if (error != null) throw error!;
+    return suggestion!;
+  }
+
+  @override
+  Future<WorkflowRun> runWorkflow(PlanRequest request) async {
+    asked.add('workflow:${request.days}');
+    if (error != null) throw error!;
+    return workflow!;
+  }
+
+  @override
+  Future<PlanSuggestion> approveWorkflow({
+    required String? sessionId,
+    required PlanSuggestion draft,
+    required int days,
+    required List<int> mealTypes,
+    String? notes,
+  }) async {
+    asked.add('approve:$sessionId:$notes');
+    if (error != null) throw error!;
+    return draft;
+  }
+
+  @override
+  Future<String> acceptPlan({required String name, required String householdId, required PlanSuggestion suggestion}) async {
+    asked.add('accept:$name:$householdId:${suggestion.meals.length}');
+    if (error != null) throw error!;
+    return acceptedPlanId;
   }
 }

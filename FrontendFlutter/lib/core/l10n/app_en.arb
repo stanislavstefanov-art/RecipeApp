@@ -443,5 +443,29 @@
         "type": "int"
       }
     }
+  },
+  "suggestTitle": "Suggest a plan",
+  "suggestName": "Plan name",
+  "suggestDays": "Days",
+  "suggestStart": "Starts",
+  "suggestMeals": "Meals",
+  "suggestModeSingle": "Quick suggestion",
+  "suggestModeMulti": "Several assistants",
+  "suggestModeReviewed": "Reviewed, with checks",
+  "suggestGo": "Suggest",
+  "suggestAccept": "Create this plan",
+  "suggestApprove": "Approve and create",
+  "suggestNotes": "Review notes (only if asked)",
+  "suggestNone": "No meals were suggested.",
+  "suggestChecks": "Checks",
+  "suggestBlocked": "The checks stopped this plan: {reason}",
+  "suggestNeedsHousehold": "Sync once so the app knows your household, then try again.",
+  "suggestUnknownRecipe": "A recipe you don't have yet",
+  "@suggestBlocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }

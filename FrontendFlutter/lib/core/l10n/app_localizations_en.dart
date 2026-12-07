@@ -980,4 +980,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiScaledFor(int n) {
     return 'For $n servings:';
   }
+
+  @override
+  String get suggestTitle => 'Suggest a plan';
+
+  @override
+  String get suggestName => 'Plan name';
+
+  @override
+  String get suggestDays => 'Days';
+
+  @override
+  String get suggestStart => 'Starts';
+
+  @override
+  String get suggestMeals => 'Meals';
+
+  @override
+  String get suggestModeSingle => 'Quick suggestion';
+
+  @override
+  String get suggestModeMulti => 'Several assistants';
+
+  @override
+  String get suggestModeReviewed => 'Reviewed, with checks';
+
+  @override
+  String get suggestGo => 'Suggest';
+
+  @override
+  String get suggestAccept => 'Create this plan';
+
+  @override
+  String get suggestApprove => 'Approve and create';
+
+  @override
+  String get suggestNotes => 'Review notes (only if asked)';
+
+  @override
+  String get suggestNone => 'No meals were suggested.';
+
+  @override
+  String get suggestChecks => 'Checks';
+
+  @override
+  String suggestBlocked(String reason) {
+    return 'The checks stopped this plan: $reason';
+  }
+
+  @override
+  String get suggestNeedsHousehold =>
+      'Sync once so the app knows your household, then try again.';
+
+  @override
+  String get suggestUnknownRecipe => 'A recipe you don\'t have yet';
 }

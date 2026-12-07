@@ -262,5 +262,29 @@
         "type": "int"
       }
     }
+  },
+  "suggestTitle": "Предложи план",
+  "suggestName": "Име на плана",
+  "suggestDays": "Дни",
+  "suggestStart": "Започва",
+  "suggestMeals": "Хранения",
+  "suggestModeSingle": "Бързо предложение",
+  "suggestModeMulti": "Няколко асистента",
+  "suggestModeReviewed": "С преглед и проверки",
+  "suggestGo": "Предложи",
+  "suggestAccept": "Създай този план",
+  "suggestApprove": "Одобри и създай",
+  "suggestNotes": "Бележки към прегледа (само ако се поиска)",
+  "suggestNone": "Не са предложени хранения.",
+  "suggestChecks": "Проверки",
+  "suggestBlocked": "Проверките спряха този план: {reason}",
+  "suggestNeedsHousehold": "Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.",
+  "suggestUnknownRecipe": "Рецепта, която още нямаш",
+  "@suggestBlocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }

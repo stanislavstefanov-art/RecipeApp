@@ -173,3 +173,81 @@ class ScaledRecipe {
   final int toServings;
   final List<ScaledIngredient> ingredients;
 }
+
+class SuggestedMeal {
+  const SuggestedMeal({required this.recipeId, required this.date, required this.mealType, required this.people});
+
+  final String recipeId;
+  final String date;
+  final int mealType;
+  final int people;
+}
+
+/// A meal plan the server proposes. [raw] is kept exactly as received: it is what gets sent back to accept it.
+class PlanSuggestion {
+  const PlanSuggestion({required this.name, required this.meals, required this.needsReview, this.notes, required this.raw});
+
+  factory PlanSuggestion.fromJson(Map<String, dynamic> j) => PlanSuggestion(
+        name: j['name'] as String? ?? '',
+        meals: [
+          for (final v in (j['entries'] as List?) ?? const [])
+            SuggestedMeal(
+              recipeId: (v as Map)['baseRecipeId'] as String? ?? '',
+              date: v['plannedDate'] as String? ?? '',
+              mealType: (v['mealType'] as num?)?.toInt() ?? 0,
+              people: ((v['assignments'] as List?) ?? const []).length,
+            ),
+        ],
+        needsReview: j['needsReview'] as bool? ?? false,
+        notes: j['notes'] as String?,
+        raw: j,
+      );
+
+  final String name;
+  final List<SuggestedMeal> meals;
+  final bool needsReview;
+  final String? notes;
+  final Map<String, dynamic> raw;
+}
+
+class GateCheck {
+  const GateCheck({required this.name, required this.passed, required this.message});
+
+  final String name;
+  final bool passed;
+  final String message;
+}
+
+/// The reviewed ("workflow") route: the draft plus the checks it went through, waiting for the user's approval.
+class WorkflowRun {
+  const WorkflowRun({required this.sessionId, required this.draft, required this.gates, this.blockedReason, required this.status});
+
+  factory WorkflowRun.fromJson(Map<String, dynamic> j) {
+    final result = (j['workflowResult'] as Map<String, dynamic>?) ?? const {};
+    final draft = result['draft'];
+    return WorkflowRun(
+      sessionId: j['sessionId'] as String?,
+      draft: draft is Map<String, dynamic> ? PlanSuggestion.fromJson(draft) : null,
+      gates: [
+        for (final g in (result['gateResults'] as List?) ?? const [])
+          GateCheck(
+            name: (g as Map)['gateName'] as String? ?? '',
+            passed: g['passed'] as bool? ?? false,
+            message: g['message'] as String? ?? '',
+          ),
+      ],
+      blockedReason: result['blockedReason'] as String?,
+      status: result['status'] as String? ?? '',
+    );
+  }
+
+  final String? sessionId;
+  final PlanSuggestion? draft;
+  final List<GateCheck> gates;
+  final String? blockedReason;
+  final String status;
+}
+
+enum PlanSuggestMode { single, multiAgent, reviewed }
+
+typedef PlanRequest = ({String name, String householdId, String startDate, int days, List<int> mealTypes});
