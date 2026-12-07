@@ -221,7 +221,7 @@
   "planMealTaken": "Someone already has a meal at that time.",
   "peopleTitle": "People and households",
   "peopleEmpty": "No households yet",
-  "peopleEmptyDesc": "Households and the people in them come from the web app. Pull down to sync.",
+  "peopleEmptyDesc": "Create your first household with the + button, or pull down to sync.",
   "peopleNoOne": "Nobody in this household yet.",
   "peopleDiet": "Diet",
   "peopleHealth": "Health",
@@ -476,5 +476,25 @@
   "planNew": "New plan",
   "planNewName": "Plan name",
   "planNewCreate": "Create",
-  "planNeedsHousehold": "Sync once so the app knows your household, then try again."
+  "planNeedsHousehold": "Sync once so the app knows your household, then try again.",
+  "peopleNewHousehold": "New household",
+  "peopleHouseholdName": "Household name",
+  "peopleAddPerson": "Add person",
+  "peopleAddExisting": "Add someone from another household",
+  "peopleNoOthers": "Everyone is already in this household.",
+  "peopleName": "Name",
+  "peopleGender": "Gender",
+  "peopleDeleteHousehold": "Delete household",
+  "peopleDeleteHouseholdConfirm": "Delete this household? Its meal plans, shopping lists and people will no longer be reachable.",
+  "peopleDeletePerson": "Delete person",
+  "peopleDeletePersonConfirm": "Delete this person?",
+  "peopleDone": "Saved.",
+  "enumsGender": "{value, select, v1{Male} v2{Female} v3{Other} other{Other}}",
+  "@enumsGender": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

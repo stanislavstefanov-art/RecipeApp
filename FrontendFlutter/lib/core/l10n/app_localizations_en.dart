@@ -499,7 +499,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get peopleEmptyDesc =>
-      'Households and the people in them come from the web app. Pull down to sync.';
+      'Create your first household with the + button, or pull down to sync.';
 
   @override
   String get peopleNoOne => 'Nobody in this household yet.';
@@ -1063,4 +1063,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get planNeedsHousehold =>
       'Sync once so the app knows your household, then try again.';
+
+  @override
+  String get peopleNewHousehold => 'New household';
+
+  @override
+  String get peopleHouseholdName => 'Household name';
+
+  @override
+  String get peopleAddPerson => 'Add person';
+
+  @override
+  String get peopleAddExisting => 'Add someone from another household';
+
+  @override
+  String get peopleNoOthers => 'Everyone is already in this household.';
+
+  @override
+  String get peopleName => 'Name';
+
+  @override
+  String get peopleGender => 'Gender';
+
+  @override
+  String get peopleDeleteHousehold => 'Delete household';
+
+  @override
+  String get peopleDeleteHouseholdConfirm =>
+      'Delete this household? Its meal plans, shopping lists and people will no longer be reachable.';
+
+  @override
+  String get peopleDeletePerson => 'Delete person';
+
+  @override
+  String get peopleDeletePersonConfirm => 'Delete this person?';
+
+  @override
+  String get peopleDone => 'Saved.';
+
+  @override
+  String enumsGender(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Male',
+      'v2': 'Female',
+      'v3': 'Other',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
 }
