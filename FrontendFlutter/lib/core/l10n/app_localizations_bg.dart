@@ -528,4 +528,68 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settingsCookingReadAloudHint =>
       'По подразбиране е изключено: режимът на готвене мълчи, освен ако не докоснете високоговорителя или не кажете „повтори“.';
+
+  @override
+  String get shoppingTitle => 'Списъци за пазаруване';
+
+  @override
+  String get shoppingNoLists => 'Още няма списъци за пазаруване';
+
+  @override
+  String get shoppingNoListsDesc =>
+      'Докоснете +, за да започнете. Работи без връзка и се синхронизира по-късно.';
+
+  @override
+  String get shoppingNewList => 'Нов списък';
+
+  @override
+  String get shoppingListName => 'Име на списъка';
+
+  @override
+  String shoppingItemsLeft(int open, int total) {
+    return '$open от $total остават';
+  }
+
+  @override
+  String get shoppingAddItem => 'Добави продукт';
+
+  @override
+  String get shoppingNoItems => 'В този списък още няма нищо.';
+
+  @override
+  String get shoppingRemoveItem => 'Премахни';
+
+  @override
+  String get shoppingDeleteList => 'Изтрий списъка';
+
+  @override
+  String get shoppingDeleteConfirm =>
+      'Да изтрия ли този списък с всичко в него?';
+
+  @override
+  String get shoppingNotFound => 'Този списък вече не е наличен.';
+
+  @override
+  String get shoppingRejectedTitle =>
+      'Някои промени в пазаруването не можаха да бъдат запазени';
+
+  @override
+  String get shoppingDismiss => 'Затвори';
+
+  @override
+  String get shoppingNeedsSync =>
+      'Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.';
+
+  @override
+  String shoppingCommandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'createList': 'Нов списък',
+      'addItem': 'Добавяне на продукт',
+      'setPurchased': 'Купено / некупено',
+      'removeItem': 'Премахване на продукт',
+      'deleteList': 'Изтриване на списък',
+      'other': 'Промяна',
+    });
+    return '$_temp0';
+  }
 }

@@ -127,5 +127,21 @@
   "cookVoiceCommand": "Гласова команда",
   "settingsCooking": "Режим на готвене",
   "settingsCookingReadAloud": "Чети всяка стъпка на глас",
-  "settingsCookingReadAloudHint": "По подразбиране е изключено: режимът на готвене мълчи, освен ако не докоснете високоговорителя или не кажете „повтори“."
+  "settingsCookingReadAloudHint": "По подразбиране е изключено: режимът на готвене мълчи, освен ако не докоснете високоговорителя или не кажете „повтори“.",
+  "shoppingTitle": "Списъци за пазаруване",
+  "shoppingNoLists": "Още няма списъци за пазаруване",
+  "shoppingNoListsDesc": "Докоснете +, за да започнете. Работи без връзка и се синхронизира по-късно.",
+  "shoppingNewList": "Нов списък",
+  "shoppingListName": "Име на списъка",
+  "shoppingItemsLeft": "{open} от {total} остават",
+  "shoppingAddItem": "Добави продукт",
+  "shoppingNoItems": "В този списък още няма нищо.",
+  "shoppingRemoveItem": "Премахни",
+  "shoppingDeleteList": "Изтрий списъка",
+  "shoppingDeleteConfirm": "Да изтрия ли този списък с всичко в него?",
+  "shoppingNotFound": "Този списък вече не е наличен.",
+  "shoppingRejectedTitle": "Някои промени в пазаруването не можаха да бъдат запазени",
+  "shoppingDismiss": "Затвори",
+  "shoppingNeedsSync": "Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.",
+  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} other{Промяна}}"
 }

@@ -71,13 +71,17 @@ public sealed class RecipesDbContext : DbContext, IRecipesDbContext
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
-        RecipeSyncFieldsStamper.Stamp(ChangeTracker, _time.GetUtcNow());
+        var now = _time.GetUtcNow();
+        RecipeSyncFieldsStamper.Stamp(ChangeTracker, now);
+        ShoppingListSyncFieldsStamper.Stamp(ChangeTracker, now);
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
-        RecipeSyncFieldsStamper.Stamp(ChangeTracker, _time.GetUtcNow());
+        var now = _time.GetUtcNow();
+        RecipeSyncFieldsStamper.Stamp(ChangeTracker, now);
+        ShoppingListSyncFieldsStamper.Stamp(ChangeTracker, now);
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
 }

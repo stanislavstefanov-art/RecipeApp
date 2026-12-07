@@ -33,6 +33,9 @@ class ApiClient {
   Future<Object?> putJson(String path, Object body, {Map<String, String>? headers}) =>
       _send(() => _dio.put<Object?>(path, data: body, options: Options(headers: headers)));
 
+  Future<Object?> deleteJson(String path, {Map<String, String>? headers}) =>
+      _send(() => _dio.delete<Object?>(path, options: Options(headers: headers)));
+
   Future<Object?> _send(Future<Response<Object?>> Function() call) async {
     try {
       return (await call()).data;

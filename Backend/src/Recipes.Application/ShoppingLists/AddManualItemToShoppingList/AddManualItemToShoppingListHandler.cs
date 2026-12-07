@@ -13,13 +13,16 @@ public sealed class AddManualItemToShoppingListHandler
 {
     private readonly IShoppingListRepository _shoppingListRepository;
     private readonly IProductRepository _productRepository;
+    private readonly IShoppingListSyncReader _syncReader;
     private readonly ICurrentUser _currentUser;
 
     public AddManualItemToShoppingListHandler(
         IShoppingListRepository shoppingListRepository,
         IProductRepository productRepository,
+        IShoppingListSyncReader syncReader,
         ICurrentUser currentUser)
     {
+        _syncReader = syncReader;
         _shoppingListRepository = shoppingListRepository;
         _productRepository = productRepository;
         _currentUser = currentUser;
@@ -50,6 +53,13 @@ public sealed class AddManualItemToShoppingListHandler
             }
         }
 
+        ShoppingListItemId? itemId = request.ItemId is { } raw ? ShoppingListItemId.From(raw) : null;
+        if (itemId is { } clientItemId
+            && await _syncReader.ItemIdUsedByOtherListAsync(clientItemId, shoppingListId, cancellationToken))
+        {
+            return Error.Conflict("ShoppingListItem.IdInUse", "A shopping list item with this id already exists.");
+        }
+
         var product = await _productRepository.GetByNameAsync(request.ProductName, cancellationToken);
         if (product is null)
         {
@@ -57,7 +67,7 @@ public sealed class AddManualItemToShoppingListHandler
             await _productRepository.AddAsync(product, cancellationToken);
         }
 
-        shoppingList.AddItem(product, request.Quantity, request.Unit, sourceType: ShoppingListItemSourceType.Manual);
+        shoppingList.AddItem(product, request.Quantity, request.Unit, sourceType: ShoppingListItemSourceType.Manual, itemId: itemId);
 
         await _shoppingListRepository.SaveChangesAsync(cancellationToken);
 

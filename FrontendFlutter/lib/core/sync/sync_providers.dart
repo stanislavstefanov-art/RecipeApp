@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/recipes/api/recipes_sync_api.dart';
 import '../../features/recipes/data/recipes_sync_resource.dart';
 import '../../features/recipes/providers/recipes_providers.dart';
+import '../../features/shopping/api/shopping_sync_api.dart';
+import '../../features/shopping/data/shopping_outbox.dart';
+import '../../features/shopping/data/shopping_repository.dart';
+import '../../features/shopping/data/shopping_sync_resource.dart';
 import '../api/api_providers.dart';
 import '../auth/auth_providers.dart';
 import '../db/app_database.dart';
@@ -30,6 +34,14 @@ final outboxRepositoryProvider = Provider<OutboxRepository>((ref) => OutboxRepos
 
 final outboxSenderProvider = Provider<OutboxSender>((ref) => HttpOutboxSender(ref.watch(apiClientProvider)));
 
+final shoppingOutboxProvider = Provider<ShoppingOutbox>((ref) => ShoppingOutbox(ref.watch(databaseProvider)));
+
+final shoppingRepositoryProvider = Provider<ShoppingRepository>(
+  (ref) => ShoppingRepository(ref.watch(databaseProvider), ref.watch(shoppingOutboxProvider)),
+);
+
+final shoppingSenderProvider = Provider<ShoppingSender>((ref) => HttpShoppingSender(ref.watch(apiClientProvider)));
+
 final outboxCountsProvider = StreamProvider<OutboxCounts>((ref) => ref.watch(outboxRepositoryProvider).watchCounts());
 
 final recipeOutboxStatesProvider =
@@ -55,11 +67,32 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         ref.watch(recipesRepositoryProvider),
         ref.watch(outboxRepositoryProvider),
       ),
+      ShoppingSyncResource(
+        ShoppingSyncApi(ref.watch(apiClientProvider)),
+        ref.watch(shoppingRepositoryProvider),
+        ref.watch(shoppingOutboxProvider),
+      ),
     ],
     state: ref.watch(syncStateStoreProvider),
     schedule: SyncSchedule(interval: Duration(hours: hours)),
-    push: OutboxPusher(ref.watch(outboxRepositoryProvider), ref.watch(outboxSenderProvider)).push,
-    oldestPendingAt: ref.watch(outboxRepositoryProvider).oldestPendingCreatedAt,
+    push: () async {
+      final recipes = await OutboxPusher(ref.read(outboxRepositoryProvider), ref.read(outboxSenderProvider)).push();
+      final shopping = await ShoppingPusher(ref.read(shoppingOutboxProvider), ref.read(shoppingSenderProvider)).push();
+      return PushResult(
+        sent: recipes.sent + shopping.sent,
+        conflicts: recipes.conflicts,
+        rejected: recipes.rejected + shopping.rejected,
+        drainedRecipeIds: recipes.drainedRecipeIds,
+        drainedListIds: shopping.drainedListIds,
+      );
+    },
+    oldestPendingAt: () async {
+      final a = await ref.read(outboxRepositoryProvider).oldestPendingCreatedAt();
+      final b = await ref.read(shoppingOutboxProvider).oldestPendingCreatedAt();
+      if (a == null) return b;
+      if (b == null) return a;
+      return a.isBefore(b) ? a : b;
+    },
   );
 });
 

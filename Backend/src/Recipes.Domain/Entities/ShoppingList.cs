@@ -13,10 +13,19 @@ public sealed class ShoppingList : Entity
     public string Name { get; private set; } = string.Empty;
     public IReadOnlyCollection<ShoppingListItem> Items => _items.AsReadOnly();
 
+    /// <summary>Stamped by the persistence layer whenever the list or any of its items changes. Feeds the mobile sync.</summary>
+    public DateTimeOffset UpdatedAt { get; private set; }
+
     private ShoppingList() { }
 
-    public ShoppingList(string name, HouseholdId? householdId = null)
+    /// <param name="id">Client-supplied id for lists created offline; a new one is generated when omitted.</param>
+    public ShoppingList(string name, HouseholdId? householdId = null, ShoppingListId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         HouseholdId = householdId;
         Rename(name);
         RaiseDomainEvent(new ShoppingListCreated(Id, Name));
@@ -41,9 +50,16 @@ public sealed class ShoppingList : Entity
         Guid? sourceReferenceId = null,
         RecipeId? recipeId = null,
         string? recipeName = null,
-        decimal portionMultiplier = 1m)
+        decimal portionMultiplier = 1m,
+        ShoppingListItemId? itemId = null)
     {
         ArgumentNullException.ThrowIfNull(product);
+
+        // A replayed offline add (same client id) is a no-op, never a second line.
+        if (itemId.HasValue && _items.Any(x => x.Id == itemId.Value))
+        {
+            return;
+        }
 
         var existing = _items.FirstOrDefault(x =>
             x.ProductId == product.Id &&
@@ -76,7 +92,8 @@ public sealed class ShoppingList : Entity
             unit,
             notes,
             sourceType,
-            sourceReferenceId);
+            sourceReferenceId,
+            itemId);
 
         if (recipeId.HasValue)
             item.AddRecipeSource(recipeId.Value, recipeName!, portionMultiplier);
