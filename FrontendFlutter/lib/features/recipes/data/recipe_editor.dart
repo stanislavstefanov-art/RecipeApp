@@ -259,6 +259,81 @@ class RecipeEditor {
         );
       });
 
+  // ---- deletes
+
+  /// Removes the recipe from the phone at once. A recipe that never reached the server is simply forgotten; one that
+  /// did gets a delete queued, and its other queued edits are dropped (they would only edit something that is going).
+  Future<void> deleteRecipe(String recipeId) => _db.transaction(() async {
+        final queued = [for (final c in await _outbox.all()) if (c.recipeId == recipeId) c];
+        final neverSent = queued.any((c) => c.type == OutboxType.createRecipe && c.firstSentAt == null);
+        final name = (await _recipe(recipeId)).name;
+
+        await (_db.delete(_db.recipeIngredients)..where((i) => i.recipeId.equals(recipeId))).go();
+        await (_db.delete(_db.recipeSteps)..where((s) => s.recipeId.equals(recipeId))).go();
+        await (_db.delete(_db.recipeRatings)..where((r) => r.recipeId.equals(recipeId))).go();
+        await (_db.delete(_db.recipes)..where((r) => r.id.equals(recipeId))).go();
+        await _outbox.deleteAllForRecipe(recipeId);
+        if (!neverSent) {
+          await _outbox.enqueue(type: OutboxType.deleteRecipe, recipeId: recipeId, payload: {'name': name});
+        }
+      });
+
+  Future<void> removeIngredient(String recipeId, String ingredientId) => _db.transaction(() async {
+        final row = await (_db.select(_db.recipeIngredients)..where((i) => i.id.equals(ingredientId))).getSingleOrNull();
+        if (row == null) return;
+        await (_db.delete(_db.recipeIngredients)..where((i) => i.id.equals(ingredientId))).go();
+        // An unsent edit of something that is about to disappear would only risk a conflict that blocks the delete.
+        await _outbox.deleteChain(recipeId, OutboxType.updateIngredient, ingredientId);
+        await _outbox.enqueue(
+          type: OutboxType.removeIngredient,
+          recipeId: recipeId,
+          targetId: ingredientId,
+          payload: {'id': ingredientId, 'name': row.name},
+        );
+      });
+
+  Future<void> removeStep(String recipeId, String stepId) => _db.transaction(() async {
+        final row = await (_db.select(_db.recipeSteps)..where((s) => s.id.equals(stepId))).getSingleOrNull();
+        if (row == null) return;
+        await (_db.delete(_db.recipeSteps)..where((s) => s.id.equals(stepId))).go();
+        // The server renumbers the remaining steps 1..n; do the same here so the order matches.
+        final rest = await (_db.select(_db.recipeSteps)
+              ..where((s) => s.recipeId.equals(recipeId))
+              ..orderBy([(s) => OrderingTerm(expression: s.stepOrder)]))
+            .get();
+        for (var i = 0; i < rest.length; i++) {
+          if (rest[i].stepOrder != i + 1) {
+            await (_db.update(_db.recipeSteps)..where((s) => s.id.equals(rest[i].id)))
+                .write(RecipeStepsCompanion(stepOrder: Value(i + 1)));
+          }
+        }
+        await _outbox.deleteChain(recipeId, OutboxType.updateStep, stepId);
+        await _outbox.deleteChain(recipeId, OutboxType.moveStep, stepId);
+        await _outbox.enqueue(
+          type: OutboxType.removeStep,
+          recipeId: recipeId,
+          targetId: stepId,
+          payload: {'id': stepId, 'name': row.instruction},
+        );
+      });
+
+  /// Removes the signed-in user's own rating.
+  Future<void> deleteMyRating(String recipeId) => _db.transaction(() async {
+        await (_db.delete(_db.recipeRatings)..where((r) => r.recipeId.equals(recipeId) & r.userId.equals(userId))).go();
+        final ratings = await (_db.select(_db.recipeRatings)..where((r) => r.recipeId.equals(recipeId))).get();
+        final average = ratings.isEmpty ? null : ratings.fold<int>(0, (sum, r) => sum + r.stars) / ratings.length;
+        await _updateRecipe(
+          recipeId,
+          RecipesCompanion(
+            myRatingStars: const Value(null),
+            ratingCount: Value(ratings.length),
+            averageStars: Value(average == null ? null : (average * 10).round() / 10),
+          ),
+        );
+        await _outbox.deleteChain(recipeId, OutboxType.rate, null);
+        await _outbox.enqueue(type: OutboxType.deleteRating, recipeId: recipeId, payload: const {});
+      });
+
   // ---- helpers
 
   Future<void> _setScalar(

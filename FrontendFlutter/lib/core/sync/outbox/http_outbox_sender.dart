@@ -76,6 +76,14 @@ class HttpOutboxSender implements OutboxSender {
         await _client.postJson('$recipe/steps/${p['id']}/move', {'direction': p['direction']}, headers: key);
       case OutboxType.rate:
         await _client.postJson('$recipe/ratings', {'stars': p['stars'], 'comment': p['comment']}, headers: key);
+      case OutboxType.deleteRecipe:
+        await _client.deleteJson(recipe);
+      case OutboxType.removeIngredient:
+        await _client.deleteJson('$recipe/ingredients/${p['id']}');
+      case OutboxType.removeStep:
+        await _client.deleteJson('$recipe/steps/${p['id']}');
+      case OutboxType.deleteRating:
+        await _client.deleteJson('$recipe/ratings');
     }
   }
 

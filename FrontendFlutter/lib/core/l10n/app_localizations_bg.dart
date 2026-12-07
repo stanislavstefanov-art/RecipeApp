@@ -372,6 +372,42 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editInstruction => 'Инструкция';
 
   @override
+  String get editDeleteRecipe => 'Изтрий рецептата';
+
+  @override
+  String get editDeleteRecipeConfirm =>
+      'Да изтрия ли тази рецепта с всичко в нея?';
+
+  @override
+  String get editRemove => 'Премахни';
+
+  @override
+  String get imageAdd => 'Добави снимка';
+
+  @override
+  String get imageChange => 'Смени снимката';
+
+  @override
+  String get imageRemove => 'Премахни снимката';
+
+  @override
+  String get imageCamera => 'Направи снимка';
+
+  @override
+  String get imageGallery => 'Избери от галерията';
+
+  @override
+  String get imageNeedsConnection =>
+      'Снимките изискват връзка. Опитайте пак, когато сте онлайн.';
+
+  @override
+  String get imageSyncFirst =>
+      'Първо синхронизирайте тази рецепта, после добавете снимка.';
+
+  @override
+  String get editDeleteMyRating => 'Премахни моята оценка';
+
+  @override
   String get editMoveUp => 'Премести нагоре';
 
   @override
@@ -470,6 +506,10 @@ class AppLocalizationsBg extends AppLocalizations {
       'updateStep': 'Промяна на стъпка',
       'moveStep': 'Преместване на стъпка',
       'rate': 'Оценка',
+      'deleteRecipe': 'Изтриване на рецепта',
+      'removeIngredient': 'Премахване на съставка',
+      'removeStep': 'Премахване на стъпка',
+      'deleteRating': 'Премахване на моята оценка',
       'other': 'Промяна',
     });
     return '$_temp0';

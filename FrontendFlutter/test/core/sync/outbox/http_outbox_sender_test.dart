@@ -133,6 +133,24 @@ void main() {
     verifyPost('/api/recipes/r1/ratings', {'stars': 4, 'comment': 'nice'});
   });
 
+  test('the delete commands call the matching DELETE endpoints', () async {
+    when(() => client.deleteJson(any(), headers: any(named: 'headers'))).thenAnswer((_) async => null);
+
+    await sender.send(cmd(OutboxType.deleteRecipe, {'name': 'Soup'}));
+    await sender.send(cmd(OutboxType.removeIngredient, {'id': 'i1', 'name': 'Salt'}, target: 'i1'));
+    await sender.send(cmd(OutboxType.removeStep, {'id': 's1', 'name': 'Boil'}, target: 's1'));
+    await sender.send(cmd(OutboxType.deleteRating, {}));
+
+    for (final path in [
+      '/api/recipes/r1',
+      '/api/recipes/r1/ingredients/i1',
+      '/api/recipes/r1/steps/s1',
+      '/api/recipes/r1/ratings',
+    ]) {
+      verify(() => client.deleteJson(path, headers: any(named: 'headers'))).called(1);
+    }
+  });
+
   test('fetchRecipe returns the server JSON for the conflict snapshot', () async {
     when(() => client.getJson('/api/recipes/r1')).thenAnswer((_) async => {'name': 'Theirs'});
 

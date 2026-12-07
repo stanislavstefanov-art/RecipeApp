@@ -2,11 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_providers.dart';
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../data/recipe_editor.dart';
+import '../data/recipe_images.dart';
 
-final recipeEditorProvider = Provider<RecipeEditor>((ref) {
+final imagePickerProvider = Provider<ImagePickerPort>((ref) => PlatformImagePicker());
+
+final recipeImageServiceProvider =
+    Provider<RecipeImageService>((ref) => HttpRecipeImageService(ref.watch(apiClientProvider)));
+
+final recipeEditorProvider =Provider<RecipeEditor>((ref) {
   final userId = ref.watch(sessionProvider.select((s) => s?.userId));
   if (userId == null) throw StateError('No signed-in user');
   return RecipeEditor(ref.watch(databaseProvider), ref.watch(outboxRepositoryProvider), userId: userId);

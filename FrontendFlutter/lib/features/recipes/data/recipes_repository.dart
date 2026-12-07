@@ -119,6 +119,10 @@ class RecipesRepository {
         });
       });
 
+  /// Sets (or clears) the photo URL right after an upload or removal succeeded on the server.
+  Future<void> setImageUrl(String recipeId, String? url) =>
+      (_db.update(_db.recipes)..where((r) => r.id.equals(recipeId))).write(RecipesCompanion(imageUrl: Value(url)));
+
   RecipesCompanion _recipeRow(RecipeDto r) => RecipesCompanion.insert(
         id: r.id,
         name: r.name,
@@ -182,7 +186,13 @@ class RecipesRepository {
           await (_db.update(_db.recipeSteps)..where((s) => s.id.equals(targetId!)))
               .write(RecipeStepsCompanion(instruction: Value(theirs['instruction'] as String)));
         }
-      case OutboxType.createRecipe || OutboxType.moveStep || OutboxType.rate:
+      case OutboxType.createRecipe ||
+            OutboxType.moveStep ||
+            OutboxType.rate ||
+            OutboxType.deleteRecipe ||
+            OutboxType.removeIngredient ||
+            OutboxType.removeStep ||
+            OutboxType.deleteRating:
         break; // Nothing field-level to restore; a full replace handles these.
     }
   }

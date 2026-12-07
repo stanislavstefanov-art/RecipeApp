@@ -18,6 +18,12 @@ enum OutboxType {
   updateStep,
   moveStep,
   rate,
+
+  // FL-2.1: deletes. Idempotent on the server (a 404 means it is already gone), so they never conflict.
+  deleteRecipe,
+  removeIngredient,
+  removeStep,
+  deleteRating,
 }
 
 enum OutboxStatus {
