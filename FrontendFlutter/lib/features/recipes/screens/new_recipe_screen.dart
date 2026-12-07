@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/voice/dictation_button.dart';
 import '../providers/recipe_edit_providers.dart';
 
 class NewRecipeScreen extends ConsumerStatefulWidget {
@@ -59,7 +60,7 @@ class _NewRecipeScreenState extends ConsumerState<NewRecipeScreen> {
               key: const Key('new-recipe-name'),
               controller: _name,
               autofocus: true,
-              decoration: InputDecoration(labelText: l10n.newRecipeName),
+              decoration: InputDecoration(labelText: l10n.newRecipeName, suffixIcon: DictationButton(controller: _name)),
               validator: (v) => (v == null || v.trim().isEmpty)
                   ? l10n.validationRequired
                   : (v.trim().length > 200 ? l10n.validationMaxLength(200) : null),

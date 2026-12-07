@@ -764,6 +764,108 @@ abstract class AppLocalizations {
   /// **'{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}'**
   String commandLabel(String type);
 
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get voiceListening;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input isn\'t available right now.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voiceReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read this aloud.'**
+  String get voiceReadFailed;
+
+  /// No description provided for @voiceNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, I didn\'t understand that command'**
+  String get voiceNotUnderstood;
+
+  /// No description provided for @voiceDictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get voiceDictate;
+
+  /// No description provided for @cookStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get cookStart;
+
+  /// No description provided for @cookStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String cookStepOf(int n, int total);
+
+  /// No description provided for @cookBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get cookBack;
+
+  /// No description provided for @cookNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get cookNext;
+
+  /// No description provided for @cookFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get cookFinish;
+
+  /// No description provided for @cookNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'This recipe has no steps yet.'**
+  String get cookNoSteps;
+
+  /// No description provided for @cookReadAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read this step aloud'**
+  String get cookReadAloud;
+
+  /// No description provided for @cookStopReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading'**
+  String get cookStopReading;
+
+  /// No description provided for @cookVoiceCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice command'**
+  String get cookVoiceCommand;
+
+  /// No description provided for @settingsCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking mode'**
+  String get settingsCooking;
+
+  /// No description provided for @settingsCookingReadAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read each step aloud'**
+  String get settingsCookingReadAloud;
+
+  /// No description provided for @settingsCookingReadAloudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default: cooking mode stays quiet unless you tap the speaker or say \"repeat\".'**
+  String get settingsCookingReadAloudHint;
+
   /// No description provided for @shoppingTitle.
   ///
   /// In en, this message translates to:

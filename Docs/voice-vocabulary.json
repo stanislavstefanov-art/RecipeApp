@@ -103,6 +103,41 @@
         "en": { "advance": ["done", "next"], "skipRest": ["skip"] },
         "bg": { "advance": [], "skipRest": [] }
       }
+    },
+    "cooking": {
+      "status": "RecipesApp Flutter, cooking mode (FL-4). The whole lower-cased utterance, punctuation removed, must equal a phrase; a trailing 'please' / 'моля' is ignored; anything else is Unrecognized. Numbers: digits only (spelled-out numbers are not parsed). 'step N' is one-based and Unrecognized when N is outside the recipe.",
+      "commands": {
+        "en": {
+          "next": ["next", "next step", "go next", "continue"],
+          "back": ["back", "previous", "previous step", "go back"],
+          "repeat": ["repeat", "again", "say again", "read again", "read it again"],
+          "first": ["start over", "first step", "restart"],
+          "ingredients": ["ingredients", "show ingredients"],
+          "stop": ["stop", "be quiet", "quiet"],
+          "goToStepPattern": "^(?:go to )?step (\\d+)$",
+          "politeSuffix": "please"
+        },
+        "bg": {
+          "next": ["напред", "следваща", "следваща стъпка", "следващата стъпка", "продължи"],
+          "back": ["назад", "предишна", "предишна стъпка", "предишната стъпка"],
+          "repeat": ["повтори", "пак", "прочети пак", "прочети отново"],
+          "first": ["от началото", "първа стъпка"],
+          "ingredients": ["съставки", "съставките", "покажи съставките"],
+          "stop": ["стоп", "спри", "мълчи"],
+          "goToStepPattern": "^(?:отиди на )?стъпка (\\d+)$",
+          "politeSuffix": "моля"
+        }
+      },
+      "phrases": {
+        "en": {
+          "stepSpoken": "Step {n} of {total}: {text}",
+          "commandNotUnderstood": "Sorry, I didn't understand that command"
+        },
+        "bg": {
+          "stepSpoken": "Стъпка {n} от {total}: {text}",
+          "commandNotUnderstood": "Съжалявам, не разбрах тази команда"
+        }
+      }
     }
   },
   "testVectors": {
@@ -161,6 +196,40 @@
     "phrases": [
       { "lang": "en", "headsUpMinutes": 1, "title": "Call", "text": "In 1 minute: Call" },
       { "lang": "bg", "headsUpMinutes": 1, "title": "Обаждане", "text": "След 1 минута: Обаждане" }
-    ]
+    ],
+    "cooking": {
+      "stepCount": 5,
+      "commands": [
+        { "lang": "en", "say": "next", "result": "next" },
+        { "lang": "en", "say": "Next step, please.", "result": "next", "note": "case, punctuation and the polite suffix are ignored" },
+        { "lang": "en", "say": "go back", "result": "back" },
+        { "lang": "en", "say": "Repeat", "result": "repeat" },
+        { "lang": "en", "say": "start over", "result": "first" },
+        { "lang": "en", "say": "show ingredients", "result": "ingredients" },
+        { "lang": "en", "say": "be quiet", "result": "stop" },
+        { "lang": "en", "say": "step 3", "result": "goToStep", "step": 3 },
+        { "lang": "en", "say": "go to step 5 please", "result": "goToStep", "step": 5 },
+        { "lang": "en", "say": "step 9", "result": "unrecognized", "note": "outside the recipe: never clamped" },
+        { "lang": "en", "say": "step 0", "result": "unrecognized" },
+        { "lang": "en", "say": "step three", "result": "unrecognized", "note": "spelled-out numbers are not parsed" },
+        { "lang": "en", "say": "next please stop", "result": "unrecognized", "note": "the whole utterance must match" },
+        { "lang": "en", "say": "nextish", "result": "unrecognized", "note": "no substring matching" },
+        { "lang": "en", "say": "", "result": "unrecognized" },
+        { "lang": "bg", "say": "напред", "result": "next" },
+        { "lang": "bg", "say": "Следващата стъпка, моля", "result": "next" },
+        { "lang": "bg", "say": "назад", "result": "back" },
+        { "lang": "bg", "say": "прочети отново", "result": "repeat" },
+        { "lang": "bg", "say": "от началото", "result": "first" },
+        { "lang": "bg", "say": "съставките", "result": "ingredients" },
+        { "lang": "bg", "say": "спри", "result": "stop" },
+        { "lang": "bg", "say": "отиди на стъпка 2", "result": "goToStep", "step": 2 },
+        { "lang": "bg", "say": "стъпка 6", "result": "unrecognized" },
+        { "lang": "bg", "say": "next", "result": "unrecognized", "note": "the other language's words are not accepted" }
+      ],
+      "spoken": [
+        { "lang": "en", "n": 2, "total": 5, "text": "Chop the onion", "say": "Step 2 of 5: Chop the onion" },
+        { "lang": "bg", "n": 1, "total": 3, "text": "Нарежете лука", "say": "Стъпка 1 от 3: Нарежете лука" }
+      ]
+    }
   }
 }

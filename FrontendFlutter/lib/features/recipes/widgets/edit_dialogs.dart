@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/voice/dictation_button.dart';
 
 typedef IngredientInput = ({String name, double quantity, String unit});
 
@@ -49,7 +50,7 @@ class _TextDialogState extends State<_TextDialog> {
         autofocus: true,
         minLines: widget.multiline ? 2 : 1,
         maxLines: widget.multiline ? 5 : 1,
-        decoration: InputDecoration(labelText: widget.label),
+        decoration: InputDecoration(labelText: widget.label, suffixIcon: DictationButton(controller: _controller)),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.commonCancel)),
@@ -112,7 +113,7 @@ class _IngredientDialogState extends State<_IngredientDialog> {
               key: const Key('ingredient-name'),
               controller: _name,
               autofocus: true,
-              decoration: InputDecoration(labelText: l10n.editIngredientName),
+              decoration: InputDecoration(labelText: l10n.editIngredientName, suffixIcon: DictationButton(controller: _name)),
               validator: (v) => (v == null || v.trim().isEmpty) ? l10n.validationRequired : null,
             ),
             TextFormField(

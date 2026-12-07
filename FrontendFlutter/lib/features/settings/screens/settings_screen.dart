@@ -55,6 +55,15 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const Divider(),
+          ListTile(title: Text(l10n.settingsCooking)),
+          SwitchListTile(
+            key: const Key('cooking-read-aloud'),
+            title: Text(l10n.settingsCookingReadAloud),
+            subtitle: Text(l10n.settingsCookingReadAloudHint),
+            value: settings.cookingReadAloud,
+            onChanged: controller.setCookingReadAloud,
+          ),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(l10n.authLogout),

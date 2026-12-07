@@ -223,6 +223,33 @@
       }
     }
   },
+  "voiceListening": "Listening…",
+  "voiceUnavailable": "Voice input isn't available right now.",
+  "voiceReadFailed": "Could not read this aloud.",
+  "voiceNotUnderstood": "Sorry, I didn't understand that command",
+  "voiceDictate": "Dictate",
+  "cookStart": "Cook",
+  "cookStepOf": "Step {n} of {total}",
+  "@cookStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookBack": "Back",
+  "cookNext": "Next",
+  "cookFinish": "Finish",
+  "cookNoSteps": "This recipe has no steps yet.",
+  "cookReadAloud": "Read this step aloud",
+  "cookStopReading": "Stop reading",
+  "cookVoiceCommand": "Voice command",
+  "settingsCooking": "Cooking mode",
+  "settingsCookingReadAloud": "Read each step aloud",
+  "settingsCookingReadAloudHint": "Off by default: cooking mode stays quiet unless you tap the speaker or say \"repeat\".",
   "shoppingTitle": "Shopping lists",
   "shoppingNoLists": "No shopping lists yet",
   "shoppingNoListsDesc": "Tap + to start one. It works offline and syncs later.",

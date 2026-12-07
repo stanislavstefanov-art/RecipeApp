@@ -40,8 +40,8 @@ No AI integration in this phase.
 |---|---|---|
 | **FL-1** | Foundation, sign-in, drift, sync pull, recipes read-only | `UpdatedAt` + `Version` on `Recipe`; `GET /api/recipes/sync` |
 | FL-2 | Recipe editing offline (outbox), ratings, image upload (online-only), conflict UI | `IdempotencyMiddleware` + `IdempotencyRecords` table; `If-Match` → 409 on recipe updates |
-| FL-3 | Shopping lists offline (add, purchase/pending, add from recipe) | sync fields + sync query for shopping lists |
-| FL-4 | Voice and cooking mode (read steps aloud, next/back/repeat, dictation, voice add to shopping list, keep screen awake) | none |
+| FL-3 | Shopping lists offline (add, purchase/pending, add from recipe, **voice add** moved here from FL-4) | sync fields + sync query for shopping lists |
+| FL-4 | Voice and cooking mode (read steps aloud, next/back/repeat, dictation, keep screen awake) — see `FL-4-cooking-mode-and-voice.md` | none |
 | FL-5 | Cooking log + LifeStyleBuddy export | sync fields for cooking log |
 | FL-6 | Meal plans (view, edit entries, swap, assignments, generate shopping list) | sync fields for meal plans |
 | FL-7 | Households, persons, units, products | sync fields per resource |
