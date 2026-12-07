@@ -5716,6 +5716,18 @@ class $MealPlanEntriesTable extends MealPlanEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _assignmentsMeta = const VerificationMeta(
+    'assignments',
+  );
+  @override
+  late final GeneratedColumn<String> assignments = GeneratedColumn<String>(
+    'assignments',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5728,6 +5740,7 @@ class $MealPlanEntriesTable extends MealPlanEntries
     scope,
     people,
     personIds,
+    assignments,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5818,6 +5831,15 @@ class $MealPlanEntriesTable extends MealPlanEntries
         personIds.isAcceptableOrUnknown(data['person_ids']!, _personIdsMeta),
       );
     }
+    if (data.containsKey('assignments')) {
+      context.handle(
+        _assignmentsMeta,
+        assignments.isAcceptableOrUnknown(
+          data['assignments']!,
+          _assignmentsMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -5867,6 +5889,10 @@ class $MealPlanEntriesTable extends MealPlanEntries
         DriftSqlType.string,
         data['${effectivePrefix}person_ids'],
       )!,
+      assignments: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignments'],
+      )!,
     );
   }
 
@@ -5890,6 +5916,9 @@ class MealPlanEntryRow extends DataClass
 
   /// The assigned persons' ids, comma separated (to tell who already has a meal in a slot).
   final String personIds;
+
+  /// One entry per person: a JSON list of `MealPlanAssignment` (what each person eats, how much, and notes).
+  final String assignments;
   const MealPlanEntryRow({
     required this.id,
     required this.planId,
@@ -5901,6 +5930,7 @@ class MealPlanEntryRow extends DataClass
     required this.scope,
     required this.people,
     required this.personIds,
+    required this.assignments,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5917,6 +5947,7 @@ class MealPlanEntryRow extends DataClass
     map['scope'] = Variable<int>(scope);
     map['people'] = Variable<String>(people);
     map['person_ids'] = Variable<String>(personIds);
+    map['assignments'] = Variable<String>(assignments);
     return map;
   }
 
@@ -5934,6 +5965,7 @@ class MealPlanEntryRow extends DataClass
       scope: Value(scope),
       people: Value(people),
       personIds: Value(personIds),
+      assignments: Value(assignments),
     );
   }
 
@@ -5953,6 +5985,7 @@ class MealPlanEntryRow extends DataClass
       scope: serializer.fromJson<int>(json['scope']),
       people: serializer.fromJson<String>(json['people']),
       personIds: serializer.fromJson<String>(json['personIds']),
+      assignments: serializer.fromJson<String>(json['assignments']),
     );
   }
   @override
@@ -5969,6 +6002,7 @@ class MealPlanEntryRow extends DataClass
       'scope': serializer.toJson<int>(scope),
       'people': serializer.toJson<String>(people),
       'personIds': serializer.toJson<String>(personIds),
+      'assignments': serializer.toJson<String>(assignments),
     };
   }
 
@@ -5983,6 +6017,7 @@ class MealPlanEntryRow extends DataClass
     int? scope,
     String? people,
     String? personIds,
+    String? assignments,
   }) => MealPlanEntryRow(
     id: id ?? this.id,
     planId: planId ?? this.planId,
@@ -5996,6 +6031,7 @@ class MealPlanEntryRow extends DataClass
     scope: scope ?? this.scope,
     people: people ?? this.people,
     personIds: personIds ?? this.personIds,
+    assignments: assignments ?? this.assignments,
   );
   MealPlanEntryRow copyWithCompanion(MealPlanEntriesCompanion data) {
     return MealPlanEntryRow(
@@ -6015,6 +6051,9 @@ class MealPlanEntryRow extends DataClass
       scope: data.scope.present ? data.scope.value : this.scope,
       people: data.people.present ? data.people.value : this.people,
       personIds: data.personIds.present ? data.personIds.value : this.personIds,
+      assignments: data.assignments.present
+          ? data.assignments.value
+          : this.assignments,
     );
   }
 
@@ -6030,7 +6069,8 @@ class MealPlanEntryRow extends DataClass
           ..write('mealType: $mealType, ')
           ..write('scope: $scope, ')
           ..write('people: $people, ')
-          ..write('personIds: $personIds')
+          ..write('personIds: $personIds, ')
+          ..write('assignments: $assignments')
           ..write(')'))
         .toString();
   }
@@ -6047,6 +6087,7 @@ class MealPlanEntryRow extends DataClass
     scope,
     people,
     personIds,
+    assignments,
   );
   @override
   bool operator ==(Object other) =>
@@ -6061,7 +6102,8 @@ class MealPlanEntryRow extends DataClass
           other.mealType == this.mealType &&
           other.scope == this.scope &&
           other.people == this.people &&
-          other.personIds == this.personIds);
+          other.personIds == this.personIds &&
+          other.assignments == this.assignments);
 }
 
 class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
@@ -6075,6 +6117,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
   final Value<int> scope;
   final Value<String> people;
   final Value<String> personIds;
+  final Value<String> assignments;
   final Value<int> rowid;
   const MealPlanEntriesCompanion({
     this.id = const Value.absent(),
@@ -6087,6 +6130,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     this.scope = const Value.absent(),
     this.people = const Value.absent(),
     this.personIds = const Value.absent(),
+    this.assignments = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MealPlanEntriesCompanion.insert({
@@ -6100,6 +6144,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     required int scope,
     this.people = const Value.absent(),
     this.personIds = const Value.absent(),
+    this.assignments = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        planId = Value(planId),
@@ -6119,6 +6164,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     Expression<int>? scope,
     Expression<String>? people,
     Expression<String>? personIds,
+    Expression<String>? assignments,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6132,6 +6178,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
       if (scope != null) 'scope': scope,
       if (people != null) 'people': people,
       if (personIds != null) 'person_ids': personIds,
+      if (assignments != null) 'assignments': assignments,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6147,6 +6194,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     Value<int>? scope,
     Value<String>? people,
     Value<String>? personIds,
+    Value<String>? assignments,
     Value<int>? rowid,
   }) {
     return MealPlanEntriesCompanion(
@@ -6160,6 +6208,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
       scope: scope ?? this.scope,
       people: people ?? this.people,
       personIds: personIds ?? this.personIds,
+      assignments: assignments ?? this.assignments,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6197,6 +6246,9 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     if (personIds.present) {
       map['person_ids'] = Variable<String>(personIds.value);
     }
+    if (assignments.present) {
+      map['assignments'] = Variable<String>(assignments.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6216,6 +6268,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
           ..write('scope: $scope, ')
           ..write('people: $people, ')
           ..write('personIds: $personIds, ')
+          ..write('assignments: $assignments, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -12102,6 +12155,7 @@ typedef $$MealPlanEntriesTableCreateCompanionBuilder =
       required int scope,
       Value<String> people,
       Value<String> personIds,
+      Value<String> assignments,
       Value<int> rowid,
     });
 typedef $$MealPlanEntriesTableUpdateCompanionBuilder =
@@ -12116,6 +12170,7 @@ typedef $$MealPlanEntriesTableUpdateCompanionBuilder =
       Value<int> scope,
       Value<String> people,
       Value<String> personIds,
+      Value<String> assignments,
       Value<int> rowid,
     });
 
@@ -12175,6 +12230,11 @@ class $$MealPlanEntriesTableFilterComposer
 
   ColumnFilters<String> get personIds => $composableBuilder(
     column: $table.personIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assignments => $composableBuilder(
+    column: $table.assignments,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12237,6 +12297,11 @@ class $$MealPlanEntriesTableOrderingComposer
     column: $table.personIds,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get assignments => $composableBuilder(
+    column: $table.assignments,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$MealPlanEntriesTableAnnotationComposer
@@ -12283,6 +12348,11 @@ class $$MealPlanEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get personIds =>
       $composableBuilder(column: $table.personIds, builder: (column) => column);
+
+  GeneratedColumn<String> get assignments => $composableBuilder(
+    column: $table.assignments,
+    builder: (column) => column,
+  );
 }
 
 class $$MealPlanEntriesTableTableManager
@@ -12332,6 +12402,7 @@ class $$MealPlanEntriesTableTableManager
                 Value<int> scope = const Value.absent(),
                 Value<String> people = const Value.absent(),
                 Value<String> personIds = const Value.absent(),
+                Value<String> assignments = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MealPlanEntriesCompanion(
                 id: id,
@@ -12344,6 +12415,7 @@ class $$MealPlanEntriesTableTableManager
                 scope: scope,
                 people: people,
                 personIds: personIds,
+                assignments: assignments,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -12358,6 +12430,7 @@ class $$MealPlanEntriesTableTableManager
                 required int scope,
                 Value<String> people = const Value.absent(),
                 Value<String> personIds = const Value.absent(),
+                Value<String> assignments = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MealPlanEntriesCompanion.insert(
                 id: id,
@@ -12370,6 +12443,7 @@ class $$MealPlanEntriesTableTableManager
                 scope: scope,
                 people: people,
                 personIds: personIds,
+                assignments: assignments,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

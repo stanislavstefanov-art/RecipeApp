@@ -102,7 +102,7 @@ public sealed class MealPlanSyncTests
         var entry = item.Entries.Should().ContainSingle().Subject;
         entry.RecipeName.Should().Be("Soup");
         entry.MealType.Should().Be((int)MealType.Dinner);
-        entry.Assignments.Should().ContainSingle().Which.Should().BeEquivalentTo(new MealPlanSyncAssignmentDto(mom.Id.Value, "Mom", 1.5m));
+        entry.Assignments.Should().ContainSingle().Which.Should().BeEquivalentTo(new MealPlanSyncAssignmentDto(mom.Id.Value, "Mom", 1.5m, soup.Id.Value, "Soup", null, null));
         result.Value.LiveIds.Should().Equal(plan.Id.Value);
     }
 

@@ -8,7 +8,7 @@ import '../../../core/api/api_exceptions.dart';
 import '../../../core/db/app_database.dart';
 
 /// Names are stored in the database; do not rename them.
-enum MealPlanCommandType { removeEntry, swapEntries, deletePlan, addEntry, createPlan }
+enum MealPlanCommandType { removeEntry, swapEntries, deletePlan, addEntry, createPlan, updateAssignment }
 
 enum MealPlanCommandStatus { pending, rejected }
 
@@ -136,6 +136,15 @@ class HttpMealPlanSender implements MealPlanSender {
           'name': c.payload['name'],
           'householdId': c.payload['householdId'],
         }, headers: {'Idempotency-Key': c.idempotencyKey});
+      case MealPlanCommandType.updateAssignment:
+        final a = c.payload;
+        await _client.putJson('$plan/entries/${a['entryId']}/assignments', {
+          'personId': a['personId'],
+          'assignedRecipeId': a['assignedRecipeId'],
+          'recipeVariationId': a['recipeVariationId'],
+          'portionMultiplier': a['portionMultiplier'],
+          'notes': a['notes'],
+        });
       case MealPlanCommandType.removeEntry:
         await _client.deleteJson('$plan/entries/${c.payload['entryId']}');
       case MealPlanCommandType.swapEntries:
@@ -177,7 +186,7 @@ class MealPlanPushResult {
 }
 
 /// Replays the meal plan queue. Offline, 401 and 5xx are rethrown to the sync engine and leave the command pending; a
-/// 404 on a removal or a plan delete means it is already gone; any other refusal (including a swap whose meals no
+/// 404 on a removal, a plan delete or an assignment edit means the meal is already gone; any other refusal (including a swap whose meals no
 /// longer exist) is parked with the reason until dismissed.
 class MealPlanPusher {
   MealPlanPusher(this._outbox, this._sender);
@@ -185,7 +194,11 @@ class MealPlanPusher {
   final MealPlanOutbox _outbox;
   final MealPlanSender _sender;
 
-  static const _idempotentOnMissing = {MealPlanCommandType.removeEntry, MealPlanCommandType.deletePlan};
+  static const _idempotentOnMissing = {
+    MealPlanCommandType.removeEntry,
+    MealPlanCommandType.deletePlan,
+    MealPlanCommandType.updateAssignment,
+  };
 
   Future<MealPlanPushResult> push() async {
     final blocked = <String>{

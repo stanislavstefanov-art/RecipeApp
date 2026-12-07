@@ -10,6 +10,7 @@ import '../../recipes/providers/recipe_edit_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
 import '../../recipes/providers/recipes_providers.dart';
 import '../data/meal_plan_repository.dart';
+import '../widgets/ask_assignment.dart';
 import '../providers/meal_plan_providers.dart';
 import '../widgets/ask_meal.dart';
 
@@ -70,6 +71,41 @@ class MealPlanScreen extends ConsumerWidget {
     );
     if (!picked.picked || picked.value == null) return;
     await _edit(ref, (repo) => repo.swapEntries(planId, entry.id, picked.value!));
+  }
+
+  Future<void> _editPeople(BuildContext context, WidgetRef ref, MealPlanEntryRow entry) async {
+    final l10n = AppLocalizations.of(context);
+    final all = MealPlanRepository.assignmentsOf(entry);
+    if (all.isEmpty) return;
+    final recipes = [
+      for (final r in await ref.read(recipesRepositoryProvider).watchAll().first) (r.recipe.id, r.recipe.name),
+    ];
+    if (!context.mounted) return;
+    var current = all.first;
+    if (all.length > 1) {
+      final picked = await pickOne<String>(
+        context,
+        title: l10n.planWhose,
+        options: {for (final a in all) a.personId: a.personName},
+        current: null,
+      );
+      if (!picked.picked || picked.value == null || !context.mounted) return;
+      current = all.firstWhere((a) => a.personId == picked.value);
+    }
+    final input = await askAssignment(context, current: current, recipes: recipes);
+    if (input == null) return;
+    await _edit(
+      ref,
+      (repo) => repo.updateAssignment(
+        planId,
+        entry.id,
+        current.personId,
+        assignedRecipeId: input.recipeId,
+        assignedRecipeName: input.recipeName,
+        portionMultiplier: input.portion,
+        notes: input.notes,
+      ),
+    );
   }
 
   Future<void> _addMeal(BuildContext context, WidgetRef ref, MealPlanDetail detail) async {
@@ -174,9 +210,12 @@ class MealPlanScreen extends ConsumerWidget {
                     key: Key('entry-menu-${e.id}'),
                     onSelected: (v) {
                       if (v == 'swap') _swap(context, ref, e, d.entries);
+                      if (v == 'people') _editPeople(context, ref, e);
                       if (v == 'remove') _edit(ref, (repo) => repo.removeEntry(planId, e.id));
                     },
                     itemBuilder: (_) => [
+                      if (MealPlanRepository.assignmentsOf(e).isNotEmpty)
+                        PopupMenuItem(value: 'people', key: Key('people-${e.id}'), child: Text(l10n.planEditPeople)),
                       if (d.entries.length > 1)
                         PopupMenuItem(value: 'swap', key: Key('swap-${e.id}'), child: Text(l10n.planSwap)),
                       PopupMenuItem(value: 'remove', key: Key('remove-${e.id}'), child: Text(l10n.planRemoveMeal)),

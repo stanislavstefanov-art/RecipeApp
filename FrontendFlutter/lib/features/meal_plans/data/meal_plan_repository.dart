@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
@@ -69,6 +71,11 @@ class MealPlanRepository {
         return MealPlanDetail(plan: plan, entries: entries);
       });
 
+  /// Who eats what at one meal; empty for a meal stored before assignments were kept.
+  static List<MealPlanAssignment> assignmentsOf(MealPlanEntryRow e) => [
+        for (final a in jsonDecode(e.assignments) as List) MealPlanAssignment.fromJson(a as Map<String, dynamic>),
+      ];
+
   Future<Set<String>> allIds() async => {for (final p in await _db.select(_db.mealPlans).get()) p.id};
 
   // ---- edits (offline)
@@ -128,6 +135,15 @@ class MealPlanRepository {
               scope: 1,
               people: Value(personNames.join(', ')),
               personIds: Value(personIds.join(',')),
+              assignments: Value(jsonEncode([
+                for (var i = 0; i < personIds.length; i++)
+                  MealPlanAssignment(
+                    personId: personIds[i],
+                    personName: i < personNames.length ? personNames[i] : '',
+                    assignedRecipeId: recipeId,
+                    assignedRecipeName: recipeName,
+                  ).toJson(),
+              ])),
             ));
         await _outbox.enqueue(type: MealPlanCommandType.addEntry, planId: planId, payload: {
           'entryId': id,
@@ -137,6 +153,47 @@ class MealPlanRepository {
           'personIds': personIds,
         });
         return true;
+      });
+
+  /// Changes what one person eats at a meal: the recipe, how much, and notes. Changing the recipe drops the old
+  /// recipe's variation (it would not belong to the new one).
+  Future<void> updateAssignment(
+    String planId,
+    String entryId,
+    String personId, {
+    required String assignedRecipeId,
+    required String assignedRecipeName,
+    required double portionMultiplier,
+    String? notes,
+  }) =>
+      _db.transaction(() async {
+        final row = await (_db.select(_db.mealPlanEntries)..where((e) => e.id.equals(entryId))).getSingleOrNull();
+        if (row == null) return;
+        final all = assignmentsOf(row);
+        final index = all.indexWhere((a) => a.personId == personId);
+        if (index < 0) return;
+        final old = all[index];
+        final cleanNotes = notes?.trim().isEmpty ?? true ? null : notes!.trim();
+        final updated = MealPlanAssignment(
+          personId: personId,
+          personName: old.personName,
+          assignedRecipeId: assignedRecipeId,
+          assignedRecipeName: assignedRecipeName,
+          recipeVariationId: assignedRecipeId == old.assignedRecipeId ? old.recipeVariationId : null,
+          portionMultiplier: portionMultiplier,
+          notes: cleanNotes,
+        );
+        all[index] = updated;
+        await (_db.update(_db.mealPlanEntries)..where((e) => e.id.equals(entryId)))
+            .write(MealPlanEntriesCompanion(assignments: Value(jsonEncode([for (final a in all) a.toJson()]))));
+        await _outbox.enqueue(type: MealPlanCommandType.updateAssignment, planId: planId, payload: {
+          'entryId': entryId,
+          'personId': personId,
+          'assignedRecipeId': updated.assignedRecipeId,
+          'recipeVariationId': updated.recipeVariationId,
+          'portionMultiplier': updated.portionMultiplier,
+          'notes': updated.notes,
+        });
       });
 
   /// The two meals exchange their slots (date and meal type), as on the server.
@@ -195,6 +252,7 @@ class MealPlanRepository {
                   scope: e.scope,
                   people: Value(e.people.join(', ')),
                   personIds: Value(e.personIds.join(',')),
+                  assignments: Value(jsonEncode([for (final a in e.assignments) a.toJson()])),
                 ));
           }
         }
