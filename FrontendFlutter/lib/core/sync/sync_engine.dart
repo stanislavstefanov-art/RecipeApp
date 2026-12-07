@@ -71,7 +71,11 @@ class SyncEngine {
       final pushed = await push?.call() ?? const PushResult();
       var changed = 0;
       for (final resource in resources) {
-        final refetch = resource.kind == 'recipes' ? pushed.drainedRecipeIds : const <String>{};
+        final refetch = switch (resource.kind) {
+          'recipes' => pushed.drainedRecipeIds,
+          'shoppingLists' => pushed.drainedListIds,
+          _ => const <String>{},
+        };
         changed += await _pull(resource, refetch);
       }
       final finishedAt = _clock();

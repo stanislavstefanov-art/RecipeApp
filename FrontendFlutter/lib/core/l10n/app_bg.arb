@@ -110,5 +110,21 @@
   "conflictKindConflict": "Някой друг също е променил това",
   "conflictKindRejected": "Сървърът не прие това",
   "conflictKindStale": "Непотвърдено повече от 30 дни",
-  "commandLabel": "{type, select, createRecipe{Нова рецепта} rename{Преименуване} setType{Вид} setOrigin{Произход} setDifficulty{Трудност} setMealsPerCook{Хранения от едно готвене} setSeasonality{Сезонност} setSuitableMealTypes{Подходяща за} addIngredient{Добавяне на съставка} updateIngredient{Промяна на съставка} addStep{Добавяне на стъпка} updateStep{Промяна на стъпка} moveStep{Преместване на стъпка} rate{Оценка} other{Промяна}}"
+  "commandLabel": "{type, select, createRecipe{Нова рецепта} rename{Преименуване} setType{Вид} setOrigin{Произход} setDifficulty{Трудност} setMealsPerCook{Хранения от едно готвене} setSeasonality{Сезонност} setSuitableMealTypes{Подходяща за} addIngredient{Добавяне на съставка} updateIngredient{Промяна на съставка} addStep{Добавяне на стъпка} updateStep{Промяна на стъпка} moveStep{Преместване на стъпка} rate{Оценка} other{Промяна}}",
+  "shoppingTitle": "Списъци за пазаруване",
+  "shoppingNoLists": "Още няма списъци за пазаруване",
+  "shoppingNoListsDesc": "Докоснете +, за да започнете. Работи без връзка и се синхронизира по-късно.",
+  "shoppingNewList": "Нов списък",
+  "shoppingListName": "Име на списъка",
+  "shoppingItemsLeft": "{open} от {total} остават",
+  "shoppingAddItem": "Добави продукт",
+  "shoppingNoItems": "В този списък още няма нищо.",
+  "shoppingRemoveItem": "Премахни",
+  "shoppingDeleteList": "Изтрий списъка",
+  "shoppingDeleteConfirm": "Да изтрия ли този списък с всичко в него?",
+  "shoppingNotFound": "Този списък вече не е наличен.",
+  "shoppingRejectedTitle": "Някои промени в пазаруването не можаха да бъдат запазени",
+  "shoppingDismiss": "Затвори",
+  "shoppingNeedsSync": "Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.",
+  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} other{Промяна}}"
 }

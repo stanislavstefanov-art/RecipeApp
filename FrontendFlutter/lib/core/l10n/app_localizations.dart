@@ -763,6 +763,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}'**
   String commandLabel(String type);
+
+  /// No description provided for @shoppingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping lists'**
+  String get shoppingTitle;
+
+  /// No description provided for @shoppingNoLists.
+  ///
+  /// In en, this message translates to:
+  /// **'No shopping lists yet'**
+  String get shoppingNoLists;
+
+  /// No description provided for @shoppingNoListsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to start one. It works offline and syncs later.'**
+  String get shoppingNoListsDesc;
+
+  /// No description provided for @shoppingNewList.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get shoppingNewList;
+
+  /// No description provided for @shoppingListName.
+  ///
+  /// In en, this message translates to:
+  /// **'List name'**
+  String get shoppingListName;
+
+  /// No description provided for @shoppingItemsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{open} of {total} left'**
+  String shoppingItemsLeft(int open, int total);
+
+  /// No description provided for @shoppingAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get shoppingAddItem;
+
+  /// No description provided for @shoppingNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this list yet.'**
+  String get shoppingNoItems;
+
+  /// No description provided for @shoppingRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get shoppingRemoveItem;
+
+  /// No description provided for @shoppingDeleteList.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete list'**
+  String get shoppingDeleteList;
+
+  /// No description provided for @shoppingDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this list and everything on it?'**
+  String get shoppingDeleteConfirm;
+
+  /// No description provided for @shoppingNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This list is no longer available.'**
+  String get shoppingNotFound;
+
+  /// No description provided for @shoppingRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some shopping changes could not be saved'**
+  String get shoppingRejectedTitle;
+
+  /// No description provided for @shoppingDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get shoppingDismiss;
+
+  /// No description provided for @shoppingNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get shoppingNeedsSync;
+
+  /// No description provided for @shoppingCommandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} other{Change}}'**
+  String shoppingCommandLabel(String type);
 }
 
 class _AppLocalizationsDelegate

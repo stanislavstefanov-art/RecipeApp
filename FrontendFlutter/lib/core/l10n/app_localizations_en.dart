@@ -474,4 +474,67 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get shoppingTitle => 'Shopping lists';
+
+  @override
+  String get shoppingNoLists => 'No shopping lists yet';
+
+  @override
+  String get shoppingNoListsDesc =>
+      'Tap + to start one. It works offline and syncs later.';
+
+  @override
+  String get shoppingNewList => 'New list';
+
+  @override
+  String get shoppingListName => 'List name';
+
+  @override
+  String shoppingItemsLeft(int open, int total) {
+    return '$open of $total left';
+  }
+
+  @override
+  String get shoppingAddItem => 'Add item';
+
+  @override
+  String get shoppingNoItems => 'Nothing on this list yet.';
+
+  @override
+  String get shoppingRemoveItem => 'Remove';
+
+  @override
+  String get shoppingDeleteList => 'Delete list';
+
+  @override
+  String get shoppingDeleteConfirm => 'Delete this list and everything on it?';
+
+  @override
+  String get shoppingNotFound => 'This list is no longer available.';
+
+  @override
+  String get shoppingRejectedTitle =>
+      'Some shopping changes could not be saved';
+
+  @override
+  String get shoppingDismiss => 'Dismiss';
+
+  @override
+  String get shoppingNeedsSync =>
+      'Sync once so the app knows your household, then try again.';
+
+  @override
+  String shoppingCommandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'createList': 'New list',
+      'addItem': 'Add item',
+      'setPurchased': 'Bought / not bought',
+      'removeItem': 'Remove item',
+      'deleteList': 'Delete list',
+      'other': 'Change',
+    });
+    return '$_temp0';
+  }
 }

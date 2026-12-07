@@ -44,5 +44,26 @@ void main() {
           createdAt: DateTime.utc(2026, 12, 6),
         ));
     expect(await db.select(db.outboxCommands).get(), hasLength(1));
+
+    // FL-3 tables exist after the upgrade.
+    await db.into(db.shoppingLists).insert(
+        ShoppingListsCompanion.insert(id: 'l1', name: 'Weekend', updatedAt: DateTime.utc(2026, 12, 7)));
+    await db.into(db.shoppingItems).insert(ShoppingItemsCompanion.insert(
+          id: 'i1',
+          listId: 'l1',
+          productName: 'Milk',
+          quantity: 2,
+          unit: 'l',
+        ));
+    await db.into(db.shoppingOutboxCommands).insert(ShoppingOutboxCommandsCompanion.insert(
+          type: 'createList',
+          listId: 'l1',
+          payload: '{}',
+          idempotencyKey: 'k',
+          createdAt: DateTime.utc(2026, 12, 7),
+        ));
+    expect(await db.select(db.shoppingLists).get(), hasLength(1));
+    expect(await db.select(db.shoppingItems).get(), hasLength(1));
+    expect(await db.select(db.shoppingOutboxCommands).get(), hasLength(1));
   });
 }

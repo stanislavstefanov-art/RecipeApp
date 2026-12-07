@@ -9,6 +9,8 @@ import '../../features/recipes/screens/new_recipe_screen.dart';
 import '../../features/recipes/screens/recipe_detail_screen.dart';
 import '../../features/recipes/screens/recipe_list_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
+import '../../features/shopping/screens/shopping_list_screen.dart';
+import '../../features/shopping/screens/shopping_lists_screen.dart';
 import '../auth/auth_providers.dart';
 import '../sync/sync_lifecycle_trigger.dart';
 
@@ -37,6 +39,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(path: 'new', builder: (_, _) => const NewRecipeScreen()),
               GoRoute(path: ':id', builder: (_, state) => RecipeDetailScreen(recipeId: state.pathParameters['id']!)),
+            ],
+          ),
+          GoRoute(
+            path: '/shopping',
+            builder: (_, _) => const ShoppingListsScreen(),
+            routes: [
+              GoRoute(path: ':id', builder: (_, state) => ShoppingListScreen(listId: state.pathParameters['id']!)),
             ],
           ),
           GoRoute(path: '/conflicts', builder: (_, _) => const ConflictsScreen()),
