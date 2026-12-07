@@ -1038,4 +1038,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get suggestUnknownRecipe => 'Рецепта, която още нямаш';
+
+  @override
+  String get shoppingFill => 'Добави от рецепта или план';
+
+  @override
+  String get shoppingFillRecipe => 'Рецепта';
+
+  @override
+  String get shoppingFillPlan => 'Седмичен план';
+
+  @override
+  String get shoppingFillGo => 'Добави';
+
+  @override
+  String get shoppingFillDone => 'Добавено към списъка.';
 }

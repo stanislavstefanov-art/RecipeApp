@@ -1034,4 +1034,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suggestUnknownRecipe => 'A recipe you don\'t have yet';
+
+  @override
+  String get shoppingFill => 'Add from a recipe or plan';
+
+  @override
+  String get shoppingFillRecipe => 'Recipe';
+
+  @override
+  String get shoppingFillPlan => 'Meal plan';
+
+  @override
+  String get shoppingFillGo => 'Add';
+
+  @override
+  String get shoppingFillDone => 'Added to the list.';
 }

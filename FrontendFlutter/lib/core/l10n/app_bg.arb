@@ -286,5 +286,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "shoppingFill": "Добави от рецепта или план",
+  "shoppingFillRecipe": "Рецепта",
+  "shoppingFillPlan": "Седмичен план",
+  "shoppingFillGo": "Добави",
+  "shoppingFillDone": "Добавено към списъка."
 }

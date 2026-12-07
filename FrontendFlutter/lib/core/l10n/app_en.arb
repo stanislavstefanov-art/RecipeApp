@@ -467,5 +467,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "shoppingFill": "Add from a recipe or plan",
+  "shoppingFillRecipe": "Recipe",
+  "shoppingFillPlan": "Meal plan",
+  "shoppingFillGo": "Add",
+  "shoppingFillDone": "Added to the list."
 }
