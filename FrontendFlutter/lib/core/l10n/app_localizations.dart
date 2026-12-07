@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @peopleEmptyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Households and the people in them come from the web app. Pull down to sync.'**
+  /// **'Create your first household with the + button, or pull down to sync.'**
   String get peopleEmptyDesc;
 
   /// No description provided for @peopleNoOne.
@@ -1747,6 +1747,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sync once so the app knows your household, then try again.'**
   String get planNeedsHousehold;
+
+  /// No description provided for @peopleNewHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'New household'**
+  String get peopleNewHousehold;
+
+  /// No description provided for @peopleHouseholdName.
+  ///
+  /// In en, this message translates to:
+  /// **'Household name'**
+  String get peopleHouseholdName;
+
+  /// No description provided for @peopleAddPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get peopleAddPerson;
+
+  /// No description provided for @peopleAddExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone from another household'**
+  String get peopleAddExisting;
+
+  /// No description provided for @peopleNoOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is already in this household.'**
+  String get peopleNoOthers;
+
+  /// No description provided for @peopleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get peopleName;
+
+  /// No description provided for @peopleGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get peopleGender;
+
+  /// No description provided for @peopleDeleteHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete household'**
+  String get peopleDeleteHousehold;
+
+  /// No description provided for @peopleDeleteHouseholdConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this household? Its meal plans, shopping lists and people will no longer be reachable.'**
+  String get peopleDeleteHouseholdConfirm;
+
+  /// No description provided for @peopleDeletePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete person'**
+  String get peopleDeletePerson;
+
+  /// No description provided for @peopleDeletePersonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this person?'**
+  String get peopleDeletePersonConfirm;
+
+  /// No description provided for @peopleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get peopleDone;
+
+  /// No description provided for @enumsGender.
+  ///
+  /// In en, this message translates to:
+  /// **'{value, select, v1{Male} v2{Female} v3{Other} other{Other}}'**
+  String enumsGender(String value);
 }
 
 class _AppLocalizationsDelegate

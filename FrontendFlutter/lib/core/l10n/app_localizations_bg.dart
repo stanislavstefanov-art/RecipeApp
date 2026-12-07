@@ -500,7 +500,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get peopleEmptyDesc =>
-      'Домакинствата и хората в тях идват от уеб приложението. Дръпнете надолу, за да синхронизирате.';
+      'Създайте първото си домакинство с бутона +, или дръпнете надолу, за да синхронизирате.';
 
   @override
   String get peopleNoOne => 'Още няма никой в това домакинство.';
@@ -1067,4 +1067,52 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get planNeedsHousehold =>
       'Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.';
+
+  @override
+  String get peopleNewHousehold => 'Ново домакинство';
+
+  @override
+  String get peopleHouseholdName => 'Име на домакинството';
+
+  @override
+  String get peopleAddPerson => 'Добави човек';
+
+  @override
+  String get peopleAddExisting => 'Добави човек от друго домакинство';
+
+  @override
+  String get peopleNoOthers => 'Всички вече са в това домакинство.';
+
+  @override
+  String get peopleName => 'Име';
+
+  @override
+  String get peopleGender => 'Пол';
+
+  @override
+  String get peopleDeleteHousehold => 'Изтрий домакинството';
+
+  @override
+  String get peopleDeleteHouseholdConfirm =>
+      'Да се изтрие ли домакинството? Плановете, списъците и хората в него вече няма да са достъпни.';
+
+  @override
+  String get peopleDeletePerson => 'Изтрий човека';
+
+  @override
+  String get peopleDeletePersonConfirm => 'Да се изтрие ли този човек?';
+
+  @override
+  String get peopleDone => 'Запазено.';
+
+  @override
+  String enumsGender(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Мъж',
+      'v2': 'Жена',
+      'v3': 'Друго',
+      'other': 'Друго',
+    });
+    return '$_temp0';
+  }
 }

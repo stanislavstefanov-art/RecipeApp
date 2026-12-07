@@ -123,7 +123,7 @@
   "planMealTaken": "Някой вече има хранене в това време.",
   "peopleTitle": "Хора и домакинства",
   "peopleEmpty": "Още няма домакинства",
-  "peopleEmptyDesc": "Домакинствата и хората в тях идват от уеб приложението. Дръпнете надолу, за да синхронизирате.",
+  "peopleEmptyDesc": "Създайте първото си домакинство с бутона +, или дръпнете надолу, за да синхронизирате.",
   "peopleNoOne": "Още няма никой в това домакинство.",
   "peopleDiet": "Хранене",
   "peopleHealth": "Здраве",
@@ -295,5 +295,25 @@
   "planNew": "Нов план",
   "planNewName": "Име на плана",
   "planNewCreate": "Създай",
-  "planNeedsHousehold": "Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак."
+  "planNeedsHousehold": "Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.",
+  "peopleNewHousehold": "Ново домакинство",
+  "peopleHouseholdName": "Име на домакинството",
+  "peopleAddPerson": "Добави човек",
+  "peopleAddExisting": "Добави човек от друго домакинство",
+  "peopleNoOthers": "Всички вече са в това домакинство.",
+  "peopleName": "Име",
+  "peopleGender": "Пол",
+  "peopleDeleteHousehold": "Изтрий домакинството",
+  "peopleDeleteHouseholdConfirm": "Да се изтрие ли домакинството? Плановете, списъците и хората в него вече няма да са достъпни.",
+  "peopleDeletePerson": "Изтрий човека",
+  "peopleDeletePersonConfirm": "Да се изтрие ли този човек?",
+  "peopleDone": "Запазено.",
+  "enumsGender": "{value, select, v1{Мъж} v2{Жена} v3{Друго} other{Друго}}",
+  "@enumsGender": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }
