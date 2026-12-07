@@ -939,4 +939,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importNeedsSync =>
       'Sync once so the app knows your household, then try again.';
+
+  @override
+  String get aiTools => 'AI tools';
+
+  @override
+  String get aiCritique => 'Critique this recipe';
+
+  @override
+  String get aiNutrition => 'Nutrition estimate';
+
+  @override
+  String get aiScale => 'Scale the servings';
+
+  @override
+  String get aiCalories => 'Calories';
+
+  @override
+  String get aiProtein => 'Protein';
+
+  @override
+  String get aiCarbs => 'Carbohydrates';
+
+  @override
+  String get aiFat => 'Fat';
+
+  @override
+  String get aiFiber => 'Fibre';
+
+  @override
+  String get aiServingsFrom => 'Servings now';
+
+  @override
+  String get aiServingsTo => 'Servings wanted';
+
+  @override
+  String get aiScaleGo => 'Scale';
+
+  @override
+  String aiScaledFor(int n) {
+    return 'For $n servings:';
+  }
 }

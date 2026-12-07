@@ -14,6 +14,12 @@ abstract interface class AiApi {
   Future<ImportedRecipe> importFromText(String text);
 
   Future<ImportedRecipe> importFromUrl(String url);
+
+  Future<RecipeCritique> critique(String recipeId);
+
+  Future<RecipeNutrition> nutrition(String recipeId);
+
+  Future<ScaledRecipe> scale(String recipeId, {required int from, required int to});
 }
 
 class HttpAiApi implements AiApi {
@@ -56,4 +62,16 @@ class HttpAiApi implements AiApi {
   @override
   Future<ImportedRecipe> importFromUrl(String url) async =>
       ImportedRecipe.fromJson(await _client.postJson('/api/recipes/import/url', {'sourceUrl': url}) as Map<String, dynamic>);
+
+  @override
+  Future<RecipeCritique> critique(String recipeId) async =>
+      RecipeCritique.fromJson(await _client.postJson('/api/recipes/$recipeId/critique', {}) as Map<String, dynamic>);
+
+  @override
+  Future<RecipeNutrition> nutrition(String recipeId) async =>
+      RecipeNutrition.fromJson(await _client.postJson('/api/recipes/$recipeId/analyse-nutrition', {}) as Map<String, dynamic>);
+
+  @override
+  Future<ScaledRecipe> scale(String recipeId, {required int from, required int to}) async => ScaledRecipe.fromJson(
+      await _client.postJson('/api/recipes/$recipeId/scale', {'fromServings': from, 'toServings': to}) as Map<String, dynamic>);
 }

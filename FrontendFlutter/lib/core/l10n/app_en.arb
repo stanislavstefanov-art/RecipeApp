@@ -423,5 +423,25 @@
         "type": "String"
       }
     }
+  },
+  "aiTools": "AI tools",
+  "aiCritique": "Critique this recipe",
+  "aiNutrition": "Nutrition estimate",
+  "aiScale": "Scale the servings",
+  "aiCalories": "Calories",
+  "aiProtein": "Protein",
+  "aiCarbs": "Carbohydrates",
+  "aiFat": "Fat",
+  "aiFiber": "Fibre",
+  "aiServingsFrom": "Servings now",
+  "aiServingsTo": "Servings wanted",
+  "aiScaleGo": "Scale",
+  "aiScaledFor": "For {n} servings:",
+  "@aiScaledFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

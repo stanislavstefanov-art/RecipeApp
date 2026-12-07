@@ -41,3 +41,12 @@ endpoints. No backend change.
   ingredient (missing amount becomes 1, missing unit empty) and step added through the offline editor.
 - Local check: text import and substitutions have stub providers; **URL import has none in the backend** (it always calls
   Claude and fails with "Claude API key is missing" locally), so it can only be tried against a real key.
+
+## FL-9c
+
+- Recipe page app bar: an "AI tools" button opens a menu: **critique** (summary, rating per dimension with
+  suggestions), **nutrition** (calories, protein, carbs, fat, fibre totals), **scale** (asks servings now / wanted, then
+  lists the new amounts). One call each, only when chosen; read-only, nothing is changed on the recipe.
+- They run on the server's copy, so a recipe created offline and not yet synced answers "not found".
+- Local check: critique and scale have stubs. **Nutrition cannot run locally** (it needs an MCP subprocess the dev server
+  does not start and fails with a 500), so it is untested against a live server until production.

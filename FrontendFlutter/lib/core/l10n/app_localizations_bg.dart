@@ -943,4 +943,45 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get importNeedsSync =>
       'Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.';
+
+  @override
+  String get aiTools => 'AI инструменти';
+
+  @override
+  String get aiCritique => 'Оцени рецептата';
+
+  @override
+  String get aiNutrition => 'Хранителна стойност';
+
+  @override
+  String get aiScale => 'Промени порциите';
+
+  @override
+  String get aiCalories => 'Калории';
+
+  @override
+  String get aiProtein => 'Протеини';
+
+  @override
+  String get aiCarbs => 'Въглехидрати';
+
+  @override
+  String get aiFat => 'Мазнини';
+
+  @override
+  String get aiFiber => 'Фибри';
+
+  @override
+  String get aiServingsFrom => 'Порции сега';
+
+  @override
+  String get aiServingsTo => 'Желани порции';
+
+  @override
+  String get aiScaleGo => 'Промени';
+
+  @override
+  String aiScaledFor(int n) {
+    return 'За $n порции:';
+  }
 }
