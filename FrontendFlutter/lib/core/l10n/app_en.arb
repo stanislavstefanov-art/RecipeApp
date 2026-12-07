@@ -176,6 +176,35 @@
   "editDeleteRecipe": "Delete recipe",
   "editDeleteRecipeConfirm": "Delete this recipe and everything in it?",
   "editRemove": "Remove",
+  "plansTitle": "Meal plans",
+  "plansEmpty": "No meal plans yet",
+  "plansEmptyDesc": "Plans you make in the web app show up here and can be viewed offline.",
+  "plansMeals": "{count, plural, =1{1 meal} other{{count} meals}}",
+  "@plansMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoMeals": "No meals planned yet.",
+  "planToday": "Today",
+  "planUnknownRecipe": "A recipe that is no longer available",
+  "planSwap": "Swap with another meal",
+  "planSwapWith": "Swap with",
+  "planRemoveMeal": "Remove from the plan",
+  "planDelete": "Delete plan",
+  "planDeleteConfirm": "Delete this meal plan?",
+  "planNotFound": "This plan is no longer available.",
+  "plansRejectedTitle": "Some meal plan changes could not be saved",
+  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} other{Change}}",
+  "@planCommandLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
   "cookedTitle": "I cooked this",
   "cookedServings": "Servings",
   "cookedNotes": "Notes (optional)",

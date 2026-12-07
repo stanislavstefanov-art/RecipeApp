@@ -4,6 +4,10 @@ import '../../features/cooking_log/api/cooking_log_api.dart';
 import '../../features/cooking_log/data/cooking_log_outbox.dart';
 import '../../features/cooking_log/data/cooking_log_repository.dart';
 import '../../features/cooking_log/data/cooking_log_sync_resource.dart';
+import '../../features/meal_plans/api/meal_plan_sync_api.dart';
+import '../../features/meal_plans/data/meal_plan_outbox.dart';
+import '../../features/meal_plans/data/meal_plan_repository.dart';
+import '../../features/meal_plans/data/meal_plan_sync_resource.dart';
 import '../../features/recipes/api/recipes_sync_api.dart';
 import '../../features/recipes/data/recipes_sync_resource.dart';
 import '../../features/recipes/providers/recipes_providers.dart';
@@ -56,6 +60,14 @@ final cookingLogApiProvider = Provider<CookingLogApi>((ref) => CookingLogApi(ref
 
 final cookingLogSenderProvider = Provider<CookingLogSender>((ref) => HttpCookingLogSender(ref.watch(apiClientProvider)));
 
+final mealPlanOutboxProvider = Provider<MealPlanOutbox>((ref) => MealPlanOutbox(ref.watch(databaseProvider)));
+
+final mealPlanRepositoryProvider = Provider<MealPlanRepository>(
+  (ref) => MealPlanRepository(ref.watch(databaseProvider), ref.watch(mealPlanOutboxProvider)),
+);
+
+final mealPlanSenderProvider = Provider<MealPlanSender>((ref) => HttpMealPlanSender(ref.watch(apiClientProvider)));
+
 final outboxCountsProvider = StreamProvider<OutboxCounts>((ref) => ref.watch(outboxRepositoryProvider).watchCounts());
 
 final recipeOutboxStatesProvider =
@@ -91,6 +103,11 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         ref.watch(cookingLogRepositoryProvider),
         ref.watch(cookingLogOutboxProvider),
       ),
+      MealPlanSyncResource(
+        MealPlanSyncApi(ref.watch(apiClientProvider)),
+        ref.watch(mealPlanRepositoryProvider),
+        ref.watch(mealPlanOutboxProvider),
+      ),
     ],
     state: ref.watch(syncStateStoreProvider),
     schedule: SyncSchedule(interval: Duration(hours: hours)),
@@ -98,10 +115,11 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
       final recipes = await OutboxPusher(ref.read(outboxRepositoryProvider), ref.read(outboxSenderProvider)).push();
       final shopping = await ShoppingPusher(ref.read(shoppingOutboxProvider), ref.read(shoppingSenderProvider)).push();
       final cooking = await CookingLogPusher(ref.read(cookingLogOutboxProvider), ref.read(cookingLogSenderProvider)).push();
+      final plans = await MealPlanPusher(ref.read(mealPlanOutboxProvider), ref.read(mealPlanSenderProvider)).push();
       return PushResult(
-        sent: recipes.sent + shopping.sent + cooking.sent,
+        sent: recipes.sent + shopping.sent + cooking.sent + plans.sent,
         conflicts: recipes.conflicts,
-        rejected: recipes.rejected + shopping.rejected + cooking.rejected,
+        rejected: recipes.rejected + shopping.rejected + cooking.rejected + plans.rejected,
         drainedRecipeIds: recipes.drainedRecipeIds,
         drainedListIds: shopping.drainedListIds,
       );
@@ -111,6 +129,7 @@ final syncEngineProvider = Provider<SyncEngine>((ref) {
         await ref.read(outboxRepositoryProvider).oldestPendingCreatedAt(),
         await ref.read(shoppingOutboxProvider).oldestPendingCreatedAt(),
         await ref.read(cookingLogOutboxProvider).oldestPendingCreatedAt(),
+        await ref.read(mealPlanOutboxProvider).oldestPendingCreatedAt(),
       ].whereType<DateTime>().toList()
         ..sort();
       return times.isEmpty ? null : times.first;

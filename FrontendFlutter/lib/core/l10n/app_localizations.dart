@@ -650,6 +650,96 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get editRemove;
 
+  /// No description provided for @plansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plans'**
+  String get plansTitle;
+
+  /// No description provided for @plansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No meal plans yet'**
+  String get plansEmpty;
+
+  /// No description provided for @plansEmptyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans you make in the web app show up here and can be viewed offline.'**
+  String get plansEmptyDesc;
+
+  /// No description provided for @plansMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 meal} other{{count} meals}}'**
+  String plansMeals(int count);
+
+  /// No description provided for @planNoMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals planned yet.'**
+  String get planNoMeals;
+
+  /// No description provided for @planToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get planToday;
+
+  /// No description provided for @planUnknownRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'A recipe that is no longer available'**
+  String get planUnknownRecipe;
+
+  /// No description provided for @planSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with another meal'**
+  String get planSwap;
+
+  /// No description provided for @planSwapWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap with'**
+  String get planSwapWith;
+
+  /// No description provided for @planRemoveMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from the plan'**
+  String get planRemoveMeal;
+
+  /// No description provided for @planDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get planDelete;
+
+  /// No description provided for @planDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this meal plan?'**
+  String get planDeleteConfirm;
+
+  /// No description provided for @planNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is no longer available.'**
+  String get planNotFound;
+
+  /// No description provided for @plansRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some meal plan changes could not be saved'**
+  String get plansRejectedTitle;
+
+  /// No description provided for @planCommandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} other{Change}}'**
+  String planCommandLabel(String type);
+
   /// No description provided for @cookedTitle.
   ///
   /// In en, this message translates to:

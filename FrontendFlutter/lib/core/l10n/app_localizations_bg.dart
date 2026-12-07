@@ -382,6 +382,69 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editRemove => 'Премахни';
 
   @override
+  String get plansTitle => 'Менюта';
+
+  @override
+  String get plansEmpty => 'Още няма менюта';
+
+  @override
+  String get plansEmptyDesc =>
+      'Менютата, които правите в уеб приложението, се показват тук и могат да се гледат без връзка.';
+
+  @override
+  String plansMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count хранения',
+      one: '1 хранене',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planNoMeals => 'Още няма планирани хранения.';
+
+  @override
+  String get planToday => 'Днес';
+
+  @override
+  String get planUnknownRecipe => 'Рецепта, която вече не е налична';
+
+  @override
+  String get planSwap => 'Размени с друго хранене';
+
+  @override
+  String get planSwapWith => 'Размени с';
+
+  @override
+  String get planRemoveMeal => 'Махни от менюто';
+
+  @override
+  String get planDelete => 'Изтрий менюто';
+
+  @override
+  String get planDeleteConfirm => 'Да изтрия ли това меню?';
+
+  @override
+  String get planNotFound => 'Това меню вече не е налично.';
+
+  @override
+  String get plansRejectedTitle =>
+      'Някои промени в менюто не можаха да бъдат запазени';
+
+  @override
+  String planCommandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'removeEntry': 'Махане на хранене',
+      'swapEntries': 'Размяна на хранения',
+      'deletePlan': 'Изтриване на меню',
+      'other': 'Промяна',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get cookedTitle => 'Сготвих това';
 
   @override

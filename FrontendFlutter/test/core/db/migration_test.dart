@@ -65,5 +65,35 @@ void main() {
     expect(await db.select(db.shoppingLists).get(), hasLength(1));
     expect(await db.select(db.shoppingItems).get(), hasLength(1));
     expect(await db.select(db.shoppingOutboxCommands).get(), hasLength(1));
+
+    // FL-5 and FL-6 tables exist after the upgrade too.
+    await db.into(db.cookingLogEntries).insert(CookingLogEntriesCompanion.insert(
+          id: 'e1',
+          recipeId: 'r1',
+          recipeName: 'Soup',
+          cookedOn: '2026-12-07',
+          servings: 2,
+          createdAt: DateTime.utc(2026, 12, 7),
+        ));
+    await db.into(db.mealPlans).insert(MealPlansCompanion.insert(id: 'p1', name: 'Week', updatedAt: DateTime.utc(2026, 12, 7)));
+    await db.into(db.mealPlanEntries).insert(MealPlanEntriesCompanion.insert(
+          id: 'm1',
+          planId: 'p1',
+          recipeId: 'r1',
+          recipeName: 'Soup',
+          plannedDate: '2026-12-07',
+          mealType: 3,
+          scope: 1,
+        ));
+    await db.into(db.mealPlanOutboxCommands).insert(MealPlanOutboxCommandsCompanion.insert(
+          type: 'removeEntry',
+          planId: 'p1',
+          payload: '{}',
+          idempotencyKey: 'k',
+          createdAt: DateTime.utc(2026, 12, 7),
+        ));
+    expect(await db.select(db.cookingLogEntries).get(), hasLength(1));
+    expect(await db.select(db.mealPlanEntries).get(), hasLength(1));
+    expect(await db.select(db.mealPlanOutboxCommands).get(), hasLength(1));
   });
 }

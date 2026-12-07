@@ -13,6 +13,9 @@ public sealed class MealPlan : Entity
     public string Name { get; private set; } = string.Empty;
     public IReadOnlyCollection<MealPlanEntry> Entries => _entries.AsReadOnly();
 
+    /// <summary>Stamped by the persistence layer whenever the plan, an entry or an assignment changes. Feeds the mobile sync.</summary>
+    public DateTimeOffset UpdatedAt { get; private set; }
+
     private MealPlan() { }
 
     public MealPlan(string name, HouseholdId householdId)

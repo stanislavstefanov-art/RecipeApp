@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/cooking_log/data/cooking_log_tables.dart';
+import '../../features/meal_plans/data/meal_plan_tables.dart';
 import '../../features/recipes/data/recipe_tables.dart';
 import '../../features/shopping/data/shopping_tables.dart';
 import '../sync/outbox/outbox_table.dart';
@@ -22,6 +23,9 @@ part 'app_database.g.dart';
   ShoppingOutboxCommands,
   CookingLogEntries,
   CookingLogOutboxCommands,
+  MealPlans,
+  MealPlanEntries,
+  MealPlanOutboxCommands,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -29,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,6 +53,12 @@ class AppDatabase extends _$AppDatabase {
             // FL-5: the cooking log and its offline queue.
             await m.createTable(cookingLogEntries);
             await m.createTable(cookingLogOutboxCommands);
+          }
+          if (from < 5) {
+            // FL-6: meal plans and their offline queue.
+            await m.createTable(mealPlans);
+            await m.createTable(mealPlanEntries);
+            await m.createTable(mealPlanOutboxCommands);
           }
         },
       );
