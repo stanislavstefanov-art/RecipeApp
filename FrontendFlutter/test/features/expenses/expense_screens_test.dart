@@ -1,17 +1,23 @@
+import 'dart:typed_data';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:recipes_flutter/core/api/api_exceptions.dart';
 import 'package:recipes_flutter/core/db/app_database.dart';
 import 'package:recipes_flutter/core/sync/outbox/outbox_command.dart';
 import 'package:recipes_flutter/core/sync/sync_providers.dart';
+import 'package:recipes_flutter/features/ai/api/ai_models.dart';
+import 'package:recipes_flutter/features/ai/providers/ai_providers.dart';
 import 'package:recipes_flutter/features/expenses/api/expense_dto.dart';
 import 'package:recipes_flutter/features/expenses/data/expense_outbox.dart';
 import 'package:recipes_flutter/features/expenses/data/expense_repository.dart';
 import 'package:recipes_flutter/features/expenses/screens/expenses_screen.dart';
 import 'package:recipes_flutter/features/people/api/reference_dto.dart';
 import 'package:recipes_flutter/features/people/data/reference_repository.dart';
+import 'package:recipes_flutter/features/recipes/data/recipe_images.dart';
 import 'package:recipes_flutter/features/recipes/providers/recipe_edit_providers.dart';
 import 'package:recipes_flutter/features/shopping/api/shopping_dto.dart';
 import 'package:recipes_flutter/features/shopping/data/shopping_outbox.dart';
@@ -19,6 +25,14 @@ import 'package:recipes_flutter/features/shopping/data/shopping_repository.dart'
 import 'package:recipes_flutter/features/shopping/screens/shopping_list_screen.dart';
 
 import '../../support/edit_harness.dart';
+import '../../support/fake_ai.dart';
+
+class _Picker implements ImagePickerPort {
+  PickedImage? next = PickedImage(bytes: Uint8List.fromList([1]), filename: 'r.jpg', contentType: 'image/jpeg');
+
+  @override
+  Future<PickedImage?> pick(ImageOrigin origin) async => next;
+}
 
 ExpenseDto serverExpense(String id, {int cents = 1250, String date = '2026-12-01', int category = 1, String description = 'Groceries', String currency = 'EUR'}) =>
     ExpenseDto(
@@ -42,6 +56,8 @@ void main() {
   late ShoppingRepository shopping;
   late ReferenceRepository reference;
   late NoopEditScheduler scheduler;
+  late FakeAiApi ai;
+  late _Picker picker;
 
   setUp(() async {
     db = AppDatabase(NativeDatabase.memory());
@@ -51,6 +67,8 @@ void main() {
     shopping = ShoppingRepository(db, shoppingOutbox);
     reference = ReferenceRepository(db);
     scheduler = NoopEditScheduler();
+    ai = FakeAiApi();
+    picker = _Picker();
     await reference.replaceAll(ReferenceData(
       serverTime: DateTime.utc(2026, 12, 7),
       households: const [ReferenceHouseholdDto(id: 'h1', name: 'The Stefanovs', personIds: [])],
@@ -67,6 +85,8 @@ void main() {
         shoppingOutboxProvider.overrideWithValue(shoppingOutbox),
         referenceRepositoryProvider.overrideWithValue(reference),
         editSyncSchedulerProvider.overrideWithValue(scheduler),
+        aiApiProvider.overrideWithValue(ai),
+        imagePickerProvider.overrideWithValue(picker),
         syncControllerProvider.overrideWith(FakeSyncController.new),
         outboxCountsProvider.overrideWith((ref) => Stream.value(const OutboxCounts(pending: 0, parked: 0))),
       ];
@@ -242,6 +262,106 @@ void main() {
       expect(queued.type, ShoppingCommandType.purchaseWithExpense);
       expect(queued.payload['description'], 'Milk');
       expect(scheduler.edits, 1);
+      await unmountAll(tester);
+    });
+  });
+
+  group('AI on the expenses screen', () {
+    testWidgets('scanning a receipt opens the form filled in; nothing is saved until Save', (tester) async {
+      ai.receipt = const ExtractedReceipt(amount: 12.5, currency: 'BGN', date: '2026-12-01', merchantName: 'Lidl');
+      await open(tester, '/expenses');
+
+      await tester.tap(find.byKey(const Key('scan-receipt')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scan-gallery')));
+      await tester.pumpAndSettle();
+
+      expect(ai.receiptCalls, 1);
+      expect(tester.widget<TextFormField>(find.byKey(const Key('expense-amount'))).controller!.text, '12.50');
+      expect(tester.widget<TextFormField>(find.byKey(const Key('expense-description'))).controller!.text, 'Lidl');
+      expect(find.text('BGN'), findsOneWidget);
+      expect(await outbox.all(), isEmpty);
+
+      await tester.tap(find.byKey(const Key('expense-save')));
+      await tester.pumpAndSettle();
+
+      final queued = (await outbox.all()).single;
+      expect(queued.payload['amountCents'], 1250);
+      expect(queued.payload['currency'], 'BGN');
+      expect(queued.payload['expenseDate'], '2026-12-01');
+      await unmountAll(tester);
+    });
+
+    testWidgets('a receipt dated in the future or with an unknown currency is pulled back to something valid', (tester) async {
+      ai.receipt = const ExtractedReceipt(amount: 3, currency: 'XYZ', date: '2027-05-05');
+      await open(tester, '/expenses');
+
+      await tester.tap(find.byKey(const Key('scan-receipt')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scan-camera')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('expense-save')));
+      await tester.pumpAndSettle();
+
+      final queued = (await outbox.all()).single;
+      expect(queued.payload['currency'], 'EUR');
+      expect(queued.payload['expenseDate'], '2026-12-08', reason: 'never in the future');
+      await unmountAll(tester);
+    });
+
+    testWidgets('backing out of the picker makes no AI call', (tester) async {
+      picker.next = null;
+      await open(tester, '/expenses');
+
+      await tester.tap(find.byKey(const Key('scan-receipt')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scan-camera')));
+      await tester.pumpAndSettle();
+
+      expect(ai.receiptCalls, 0);
+      expect(find.byKey(const Key('expense-save')), findsNothing);
+      await unmountAll(tester);
+    });
+
+    testWidgets('offline, scanning says so in one line and opens nothing', (tester) async {
+      ai.error = const NetworkException();
+      await open(tester, '/expenses');
+
+      await tester.tap(find.byKey(const Key('scan-receipt')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('scan-gallery')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cannot reach the server. Check your connection.'), findsOneWidget);
+      expect(find.byKey(const Key('expense-save')), findsNothing);
+      await unmountAll(tester);
+    });
+
+    testWidgets('insights are fetched only when asked, for the month on screen, and shown as a list', (tester) async {
+      ai.insight = const ExpenseInsight(summary: 'Food is up.', keyFindings: ['Food +20%'], recommendations: ['Plan meals'], needsReview: true);
+      await open(tester, '/expenses');
+      expect(ai.insightCalls, 0, reason: 'opening the screen costs nothing');
+
+      await tester.tap(find.byKey(const Key('expense-insights')));
+      await tester.pumpAndSettle();
+
+      expect(ai.insightCalls, 1);
+      expect(find.text('Food is up.'), findsOneWidget);
+      expect(find.text('• Food +20%'), findsOneWidget);
+      expect(find.text('• Plan meals'), findsOneWidget);
+      expect(find.textContaining('not sure'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
+    testWidgets('insights failing shows the plain error line', (tester) async {
+      ai.error = const ServerUnavailableException();
+      await open(tester, '/expenses');
+
+      await tester.tap(find.byKey(const Key('expense-insights')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('insights-error')), findsOneWidget);
+      expect(find.text('The server is starting up. Try again in a minute.'), findsOneWidget);
       await unmountAll(tester);
     });
   });

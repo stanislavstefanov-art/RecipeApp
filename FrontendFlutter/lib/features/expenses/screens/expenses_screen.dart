@@ -3,9 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
+import '../../ai/api/ai_models.dart';
+import '../../ai/providers/ai_providers.dart';
+import '../../recipes/data/recipe_images.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../data/expense_outbox.dart';
 import '../data/expense_repository.dart';
@@ -29,7 +34,9 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
 
   void _shift(int months) => setState(() => _month = DateTime(_month.year, _month.month + months));
 
-  Future<void> _add() async {
+  bool _busy = false;
+
+  Future<void> _add({ExtractedReceipt? receipt}) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final repo = ref.read(expenseRepositoryProvider);
@@ -40,7 +47,15 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
       messenger.showSnackBar(SnackBar(content: Text(l10n.expenseNeedsHousehold)));
       return;
     }
-    final input = await askExpense(context, households: households, today: widget._clock());
+    final input = await askExpense(
+      context,
+      households: households,
+      today: widget._clock(),
+      initialAmount: receipt?.amount?.toStringAsFixed(2),
+      initialCurrency: receipt?.currency?.toUpperCase(),
+      initialDate: receipt?.date == null ? null : DateTime.tryParse(receipt!.date!),
+      initialDescription: receipt?.merchantName,
+    );
     if (input == null) return;
     final d = input.date;
     await repo.log(
@@ -52,6 +67,95 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
       description: input.description,
     );
     scheduler.noteEdit();
+  }
+
+  Future<ImageOrigin?> _chooseOrigin() {
+    final l10n = AppLocalizations.of(context);
+    return showModalBottomSheet<ImageOrigin>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            key: const Key('scan-camera'),
+            leading: const Icon(Icons.photo_camera),
+            title: Text(l10n.imageCamera),
+            onTap: () => Navigator.pop(context, ImageOrigin.camera),
+          ),
+          ListTile(
+            key: const Key('scan-gallery'),
+            leading: const Icon(Icons.photo_library),
+            title: Text(l10n.imageGallery),
+            onTap: () => Navigator.pop(context, ImageOrigin.gallery),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  /// Photographs a receipt, lets the server read it, and opens the usual "add an expense" form filled in for review.
+  /// Nothing is saved until the user presses Save there.
+  Future<void> _scan() async {
+    final origin = await _chooseOrigin();
+    if (origin == null || !mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final picker = ref.read(imagePickerProvider);
+    final api = ref.read(aiApiProvider);
+    setState(() => _busy = true);
+    ExtractedReceipt? receipt;
+    try {
+      final picked = await picker.pick(origin);
+      if (picked != null) receipt = await api.extractReceipt(picked);
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, e))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (receipt == null || !mounted) return;
+    await _add(receipt: receipt);
+  }
+
+  Future<void> _insights() async {
+    final l10n = AppLocalizations.of(context);
+    final api = ref.read(aiApiProvider);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => FutureBuilder<ExpenseInsight>(
+        future: api.expenseInsights(year: _month.year, month: _month.month),
+        builder: (context, snapshot) {
+          final theme = Theme.of(context);
+          final Widget body;
+          if (snapshot.hasError) {
+            body = Text(errorMessage(l10n, snapshot.error!), key: const Key('insights-error'));
+          } else if (!snapshot.hasData) {
+            body = const SizedBox(height: 80, child: Center(child: CircularProgressIndicator()));
+          } else {
+            final i = snapshot.data!;
+            body = SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text(i.summary, key: const Key('insights-summary')),
+                if (i.keyFindings.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(l10n.insightsFindings, style: theme.textTheme.titleSmall),
+                  for (final f in i.keyFindings) Text('• $f'),
+                ],
+                if (i.recommendations.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(l10n.insightsRecommendations, style: theme.textTheme.titleSmall),
+                  for (final r in i.recommendations) Text('• $r'),
+                ],
+                if (i.needsReview) ...[const SizedBox(height: 12), Text(l10n.insightsNeedsReview, style: theme.textTheme.bodySmall)],
+              ]),
+            );
+          }
+          return AlertDialog(
+            title: Text(l10n.insightsTitle),
+            content: body,
+            actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.commonClose))],
+          );
+        },
+      ),
+    );
   }
 
   @override
@@ -68,6 +172,26 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
       appBar: AppBar(
         title: Text(l10n.expensesTitle),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/settings')),
+        actions: [
+          if (_busy)
+            const Padding(
+              padding: EdgeInsets.all(14),
+              child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+            )
+          else
+            IconButton(
+              key: const Key('scan-receipt'),
+              icon: const Icon(Icons.document_scanner_outlined),
+              tooltip: l10n.receiptScan,
+              onPressed: _scan,
+            ),
+          IconButton(
+            key: const Key('expense-insights'),
+            icon: const Icon(Icons.auto_awesome_outlined),
+            tooltip: l10n.insightsTitle,
+            onPressed: _insights,
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('add-expense-fab'),

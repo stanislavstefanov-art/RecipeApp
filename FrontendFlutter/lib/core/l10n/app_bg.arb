@@ -215,5 +215,10 @@
   "shoppingRejectedTitle": "Някои промени в пазаруването не можаха да бъдат запазени",
   "shoppingDismiss": "Затвори",
   "shoppingNeedsSync": "Синхронизирайте веднъж, за да разпознае приложението домакинството ви, и опитайте пак.",
-  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} purchaseWithExpense{Купено, с разход} other{Промяна}}"
+  "shoppingCommandLabel": "{type, select, createList{Нов списък} addItem{Добавяне на продукт} setPurchased{Купено / некупено} removeItem{Премахване на продукт} deleteList{Изтриване на списък} purchaseWithExpense{Купено, с разход} other{Промяна}}",
+  "receiptScan": "Сканирай касов бон",
+  "insightsTitle": "Анализ на разходите",
+  "insightsFindings": "Какво се откроява",
+  "insightsRecommendations": "Предложения",
+  "insightsNeedsReview": "Асистентът не е сигурен в това, затова провери цифрите сам."
 }

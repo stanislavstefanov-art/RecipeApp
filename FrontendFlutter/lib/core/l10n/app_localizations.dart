@@ -1393,6 +1393,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} purchaseWithExpense{Bought, with an expense} other{Change}}'**
   String shoppingCommandLabel(String type);
+
+  /// No description provided for @receiptScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt'**
+  String get receiptScan;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'What stands out'**
+  String get insightsFindings;
+
+  /// No description provided for @insightsRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get insightsRecommendations;
+
+  /// No description provided for @insightsNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is not sure about this one, so check the figures yourself.'**
+  String get insightsNeedsReview;
 }
 
 class _AppLocalizationsDelegate
