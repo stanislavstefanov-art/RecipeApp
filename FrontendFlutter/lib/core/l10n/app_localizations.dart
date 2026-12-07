@@ -1855,6 +1855,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get planNotes;
+
+  /// No description provided for @suggestSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe source'**
+  String get suggestSource;
+
+  /// No description provided for @suggestSourceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All recipes'**
+  String get suggestSourceAll;
+
+  /// No description provided for @suggestSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by hand only'**
+  String get suggestSourceManual;
+
+  /// No description provided for @suggestSourceImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported only'**
+  String get suggestSourceImported;
+
+  /// No description provided for @suggestOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe kind'**
+  String get suggestOrigin;
+
+  /// No description provided for @suggestOriginAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get suggestOriginAll;
+
+  /// No description provided for @suggestPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients to use up'**
+  String get suggestPriority;
+
+  /// No description provided for @suggestPriorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes that use these are preferred.'**
+  String get suggestPriorityHint;
+
+  /// No description provided for @suggestWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who eats: {meal}'**
+  String suggestWho(String meal);
 }
 
 class _AppLocalizationsDelegate

@@ -75,8 +75,11 @@ class FakeAiApi implements AiApi {
     return scaled!;
   }
 
+  PlanOptions? lastOptions;
+
   @override
-  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent}) async {
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent, PlanOptions? options}) async {
+    lastOptions = options;
     asked.add('plan:${multiAgent ? 'multi' : 'single'}:${request.householdId}:${request.startDate}:${request.days}:${request.mealTypes.join(',')}');
     if (error != null) throw error!;
     return suggestion!;

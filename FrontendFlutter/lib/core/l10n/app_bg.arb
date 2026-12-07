@@ -320,5 +320,21 @@
   "planWhose": "Чие хранене?",
   "planAssignedRecipe": "Рецепта",
   "planPortion": "Множител на порции",
-  "planNotes": "Бележки"
+  "planNotes": "Бележки",
+  "suggestSource": "Източник на рецептите",
+  "suggestSourceAll": "Всички рецепти",
+  "suggestSourceManual": "Само създадените ръчно",
+  "suggestSourceImported": "Само импортираните",
+  "suggestOrigin": "Вид рецепта",
+  "suggestOriginAll": "Всички",
+  "suggestPriority": "Продукти за изразходване",
+  "suggestPriorityHint": "Предпочитат се рецепти, които ги използват.",
+  "suggestWho": "Кой яде: {meal}",
+  "@suggestWho": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  }
 }
