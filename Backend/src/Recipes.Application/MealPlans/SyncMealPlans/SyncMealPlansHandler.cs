@@ -85,7 +85,11 @@ public sealed class SyncMealPlansHandler : IRequestHandler<SyncMealPlansQuery, E
                         .Select(a => new MealPlanSyncAssignmentDto(
                             a.PersonId.Value,
                             names.Persons.GetValueOrDefault(a.PersonId, ""),
-                            a.PortionMultiplier))
+                            a.PortionMultiplier,
+                            a.AssignedRecipeId.Value,
+                            names.Recipes.GetValueOrDefault(a.AssignedRecipeId, ""),
+                            a.RecipeVariationId?.Value,
+                            a.Notes))
                         .OrderBy(a => a.PersonName)
                         .ToList()))
                 .ToList()))

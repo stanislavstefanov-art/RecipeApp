@@ -564,6 +564,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'deletePlan': 'Изтриване на меню',
       'addEntry': 'Добавяне на хранене',
       'createPlan': 'Създаване на план',
+      'updateAssignment': 'Промяна на порции',
       'other': 'Промяна',
     });
     return '$_temp0';
@@ -1115,4 +1116,19 @@ class AppLocalizationsBg extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get planEditPeople => 'Редактирай порции и бележки';
+
+  @override
+  String get planWhose => 'Чие хранене?';
+
+  @override
+  String get planAssignedRecipe => 'Рецепта';
+
+  @override
+  String get planPortion => 'Множител на порции';
+
+  @override
+  String get planNotes => 'Бележки';
 }

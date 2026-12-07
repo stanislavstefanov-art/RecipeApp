@@ -41,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -81,6 +81,10 @@ class AppDatabase extends _$AppDatabase {
             // FL-8: expenses and their offline queue.
             await m.createTable(expenseEntries);
             await m.createTable(expenseOutboxCommands);
+          }
+          if (from < 8) {
+            // FL-6.3: what each person eats at a planned meal. A database older than v5 got the column with the table.
+            if (from >= 5) await m.addColumn(mealPlanEntries, mealPlanEntries.assignments);
           }
         },
       );

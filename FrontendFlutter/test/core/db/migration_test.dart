@@ -152,4 +152,32 @@ void main() {
     expect(meal.people, 'Elena');
     expect(meal.personIds, '');
   });
+
+  test('upgrading from schema v7 (meals without assignments) adds the column with an empty list', () async {
+    final executor = NativeDatabase.memory(setup: (Database raw) {
+      raw.execute('''
+        CREATE TABLE meal_plan_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          plan_id TEXT NOT NULL,
+          recipe_id TEXT NOT NULL,
+          recipe_name TEXT NOT NULL,
+          salad_recipe_name TEXT NULL,
+          planned_date TEXT NOT NULL,
+          meal_type INTEGER NOT NULL,
+          scope INTEGER NOT NULL,
+          people TEXT NOT NULL DEFAULT '',
+          person_ids TEXT NOT NULL DEFAULT ''
+        );
+      ''');
+      raw.execute("INSERT INTO meal_plan_entries VALUES ('m1','p1','r1','Soup',NULL,'2026-12-07',3,1,'Elena','elena');");
+      raw.execute('PRAGMA user_version = 7;');
+    });
+    final db = AppDatabase(executor);
+    addTearDown(db.close);
+
+    final meal = await db.select(db.mealPlanEntries).getSingle();
+
+    expect(meal.personIds, 'elena');
+    expect(meal.assignments, '[]');
+  });
 }

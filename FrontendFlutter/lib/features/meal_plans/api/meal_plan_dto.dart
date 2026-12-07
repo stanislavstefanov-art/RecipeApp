@@ -1,4 +1,46 @@
 /// Wire shapes of `GET /api/meal-plans/sync`.
+///
+/// What one person eats at a planned meal. The variation is kept so that editing the portion does not drop it.
+class MealPlanAssignment {
+  const MealPlanAssignment({
+    required this.personId,
+    required this.personName,
+    required this.assignedRecipeId,
+    required this.assignedRecipeName,
+    this.recipeVariationId,
+    this.portionMultiplier = 1,
+    this.notes,
+  });
+
+  factory MealPlanAssignment.fromJson(Map<String, dynamic> j) => MealPlanAssignment(
+        personId: j['personId'] as String,
+        personName: j['personName'] as String? ?? '',
+        assignedRecipeId: j['assignedRecipeId'] as String? ?? '',
+        assignedRecipeName: j['assignedRecipeName'] as String? ?? '',
+        recipeVariationId: j['recipeVariationId'] as String?,
+        portionMultiplier: (j['portionMultiplier'] as num?)?.toDouble() ?? 1,
+        notes: j['notes'] as String?,
+      );
+
+  Map<String, Object?> toJson() => {
+        'personId': personId,
+        'personName': personName,
+        'assignedRecipeId': assignedRecipeId,
+        'assignedRecipeName': assignedRecipeName,
+        'recipeVariationId': recipeVariationId,
+        'portionMultiplier': portionMultiplier,
+        'notes': notes,
+      };
+
+  final String personId;
+  final String personName;
+  final String assignedRecipeId;
+  final String assignedRecipeName;
+  final String? recipeVariationId;
+  final double portionMultiplier;
+  final String? notes;
+}
+
 class MealPlanEntryDto {
   const MealPlanEntryDto({
     required this.id,
@@ -9,6 +51,7 @@ class MealPlanEntryDto {
     required this.scope,
     required this.people,
     this.personIds = const [],
+    this.assignments = const [],
     this.saladRecipeName,
   });
 
@@ -26,6 +69,9 @@ class MealPlanEntryDto {
         personIds: [
           for (final a in j['assignments'] as List? ?? const []) (a as Map<String, dynamic>)['personId'] as String,
         ],
+        assignments: [
+          for (final a in j['assignments'] as List? ?? const []) MealPlanAssignment.fromJson(a as Map<String, dynamic>),
+        ],
       );
 
   final String id;
@@ -37,6 +83,7 @@ class MealPlanEntryDto {
   final int scope;
   final List<String> people;
   final List<String> personIds;
+  final List<MealPlanAssignment> assignments;
 }
 
 class MealPlanDto {

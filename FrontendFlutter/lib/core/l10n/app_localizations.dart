@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// No description provided for @planCommandLabel.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} other{Change}}'**
+  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} updateAssignment{Edit portions} other{Change}}'**
   String planCommandLabel(String type);
 
   /// No description provided for @cookedTitle.
@@ -1825,6 +1825,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value, select, v1{Male} v2{Female} v3{Other} other{Other}}'**
   String enumsGender(String value);
+
+  /// No description provided for @planEditPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit portions and notes'**
+  String get planEditPeople;
+
+  /// No description provided for @planWhose.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose meal?'**
+  String get planWhose;
+
+  /// No description provided for @planAssignedRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get planAssignedRecipe;
+
+  /// No description provided for @planPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion multiplier'**
+  String get planPortion;
+
+  /// No description provided for @planNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get planNotes;
 }
 
 class _AppLocalizationsDelegate

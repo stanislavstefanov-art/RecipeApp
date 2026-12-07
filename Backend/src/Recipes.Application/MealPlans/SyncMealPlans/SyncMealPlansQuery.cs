@@ -33,4 +33,11 @@ public sealed record MealPlanSyncEntryDto(
     int Scope,
     IReadOnlyList<MealPlanSyncAssignmentDto> Assignments);
 
-public sealed record MealPlanSyncAssignmentDto(Guid PersonId, string PersonName, decimal PortionMultiplier);
+public sealed record MealPlanSyncAssignmentDto(
+    Guid PersonId,
+    string PersonName,
+    decimal PortionMultiplier,
+    Guid AssignedRecipeId = default,
+    string AssignedRecipeName = "",
+    Guid? RecipeVariationId = null,
+    string? Notes = null);

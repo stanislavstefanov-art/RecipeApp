@@ -28,6 +28,9 @@ class MealPlanEntries extends Table {
   /// The assigned persons' ids, comma separated (to tell who already has a meal in a slot).
   TextColumn get personIds => text().withDefault(const Constant(''))();
 
+  /// One entry per person: a JSON list of `MealPlanAssignment` (what each person eats, how much, and notes).
+  TextColumn get assignments => text().withDefault(const Constant('[]'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }

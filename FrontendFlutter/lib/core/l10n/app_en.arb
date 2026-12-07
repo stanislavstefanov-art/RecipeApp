@@ -248,7 +248,7 @@
   "planDeleteConfirm": "Delete this meal plan?",
   "planNotFound": "This plan is no longer available.",
   "plansRejectedTitle": "Some meal plan changes could not be saved",
-  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} other{Change}}",
+  "planCommandLabel": "{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} updateAssignment{Edit portions} other{Change}}",
   "@planCommandLabel": {
     "placeholders": {
       "type": {
@@ -496,5 +496,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planEditPeople": "Edit portions and notes",
+  "planWhose": "Whose meal?",
+  "planAssignedRecipe": "Recipe",
+  "planPortion": "Portion multiplier",
+  "planNotes": "Notes"
 }

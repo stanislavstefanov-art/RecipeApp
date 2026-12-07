@@ -562,6 +562,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'deletePlan': 'Delete plan',
       'addEntry': 'Add meal',
       'createPlan': 'Create plan',
+      'updateAssignment': 'Edit portions',
       'other': 'Change',
     });
     return '$_temp0';
@@ -1111,4 +1112,19 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get planEditPeople => 'Edit portions and notes';
+
+  @override
+  String get planWhose => 'Whose meal?';
+
+  @override
+  String get planAssignedRecipe => 'Recipe';
+
+  @override
+  String get planPortion => 'Portion multiplier';
+
+  @override
+  String get planNotes => 'Notes';
 }
