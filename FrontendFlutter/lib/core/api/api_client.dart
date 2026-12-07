@@ -33,6 +33,24 @@ class ApiClient {
   Future<Object?> putJson(String path, Object body, {Map<String, String>? headers}) =>
       _send(() => _dio.put<Object?>(path, data: body, options: Options(headers: headers)));
 
+  /// One file as multipart/form-data under [field].
+  Future<Object?> postMultipart(
+    String path, {
+    required String field,
+    required List<int> bytes,
+    required String filename,
+    required String contentType,
+  }) =>
+      _send(() => _dio.post<Object?>(
+            path,
+            data: FormData.fromMap({
+              field: MultipartFile.fromBytes(bytes, filename: filename, contentType: DioMediaType.parse(contentType)),
+            }),
+          ));
+
+  Future<Object?> deleteJson(String path, {Map<String, String>? headers}) =>
+      _send(() => _dio.delete<Object?>(path, options: Options(headers: headers)));
+
   Future<Object?> _send(Future<Response<Object?>> Function() call) async {
     try {
       return (await call()).data;

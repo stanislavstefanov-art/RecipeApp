@@ -372,6 +372,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editInstruction => 'Instruction';
 
   @override
+  String get editDeleteRecipe => 'Delete recipe';
+
+  @override
+  String get editDeleteRecipeConfirm =>
+      'Delete this recipe and everything in it?';
+
+  @override
+  String get editRemove => 'Remove';
+
+  @override
+  String get imageAdd => 'Add photo';
+
+  @override
+  String get imageChange => 'Change photo';
+
+  @override
+  String get imageRemove => 'Remove photo';
+
+  @override
+  String get imageCamera => 'Take a photo';
+
+  @override
+  String get imageGallery => 'Choose from gallery';
+
+  @override
+  String get imageNeedsConnection =>
+      'Photos need a connection. Try again when you are online.';
+
+  @override
+  String get imageSyncFirst => 'Sync this recipe first, then add a photo.';
+
+  @override
+  String get editDeleteMyRating => 'Remove my rating';
+
+  @override
   String get editMoveUp => 'Move up';
 
   @override
@@ -470,6 +505,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'updateStep': 'Change step',
       'moveStep': 'Move step',
       'rate': 'Rating',
+      'deleteRecipe': 'Delete recipe',
+      'removeIngredient': 'Remove ingredient',
+      'removeStep': 'Remove step',
+      'deleteRating': 'Remove my rating',
       'other': 'Change',
     });
     return '$_temp0';

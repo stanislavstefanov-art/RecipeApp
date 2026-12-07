@@ -173,6 +173,17 @@
   "editAddStep": "Add step",
   "editEditStep": "Edit step",
   "editInstruction": "Instruction",
+  "editDeleteRecipe": "Delete recipe",
+  "editDeleteRecipeConfirm": "Delete this recipe and everything in it?",
+  "editRemove": "Remove",
+  "imageAdd": "Add photo",
+  "imageChange": "Change photo",
+  "imageRemove": "Remove photo",
+  "imageCamera": "Take a photo",
+  "imageGallery": "Choose from gallery",
+  "imageNeedsConnection": "Photos need a connection. Try again when you are online.",
+  "imageSyncFirst": "Sync this recipe first, then add a photo.",
+  "editDeleteMyRating": "Remove my rating",
   "editMoveUp": "Move up",
   "editMoveDown": "Move down",
   "editRate": "Tap a star to rate",
@@ -215,7 +226,7 @@
   "conflictKindConflict": "Someone else changed this too",
   "conflictKindRejected": "The server did not accept this",
   "conflictKindStale": "Not confirmed for 30 days",
-  "commandLabel": "{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}",
+  "commandLabel": "{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} deleteRecipe{Delete recipe} removeIngredient{Remove ingredient} removeStep{Remove step} deleteRating{Remove my rating} other{Change}}",
   "@commandLabel": {
     "placeholders": {
       "type": {

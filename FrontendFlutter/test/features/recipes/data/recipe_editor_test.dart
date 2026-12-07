@@ -204,4 +204,79 @@ void main() {
       expect((await commands()).single.payload, {'stars': 3, 'comment': 'ok'});
     });
   });
+
+  group('deletes', () {
+    test('deleteRecipe removes it and its children at once and queues one delete', () async {
+      await editor.rename('r1', 'Better soup'); // an edit that is about to be pointless
+
+      await editor.deleteRecipe('r1');
+
+      expect(await repo.watchDetail('r1').first, isNull);
+      expect(await repo.allIds(), isEmpty);
+      final c = (await commands()).single;
+      expect(c.type, OutboxType.deleteRecipe);
+      expect(c.recipeId, 'r1');
+      expect(c.payload['name'], 'Better soup');
+    });
+
+    test('a recipe created offline and never sent is simply forgotten', () async {
+      final id = await editor.createRecipe(name: 'Draft', householdId: 'h1');
+      await editor.addStep(id, 'Mix');
+
+      await editor.deleteRecipe(id);
+
+      expect(await repo.allIds(), {'r1'});
+      expect(await commands(), isEmpty);
+    });
+
+    test('a created-but-already-sent recipe still gets a delete queued', () async {
+      final id = await editor.createRecipe(name: 'Sent', householdId: 'h1');
+      await outbox.markSent((await commands()).first.id);
+
+      await editor.deleteRecipe(id);
+
+      final c = await commands();
+      expect(c.map((x) => x.type), [OutboxType.deleteRecipe]);
+    });
+
+    test('removeIngredient deletes the row, drops unsent edits of it and queues the removal', () async {
+      await editor.updateIngredient('r1', 'r1-i0', name: 'Sea salt', quantity: 2, unit: 'tsp');
+
+      await editor.removeIngredient('r1', 'r1-i0');
+
+      expect((await detail()).ingredients, isEmpty);
+      final c = (await commands()).single;
+      expect(c.type, OutboxType.removeIngredient);
+      expect(c.targetId, 'r1-i0');
+      expect(c.payload['id'], 'r1-i0');
+    });
+
+    test('removeStep renumbers the rest like the server does and queues the removal', () async {
+      await editor.removeStep('r1', 'r1-s1');
+
+      final steps = (await detail()).steps;
+      expect(steps.map((s) => s.instruction), ['Chop', 'Serve']);
+      expect(steps.map((s) => s.stepOrder), [1, 2]);
+      expect((await commands()).single.type, OutboxType.removeStep);
+    });
+
+    test('removing something that is not there queues nothing', () async {
+      await editor.removeIngredient('r1', 'nope');
+      await editor.removeStep('r1', 'nope');
+
+      expect(await commands(), isEmpty);
+    });
+
+    test('deleteMyRating clears my rating, recomputes the average and drops an unsent rating', () async {
+      await editor.rate('r1', stars: 3);
+
+      await editor.deleteMyRating('r1');
+
+      final d = await detail();
+      expect(d.recipe.myRatingStars, isNull);
+      expect(d.recipe.ratingCount, 1); // the other user's rating remains
+      expect(d.ratings.where((r) => r.userId == 'me'), isEmpty);
+      expect((await commands()).single.type, OutboxType.deleteRating);
+    });
+  });
 }

@@ -135,7 +135,11 @@ class ConflictResolver {
             OutboxType.addIngredient ||
             OutboxType.addStep ||
             OutboxType.moveStep ||
-            OutboxType.rate:
+            OutboxType.rate ||
+            OutboxType.deleteRecipe ||
+            OutboxType.removeIngredient ||
+            OutboxType.removeStep ||
+            OutboxType.deleteRating:
         break; // These never conflict; nothing to re-base.
     }
     return p;

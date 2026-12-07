@@ -187,6 +187,32 @@ void main() {
     expect(result.rejected, 1);
   });
 
+  test('a 404 on a delete means it is already gone: the command is dropped, not parked', () async {
+    final recipe = await add('r1', type: OutboxType.deleteRecipe);
+    final ingredient = await add('r2', type: OutboxType.removeIngredient);
+    final rating = await add('r3', type: OutboxType.deleteRating);
+    sender.failures
+      ..[recipe] = const ApiProblemException(statusCode: 404)
+      ..[ingredient] = const ApiProblemException(statusCode: 404)
+      ..[rating] = const ApiProblemException(statusCode: 404);
+
+    final result = await pusher.push();
+
+    expect(await outbox.all(), isEmpty);
+    expect(result.rejected, 0);
+    expect(result.drainedRecipeIds, {'r1', 'r2', 'r3'});
+  });
+
+  test('a 404 on an edit that is not a delete is still a refusal', () async {
+    final id = await add('r1');
+    sender.failures[id] = const ApiProblemException(statusCode: 404, detail: 'gone');
+
+    final result = await pusher.push();
+
+    expect(result.rejected, 1);
+    expect((await byId(id)).status, OutboxStatus.rejected);
+  });
+
   test('a recipe that still has commands is not reported as drained', () async {
     final a = await add('r1');
     await add('r1', type: OutboxType.setType);

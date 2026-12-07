@@ -632,6 +632,72 @@ abstract class AppLocalizations {
   /// **'Instruction'**
   String get editInstruction;
 
+  /// No description provided for @editDeleteRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recipe'**
+  String get editDeleteRecipe;
+
+  /// No description provided for @editDeleteRecipeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recipe and everything in it?'**
+  String get editDeleteRecipeConfirm;
+
+  /// No description provided for @editRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get editRemove;
+
+  /// No description provided for @imageAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get imageAdd;
+
+  /// No description provided for @imageChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get imageChange;
+
+  /// No description provided for @imageRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get imageRemove;
+
+  /// No description provided for @imageCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get imageCamera;
+
+  /// No description provided for @imageGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get imageGallery;
+
+  /// No description provided for @imageNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos need a connection. Try again when you are online.'**
+  String get imageNeedsConnection;
+
+  /// No description provided for @imageSyncFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync this recipe first, then add a photo.'**
+  String get imageSyncFirst;
+
+  /// No description provided for @editDeleteMyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my rating'**
+  String get editDeleteMyRating;
+
   /// No description provided for @editMoveUp.
   ///
   /// In en, this message translates to:
@@ -761,7 +827,7 @@ abstract class AppLocalizations {
   /// No description provided for @commandLabel.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} other{Change}}'**
+  /// **'{type, select, createRecipe{New recipe} rename{Rename} setType{Type} setOrigin{Origin} setDifficulty{Difficulty} setMealsPerCook{Meals per cook} setSeasonality{Seasonality} setSuitableMealTypes{Suitable for} addIngredient{Add ingredient} updateIngredient{Change ingredient} addStep{Add step} updateStep{Change step} moveStep{Move step} rate{Rating} deleteRecipe{Delete recipe} removeIngredient{Remove ingredient} removeStep{Remove step} deleteRating{Remove my rating} other{Change}}'**
   String commandLabel(String type);
 
   /// No description provided for @voiceListening.

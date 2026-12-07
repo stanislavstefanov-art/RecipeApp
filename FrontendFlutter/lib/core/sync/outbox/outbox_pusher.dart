@@ -39,6 +39,13 @@ class OutboxPusher {
   /// The server forgets idempotency keys after 30 days; older unacknowledged commands are not re-sent blindly.
   static const staleAfter = Duration(days: 30);
 
+  static const _deletes = {
+    OutboxType.deleteRecipe,
+    OutboxType.removeIngredient,
+    OutboxType.removeStep,
+    OutboxType.deleteRating,
+  };
+
   final OutboxRepository _outbox;
   final OutboxSender _sender;
   final DateTime Function() _clock;
@@ -77,6 +84,12 @@ class OutboxPusher {
         sent++;
       } on ApiProblemException catch (e) {
         if (e.statusCode >= 500) rethrow;
+        if (e.statusCode == 404 && _deletes.contains(command.type)) {
+          // Already gone (someone else deleted it): the command did its job.
+          await _outbox.delete(command.id);
+          succeeded.add(command.recipeId);
+          continue;
+        }
         blocked.add(command.recipeId);
         if (e.statusCode == 409 && e.code == 'Recipe.Conflict') {
           await _outbox.park(

@@ -213,8 +213,12 @@ void main() {
       await tester.enterText(find.byKey(const Key('dialog-text')), 'Serve');
       await tester.tap(find.byKey(const Key('dialog-save')));
       await tester.pumpAndSettle();
+      // The rows have a delete button now and are taller, so the list is lazier: scroll to what is checked.
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(find.text('Serve'), 300, scrollable: scrollable);
       expect(find.text('Serve'), findsOneWidget);
 
+      await tester.scrollUntilVisible(find.byKey(const Key('step-r1-s1')), 300, scrollable: scrollable);
       await tester.tap(find.byKey(const Key('step-r1-s1')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('dialog-text')), 'Boil gently');
@@ -281,6 +285,60 @@ void main() {
       await tester.tap(find.byKey(const Key('sync-review')));
       await tester.pumpAndSettle();
       expect(find.text('conflicts page'), findsOneWidget);
+
+      await unmountAll(tester);
+    });
+  });
+
+  group('deleting', () {
+    testWidgets('deleting the recipe asks first, then returns to the list with the delete queued', (tester) async {
+      await openDetail(tester);
+
+      await tester.tap(find.byKey(const Key('delete-recipe')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(await h.outbox.all(), isEmpty);
+
+      await tester.tap(find.byKey(const Key('delete-recipe')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm-delete-recipe')));
+      await tester.pumpAndSettle();
+
+      expect((await h.outbox.all()).single.type, OutboxType.deleteRecipe);
+      expect(find.byKey(const Key('new-recipe-fab')), findsOneWidget, reason: 'back on the list');
+      expect(find.text('Soup'), findsNothing);
+      expect(h.scheduler.edits, 1);
+
+      await unmountAll(tester);
+    });
+
+    testWidgets('the ingredient and step trash buttons remove them and queue the removals', (tester) async {
+      await openDetail(tester);
+
+      await tester.tap(find.byKey(const Key('ingredient-remove-r1-i0')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('step-remove-r1-s0')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Salt'), findsNothing);
+      expect(find.text('Chop'), findsNothing);
+      expect(find.text('Boil'), findsOneWidget);
+      expect((await h.outbox.all()).map((c) => c.type), [OutboxType.removeIngredient, OutboxType.removeStep]);
+
+      await unmountAll(tester);
+    });
+
+    testWidgets('"Remove my rating" appears only while I have rated, and clears it', (tester) async {
+      await openDetail(tester);
+      final button = find.byKey(const Key('rating-remove'));
+      await tester.scrollUntilVisible(button, 300, scrollable: find.byType(Scrollable).first);
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('rating-remove')), findsNothing);
+      expect((await h.outbox.all()).single.type, OutboxType.deleteRating);
 
       await unmountAll(tester);
     });

@@ -35,6 +35,10 @@ String myValueText(AppLocalizations l10n, OutboxCommand c) {
       final comment = p['comment'] as String?;
       final stars = '★' * (p['stars'] as int);
       return comment == null || comment.isEmpty ? stars : '$stars $comment';
+    case OutboxType.deleteRecipe || OutboxType.removeIngredient || OutboxType.removeStep:
+      return p['name'] as String? ?? '';
+    case OutboxType.deleteRating:
+      return l10n.editDeleteMyRating;
   }
 }
 
@@ -73,7 +77,11 @@ String? serverValueText(AppLocalizations l10n, OutboxCommand c) {
           OutboxType.addIngredient ||
           OutboxType.addStep ||
           OutboxType.moveStep ||
-          OutboxType.rate:
+          OutboxType.rate ||
+          OutboxType.deleteRecipe ||
+          OutboxType.removeIngredient ||
+          OutboxType.removeStep ||
+          OutboxType.deleteRating:
       return null;
   }
 }

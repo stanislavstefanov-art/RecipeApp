@@ -9,6 +9,7 @@ import '../data/recipes_repository.dart';
 import '../providers/recipe_edit_providers.dart';
 import '../providers/recipes_providers.dart';
 import '../widgets/edit_dialogs.dart';
+import '../widgets/photo_actions.dart';
 import '../widgets/recipe_image.dart';
 
 class RecipeDetailScreen extends ConsumerWidget {
@@ -42,6 +43,31 @@ class RecipeDetailScreen extends ConsumerWidget {
                 final name = await askText(context,
                     title: l10n.editRename, label: l10n.newRecipeName, initial: loaded.recipe.name);
                 if (name != null) await _edit(ref, (e) => e.rename(recipeId, name));
+              },
+            ),
+          if (loaded != null)
+            IconButton(
+              key: const Key('delete-recipe'),
+              icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.editDeleteRecipe,
+              onPressed: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    content: Text(l10n.editDeleteRecipeConfirm),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.commonCancel)),
+                      FilledButton(
+                        key: const Key('confirm-delete-recipe'),
+                        onPressed: () => Navigator.pop(context, true),
+                        child: Text(l10n.editDeleteRecipe),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed != true) return;
+                await _edit(ref, (e) => e.deleteRecipe(recipeId));
+                if (context.mounted) context.go('/recipes');
               },
             ),
         ],
@@ -103,6 +129,9 @@ class _DetailBody extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        // Above the photo so they stay reachable however tall the photo is.
+        PhotoActions(recipeId: id, hasImage: r.imageUrl != null && r.imageUrl!.isNotEmpty),
+        const SizedBox(height: 8),
         if (r.imageUrl != null)
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
@@ -208,6 +237,12 @@ class _DetailBody extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             dense: true,
             title: Text('${i.name} — ${quantity.format(i.quantity)} ${i.unit}'.trimRight()),
+            trailing: IconButton(
+              key: Key('ingredient-remove-${i.id}'),
+              icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.editRemove,
+              onPressed: () => _edit(ref, (e) => e.removeIngredient(id, i.id)),
+            ),
             onTap: () async {
               final input = await askIngredient(
                 context,
@@ -254,6 +289,12 @@ class _DetailBody extends ConsumerWidget {
                 tooltip: l10n.editMoveDown,
                 onPressed: () => _edit(ref, (e) => e.moveStep(id, s.id, 'down')),
               ),
+              IconButton(
+                key: Key('step-remove-${s.id}'),
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l10n.editRemove,
+                onPressed: () => _edit(ref, (e) => e.removeStep(id, s.id)),
+              ),
             ]),
             onTap: () async {
               final text = await askText(
@@ -281,6 +322,15 @@ class _DetailBody extends ConsumerWidget {
               onPressed: () => _edit(ref, (e) => e.rate(id, stars: n)),
             ),
         ]),
+        if (r.myRatingStars != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const Key('rating-remove'),
+              onPressed: () => _edit(ref, (e) => e.deleteMyRating(id)),
+              child: Text(l10n.editDeleteMyRating),
+            ),
+          ),
         for (final rating in detail.ratings)
           ListTile(
             contentPadding: EdgeInsets.zero,
