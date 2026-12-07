@@ -5,7 +5,7 @@ using Recipes.Domain.Repositories;
 
 namespace Recipes.Infrastructure.Persistence;
 
-public sealed class ShoppingListRepository : IShoppingListRepository
+public sealed class ShoppingListRepository : IShoppingListRepository, IShoppingListSyncReader
 {
     private readonly RecipesDbContext _dbContext;
 
@@ -59,4 +59,57 @@ public sealed class ShoppingListRepository : IShoppingListRepository
     {
         return _dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<IReadOnlyList<ShoppingListSyncIndexEntry>> GetSyncIndexAsync(CancellationToken cancellationToken = default)
+    {
+        var rows = await _dbContext.ShoppingLists
+            .AsNoTracking()
+            .Select(l => new { l.Id, l.HouseholdId })
+            .ToListAsync(cancellationToken);
+        return rows.Select(l => new ShoppingListSyncIndexEntry(l.Id, l.HouseholdId)).ToList();
+    }
+
+    public async Task<IReadOnlyList<ShoppingList>> GetChangedWithItemsAsync(
+        DateTimeOffset? changedSince,
+        CancellationToken cancellationToken = default)
+    {
+        var query = WithItems();
+        if (changedSince is { } since)
+        {
+            query = query.Where(l => l.UpdatedAt > since);
+        }
+        return await query.ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ShoppingList>> GetByIdsWithItemsAsync(
+        IReadOnlyCollection<ShoppingListId> ids,
+        CancellationToken cancellationToken = default)
+    {
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+        var idList = ids.ToList();
+        return await WithItems().Where(l => idList.Contains(l.Id)).ToListAsync(cancellationToken);
+    }
+
+    public Task<bool> ItemIdUsedByOtherListAsync(
+        ShoppingListItemId id, ShoppingListId listId, CancellationToken cancellationToken = default)
+        => _dbContext.Set<ShoppingListItem>().AsNoTracking().AnyAsync(i => i.Id == id && i.ShoppingListId != listId, cancellationToken);
+
+    public async Task<ShoppingListSyncIndexEntry?> FindAsync(ShoppingListId id, CancellationToken cancellationToken = default)
+    {
+        var row = await _dbContext.ShoppingLists
+            .AsNoTracking()
+            .Where(l => l.Id == id)
+            .Select(l => new { l.Id, l.HouseholdId })
+            .SingleOrDefaultAsync(cancellationToken);
+        return row is null ? null : new ShoppingListSyncIndexEntry(row.Id, row.HouseholdId);
+    }
+
+    private IQueryable<ShoppingList> WithItems() => _dbContext.ShoppingLists
+        .AsNoTracking()
+        .AsSplitQuery()
+        .Include(l => l.Items)
+            .ThenInclude(i => i.RecipeSources);
 }

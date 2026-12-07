@@ -9,6 +9,7 @@ class PushResult {
     this.conflicts = 0,
     this.rejected = 0,
     this.drainedRecipeIds = const {},
+    this.drainedListIds = const {},
   });
 
   /// Commands the server accepted.
@@ -23,6 +24,9 @@ class PushResult {
   /// Recipes that had at least one command accepted and have nothing left in the queue. The pull must refresh
   /// these explicitly: the pull skipped them while they had queued edits.
   final Set<String> drainedRecipeIds;
+
+  /// The same for shopping lists (their own queue, see `ShoppingPusher`).
+  final Set<String> drainedListIds;
 
   int get parked => conflicts + rejected;
 }

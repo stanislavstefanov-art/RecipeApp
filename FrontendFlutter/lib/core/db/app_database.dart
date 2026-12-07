@@ -2,20 +2,31 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/recipes/data/recipe_tables.dart';
+import '../../features/shopping/data/shopping_tables.dart';
 import '../sync/outbox/outbox_table.dart';
 import 'sync_state_table.dart';
 
 part 'app_database.g.dart';
 
 /// One database file per signed-in user (`recipes_<userId>`), so accounts never mix.
-@DriftDatabase(tables: [Recipes, RecipeIngredients, RecipeSteps, RecipeRatings, SyncStates, OutboxCommands])
+@DriftDatabase(tables: [
+  Recipes,
+  RecipeIngredients,
+  RecipeSteps,
+  RecipeRatings,
+  SyncStates,
+  OutboxCommands,
+  ShoppingLists,
+  ShoppingItems,
+  ShoppingOutboxCommands,
+])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -24,6 +35,12 @@ class AppDatabase extends _$AppDatabase {
             // FL-2: the household a new recipe belongs to, and the offline edit queue.
             await m.addColumn(recipes, recipes.householdId);
             await m.createTable(outboxCommands);
+          }
+          if (from < 3) {
+            // FL-3: shopping lists and their own offline queue.
+            await m.createTable(shoppingLists);
+            await m.createTable(shoppingItems);
+            await m.createTable(shoppingOutboxCommands);
           }
         },
       );

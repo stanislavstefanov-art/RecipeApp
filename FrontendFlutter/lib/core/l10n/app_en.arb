@@ -260,5 +260,38 @@
   "cookVoiceCommand": "Voice command",
   "settingsCooking": "Cooking mode",
   "settingsCookingReadAloud": "Read each step aloud",
-  "settingsCookingReadAloudHint": "Off by default: cooking mode stays quiet unless you tap the speaker or say \"repeat\"."
+  "settingsCookingReadAloudHint": "Off by default: cooking mode stays quiet unless you tap the speaker or say \"repeat\".",
+  "shoppingTitle": "Shopping lists",
+  "shoppingNoLists": "No shopping lists yet",
+  "shoppingNoListsDesc": "Tap + to start one. It works offline and syncs later.",
+  "shoppingNewList": "New list",
+  "shoppingListName": "List name",
+  "shoppingItemsLeft": "{open} of {total} left",
+  "@shoppingItemsLeft": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingAddItem": "Add item",
+  "shoppingNoItems": "Nothing on this list yet.",
+  "shoppingRemoveItem": "Remove",
+  "shoppingDeleteList": "Delete list",
+  "shoppingDeleteConfirm": "Delete this list and everything on it?",
+  "shoppingNotFound": "This list is no longer available.",
+  "shoppingRejectedTitle": "Some shopping changes could not be saved",
+  "shoppingDismiss": "Dismiss",
+  "shoppingNeedsSync": "Sync once so the app knows your household, then try again.",
+  "shoppingCommandLabel": "{type, select, createList{New list} addItem{Add item} setPurchased{Bought / not bought} removeItem{Remove item} deleteList{Delete list} other{Change}}",
+  "@shoppingCommandLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  }
 }

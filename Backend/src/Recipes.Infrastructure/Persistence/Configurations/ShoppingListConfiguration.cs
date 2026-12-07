@@ -29,6 +29,11 @@ public sealed class ShoppingListConfiguration : IEntityTypeConfiguration<Shoppin
                 value => value.HasValue ? HouseholdId.From(value.Value) : null)
             .IsRequired(false);
 
+        builder.Property(x => x.UpdatedAt)
+            .IsRequired()
+            .HasDefaultValueSql("SYSDATETIMEOFFSET()");
+
+        builder.HasIndex(x => x.UpdatedAt);
         builder.HasIndex(x => x.HouseholdId);
 
         builder.HasMany(x => x.Items)

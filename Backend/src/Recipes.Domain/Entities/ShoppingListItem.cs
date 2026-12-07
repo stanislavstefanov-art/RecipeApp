@@ -29,8 +29,14 @@ public sealed class ShoppingListItem
         string unit,
         string? notes = null,
         ShoppingListItemSourceType sourceType = ShoppingListItemSourceType.Manual,
-        Guid? sourceReferenceId = null)
+        Guid? sourceReferenceId = null,
+        ShoppingListItemId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         if (string.IsNullOrWhiteSpace(productName))
         {
             throw new ArgumentException("Product name cannot be empty.", nameof(productName));
