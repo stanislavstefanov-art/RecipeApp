@@ -21,9 +21,9 @@ class MealPlanSyncResource implements SyncResource {
   @override
   Future<PullBatch> fetchByIds(List<String> ids) async => _toBatch(await _api.fetch(ids: ids));
 
-  /// Plans are created on the server, so every local plan is known to it.
+  /// A plan created on the phone and not yet sent is not "deleted on the server", so it is left out.
   @override
-  Future<Set<String>> localIds() => _repository.allIds();
+  Future<Set<String>> localIds() async => (await _repository.allIds()).difference(await _outbox.planIdsCreatedOffline());
 
   @override
   Future<void> commit({required List<PullBatch> batches, required Set<String> removeIds}) async {

@@ -8,7 +8,7 @@ import '../../../core/api/api_exceptions.dart';
 import '../../../core/db/app_database.dart';
 
 /// Names are stored in the database; do not rename them.
-enum MealPlanCommandType { removeEntry, swapEntries, deletePlan, addEntry }
+enum MealPlanCommandType { removeEntry, swapEntries, deletePlan, addEntry, createPlan }
 
 enum MealPlanCommandStatus { pending, rejected }
 
@@ -100,6 +100,11 @@ class MealPlanOutbox {
     return {for (final row in await query.get()) row.read(_t.planId)!};
   }
 
+  Future<Set<String>> planIdsCreatedOffline() async => {
+        for (final c in await all())
+          if (c.type == MealPlanCommandType.createPlan) c.planId,
+      };
+
   Future<DateTime?> oldestPendingCreatedAt() async {
     final oldest = await (_db.select(_t)
           ..where((c) => c.status.equals(MealPlanCommandStatus.pending.name))
@@ -125,6 +130,12 @@ class HttpMealPlanSender implements MealPlanSender {
   Future<void> send(MealPlanCommand c) async {
     final plan = '/api/meal-plans/${c.planId}';
     switch (c.type) {
+      case MealPlanCommandType.createPlan:
+        await _client.postJson('/api/meal-plans', {
+          'id': c.planId,
+          'name': c.payload['name'],
+          'householdId': c.payload['householdId'],
+        }, headers: {'Idempotency-Key': c.idempotencyKey});
       case MealPlanCommandType.removeEntry:
         await _client.deleteJson('$plan/entries/${c.payload['entryId']}');
       case MealPlanCommandType.swapEntries:

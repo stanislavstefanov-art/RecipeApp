@@ -106,7 +106,7 @@
   "enumsExpenseCategory": "{value, select, v1{Храна} v2{Транспорт} v3{Жилище} v4{Сметки} v5{Развлечения} v6{Здраве} v7{Друго} other{Друго}}",
   "plansTitle": "Менюта",
   "plansEmpty": "Още няма менюта",
-  "plansEmptyDesc": "Менютата, които правите в уеб приложението, се показват тук и могат да се гледат без връзка.",
+  "plansEmptyDesc": "Натиснете +, за да направите меню, или го направете в уеб приложението: всички се показват тук и могат да се гледат без връзка.",
   "plansMeals": "{count, plural, =1{1 хранене} other{{count} хранения}}",
   "planNoMeals": "Още няма планирани хранения.",
   "planToday": "Днес",
@@ -136,7 +136,7 @@
   "planDeleteConfirm": "Да изтрия ли това меню?",
   "planNotFound": "Това меню вече не е налично.",
   "plansRejectedTitle": "Някои промени в менюто не можаха да бъдат запазени",
-  "planCommandLabel": "{type, select, removeEntry{Махане на хранене} swapEntries{Размяна на хранения} deletePlan{Изтриване на меню} addEntry{Добавяне на хранене} other{Промяна}}",
+  "planCommandLabel": "{type, select, removeEntry{Махане на хранене} swapEntries{Размяна на хранения} deletePlan{Изтриване на меню} addEntry{Добавяне на хранене} createPlan{Създаване на план} other{Промяна}}",
   "cookedTitle": "Сготвих това",
   "cookedServings": "Порции",
   "cookedNotes": "Бележки (по желание)",
@@ -291,5 +291,9 @@
   "shoppingFillRecipe": "Рецепта",
   "shoppingFillPlan": "Седмичен план",
   "shoppingFillGo": "Добави",
-  "shoppingFillDone": "Добавено към списъка."
+  "shoppingFillDone": "Добавено към списъка.",
+  "planNew": "Нов план",
+  "planNewName": "Име на плана",
+  "planNewCreate": "Създай",
+  "planNeedsHousehold": "Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак."
 }

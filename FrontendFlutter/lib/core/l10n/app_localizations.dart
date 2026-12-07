@@ -737,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @plansEmptyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Plans you make in the web app show up here and can be viewed offline.'**
+  /// **'Tap + to make a plan, or make one in the web app: they all show up here and can be viewed offline.'**
   String get plansEmptyDesc;
 
   /// No description provided for @plansMeals.
@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// No description provided for @planCommandLabel.
   ///
   /// In en, this message translates to:
-  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} other{Change}}'**
+  /// **'{type, select, removeEntry{Remove meal} swapEntries{Swap meals} deletePlan{Delete plan} addEntry{Add meal} createPlan{Create plan} other{Change}}'**
   String planCommandLabel(String type);
 
   /// No description provided for @cookedTitle.
@@ -1723,6 +1723,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added to the list.'**
   String get shoppingFillDone;
+
+  /// No description provided for @planNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New plan'**
+  String get planNew;
+
+  /// No description provided for @planNewName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get planNewName;
+
+  /// No description provided for @planNewCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get planNewCreate;
+
+  /// No description provided for @planNeedsHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get planNeedsHousehold;
 }
 
 class _AppLocalizationsDelegate
