@@ -1,5 +1,5 @@
 class AppSettings {
-  const AppSettings({this.languageCode = 'bg', this.pullIntervalHours = 6});
+  const AppSettings({this.languageCode = 'bg', this.pullIntervalHours = 6, this.cookingReadAloud = false});
 
   static const minPullIntervalHours = 1;
   static const maxPullIntervalHours = 24;
@@ -7,8 +7,12 @@ class AppSettings {
   final String languageCode;
   final int pullIntervalHours;
 
-  AppSettings copyWith({String? languageCode, int? pullIntervalHours}) => AppSettings(
+  /// Cooking mode speaks each step when it is shown. Off by default: the app is quiet unless asked (V0.4).
+  final bool cookingReadAloud;
+
+  AppSettings copyWith({String? languageCode, int? pullIntervalHours, bool? cookingReadAloud}) => AppSettings(
         languageCode: languageCode ?? this.languageCode,
         pullIntervalHours: pullIntervalHours ?? this.pullIntervalHours,
+        cookingReadAloud: cookingReadAloud ?? this.cookingReadAloud,
       );
 }

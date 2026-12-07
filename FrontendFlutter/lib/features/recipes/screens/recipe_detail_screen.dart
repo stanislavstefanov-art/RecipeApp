@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -25,6 +26,13 @@ class RecipeDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(loaded?.recipe.name ?? l10n.recipesTitle),
         actions: [
+          if (loaded != null && loaded.steps.isNotEmpty)
+            IconButton(
+              key: const Key('cook-recipe'),
+              icon: const Icon(Icons.restaurant_menu),
+              tooltip: l10n.cookStart,
+              onPressed: () => context.push('/recipes/$recipeId/cook'),
+            ),
           if (loaded != null)
             IconButton(
               key: const Key('rename-recipe'),

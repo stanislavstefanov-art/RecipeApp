@@ -12,6 +12,7 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(Setti
 class SettingsController extends Notifier<AppSettings> {
   static const _languageKey = 'settings.language';
   static const _intervalKey = 'settings.pullIntervalHours';
+  static const _readAloudKey = 'settings.cookingReadAloud';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -24,7 +25,13 @@ class SettingsController extends Notifier<AppSettings> {
     return AppSettings(
       languageCode: language == 'en' ? 'en' : 'bg',
       pullIntervalHours: validHours ? hours : 6,
+      cookingReadAloud: _prefs.getBool(_readAloudKey) ?? false,
     );
+  }
+
+  Future<void> setCookingReadAloud(bool on) async {
+    await _prefs.setBool(_readAloudKey, on);
+    state = state.copyWith(cookingReadAloud: on);
   }
 
   Future<void> setLanguage(String code) async {

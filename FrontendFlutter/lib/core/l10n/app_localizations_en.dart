@@ -474,4 +474,58 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get voiceListening => 'Listening…';
+
+  @override
+  String get voiceUnavailable => 'Voice input isn\'t available right now.';
+
+  @override
+  String get voiceReadFailed => 'Could not read this aloud.';
+
+  @override
+  String get voiceNotUnderstood => 'Sorry, I didn\'t understand that command';
+
+  @override
+  String get voiceDictate => 'Dictate';
+
+  @override
+  String get cookStart => 'Cook';
+
+  @override
+  String cookStepOf(int n, int total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get cookBack => 'Back';
+
+  @override
+  String get cookNext => 'Next';
+
+  @override
+  String get cookFinish => 'Finish';
+
+  @override
+  String get cookNoSteps => 'This recipe has no steps yet.';
+
+  @override
+  String get cookReadAloud => 'Read this step aloud';
+
+  @override
+  String get cookStopReading => 'Stop reading';
+
+  @override
+  String get cookVoiceCommand => 'Voice command';
+
+  @override
+  String get settingsCooking => 'Cooking mode';
+
+  @override
+  String get settingsCookingReadAloud => 'Read each step aloud';
+
+  @override
+  String get settingsCookingReadAloudHint =>
+      'Off by default: cooking mode stays quiet unless you tap the speaker or say \"repeat\".';
 }

@@ -110,5 +110,22 @@
   "conflictKindConflict": "Някой друг също е променил това",
   "conflictKindRejected": "Сървърът не прие това",
   "conflictKindStale": "Непотвърдено повече от 30 дни",
-  "commandLabel": "{type, select, createRecipe{Нова рецепта} rename{Преименуване} setType{Вид} setOrigin{Произход} setDifficulty{Трудност} setMealsPerCook{Хранения от едно готвене} setSeasonality{Сезонност} setSuitableMealTypes{Подходяща за} addIngredient{Добавяне на съставка} updateIngredient{Промяна на съставка} addStep{Добавяне на стъпка} updateStep{Промяна на стъпка} moveStep{Преместване на стъпка} rate{Оценка} other{Промяна}}"
+  "commandLabel": "{type, select, createRecipe{Нова рецепта} rename{Преименуване} setType{Вид} setOrigin{Произход} setDifficulty{Трудност} setMealsPerCook{Хранения от едно готвене} setSeasonality{Сезонност} setSuitableMealTypes{Подходяща за} addIngredient{Добавяне на съставка} updateIngredient{Промяна на съставка} addStep{Добавяне на стъпка} updateStep{Промяна на стъпка} moveStep{Преместване на стъпка} rate{Оценка} other{Промяна}}",
+  "voiceListening": "Слушам…",
+  "voiceUnavailable": "Гласовото въвеждане не е налично в момента.",
+  "voiceReadFailed": "Не успях да прочета това на глас.",
+  "voiceNotUnderstood": "Съжалявам, не разбрах тази команда",
+  "voiceDictate": "Диктувай",
+  "cookStart": "Готви",
+  "cookStepOf": "Стъпка {n} от {total}",
+  "cookBack": "Назад",
+  "cookNext": "Напред",
+  "cookFinish": "Готово",
+  "cookNoSteps": "Тази рецепта още няма стъпки.",
+  "cookReadAloud": "Прочети стъпката на глас",
+  "cookStopReading": "Спри четенето",
+  "cookVoiceCommand": "Гласова команда",
+  "settingsCooking": "Режим на готвене",
+  "settingsCookingReadAloud": "Чети всяка стъпка на глас",
+  "settingsCookingReadAloudHint": "По подразбиране е изключено: режимът на готвене мълчи, освен ако не докоснете високоговорителя или не кажете „повтори“."
 }
