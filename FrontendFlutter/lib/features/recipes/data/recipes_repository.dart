@@ -28,7 +28,7 @@ class RecipesRepository {
 
   /// Fires on the first read and whenever any recipe table changes. Watching only `recipes` would miss edits that
   /// touch just a child table (adding an ingredient or step, rating), so the screens would not refresh.
-  Stream<void> _anyRecipeDataChange() => _db.customSelect('SELECT 1', readsFrom: {
+  Stream<void> _anyRecipeDataChange() => _db.customSelect("SELECT 'recipes'", readsFrom: {
         _db.recipes,
         _db.recipeIngredients,
         _db.recipeSteps,

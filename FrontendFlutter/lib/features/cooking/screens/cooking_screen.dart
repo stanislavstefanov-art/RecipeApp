@@ -11,6 +11,7 @@ import '../../../core/voice/step_speech.dart';
 import '../../../core/voice/voice_language.dart';
 import '../../../core/voice/voice_ports.dart';
 import '../../../core/voice/voice_providers.dart';
+import '../../cooking_log/widgets/cooking_history.dart';
 import '../../recipes/data/recipes_repository.dart';
 import '../../recipes/providers/recipes_providers.dart';
 
@@ -91,6 +92,24 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
     if (!mounted) return;
     setState(() => _index = index.clamp(0, steps.length - 1));
     if (ref.read(settingsProvider).cookingReadAloud) await _speakCurrent(steps);
+  }
+
+  /// The last step is done: offer to log it in the cooking history, then leave cooking mode either way.
+  Future<void> _finish(RecipeDetail detail) async {
+    await _output.stop();
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final loggedLine = AppLocalizations.of(context).cookedLogged;
+    final logged = await logCooked(
+      context,
+      ref,
+      recipeId: detail.recipe.id,
+      recipeName: detail.recipe.name,
+      servings: detail.recipe.mealsPerCook * 2,
+    );
+    if (logged) messenger.showSnackBar(SnackBar(content: Text(loggedLine)));
+    navigator.maybePop();
   }
 
   Future<void> _toggleSpeaking(List<StepRow> steps) async {
@@ -265,7 +284,7 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
                     Expanded(
                       child: FilledButton(
                         key: Key(last ? 'cook-finish' : 'cook-next'),
-                        onPressed: last ? () => Navigator.of(context).maybePop() : () => _goTo(i + 1, steps),
+                        onPressed: last ? () => _finish(d) : () => _goTo(i + 1, steps),
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Text(last ? l10n.cookFinish : l10n.cookNext),

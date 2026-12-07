@@ -27,6 +27,16 @@ class ApiClient {
   Future<Object?> getJson(String path, {Map<String, Object?>? query}) =>
       _send(() => _dio.get<Object?>(path, queryParameters: query));
 
+  /// The response body exactly as sent (no JSON parsing), for files that are handed on untouched.
+  Future<String> getRaw(String path, {Map<String, Object?>? query}) async {
+    final body = await _send(() => _dio.get<String>(
+          path,
+          queryParameters: query,
+          options: Options(responseType: ResponseType.plain),
+        ));
+    return body as String? ?? '';
+  }
+
   Future<Object?> postJson(String path, Object body, {Map<String, String>? headers}) =>
       _send(() => _dio.post<Object?>(path, data: body, options: Options(headers: headers)));
 

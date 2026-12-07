@@ -650,6 +650,102 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get editRemove;
 
+  /// No description provided for @cookedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I cooked this'**
+  String get cookedTitle;
+
+  /// No description provided for @cookedServings.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings'**
+  String get cookedServings;
+
+  /// No description provided for @cookedNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get cookedNotes;
+
+  /// No description provided for @cookedLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it'**
+  String get cookedLog;
+
+  /// No description provided for @cookedNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get cookedNotNow;
+
+  /// No description provided for @cookedLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your cooking history'**
+  String get cookedLogged;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking history'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Not cooked yet.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyServings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String historyServings(int count);
+
+  /// No description provided for @historyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get historyWaiting;
+
+  /// No description provided for @historyRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be saved'**
+  String get historyRefused;
+
+  /// No description provided for @settingsData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get settingsData;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to LifeStyleBuddy'**
+  String get exportTitle;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cooking history as a file to import into LifeStyleBuddy. Importing the same file twice counts it twice.'**
+  String get exportHint;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to export yet.'**
+  String get exportEmpty;
+
+  /// No description provided for @exportNeedsConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'The export needs a connection. Try again when you are online.'**
+  String get exportNeedsConnection;
+
   /// No description provided for @imageAdd.
   ///
   /// In en, this message translates to:

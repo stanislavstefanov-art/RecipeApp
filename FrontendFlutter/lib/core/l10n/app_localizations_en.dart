@@ -382,6 +382,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editRemove => 'Remove';
 
   @override
+  String get cookedTitle => 'I cooked this';
+
+  @override
+  String get cookedServings => 'Servings';
+
+  @override
+  String get cookedNotes => 'Notes (optional)';
+
+  @override
+  String get cookedLog => 'Log it';
+
+  @override
+  String get cookedNotNow => 'Not now';
+
+  @override
+  String get cookedLogged => 'Added to your cooking history';
+
+  @override
+  String get historyTitle => 'Cooking history';
+
+  @override
+  String get historyEmpty => 'Not cooked yet.';
+
+  @override
+  String historyServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyWaiting => 'Waiting to sync';
+
+  @override
+  String get historyRefused => 'Could not be saved';
+
+  @override
+  String get settingsData => 'Your data';
+
+  @override
+  String get exportTitle => 'Export to LifeStyleBuddy';
+
+  @override
+  String get exportHint =>
+      'Your cooking history as a file to import into LifeStyleBuddy. Importing the same file twice counts it twice.';
+
+  @override
+  String get exportEmpty => 'Nothing to export yet.';
+
+  @override
+  String get exportNeedsConnection =>
+      'The export needs a connection. Try again when you are online.';
+
+  @override
   String get imageAdd => 'Add photo';
 
   @override

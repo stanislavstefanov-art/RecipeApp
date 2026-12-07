@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/l10n/error_messages.dart';
+import '../../cooking_log/providers/cooking_log_providers.dart';
 import '../../../core/settings/settings_providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
@@ -11,6 +14,23 @@ class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   static const _intervals = [1, 3, 6, 12, 24];
+
+  /// Online only: the server builds the file, the phone hands it to the share sheet.
+  Future<void> _export(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final export = ref.read(lifeStyleBuddyExportProvider);
+    try {
+      final count = await export.run();
+      if (count == 0) messenger.showSnackBar(SnackBar(content: Text(l10n.exportEmpty)));
+    } on NetworkException {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportNeedsConnection)));
+    } on ServerUnavailableException {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportNeedsConnection)));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, e))));
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,6 +82,15 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l10n.settingsCookingReadAloudHint),
             value: settings.cookingReadAloud,
             onChanged: controller.setCookingReadAloud,
+          ),
+          const Divider(),
+          ListTile(title: Text(l10n.settingsData)),
+          ListTile(
+            key: const Key('export-lifestylebuddy'),
+            leading: const Icon(Icons.ios_share),
+            title: Text(l10n.exportTitle),
+            subtitle: Text(l10n.exportHint),
+            onTap: () => _export(context, ref),
           ),
           const Divider(),
           ListTile(
