@@ -424,6 +424,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planDelete => 'Delete plan';
 
   @override
+  String get planAddMeal => 'Add a meal';
+
+  @override
+  String get planMealRecipe => 'Recipe';
+
+  @override
+  String get planMealType => 'Meal';
+
+  @override
+  String get planMealWho => 'Who eats it';
+
+  @override
+  String get planNoPeople =>
+      'No people are known for this household yet. Sync once, or add them in the web app.';
+
+  @override
+  String get planMealTaken => 'Someone already has a meal at that time.';
+
+  @override
+  String get peopleTitle => 'People and households';
+
+  @override
+  String get peopleEmpty => 'No households yet';
+
+  @override
+  String get peopleEmptyDesc =>
+      'Households and the people in them come from the web app. Pull down to sync.';
+
+  @override
+  String get peopleNoOne => 'Nobody in this household yet.';
+
+  @override
+  String get peopleDiet => 'Diet';
+
+  @override
+  String get peopleHealth => 'Health';
+
+  @override
+  String get peopleBorn => 'Born';
+
+  @override
+  String get peopleNotes => 'Notes';
+
+  @override
+  String get peopleNoDetails => 'No details.';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String enumsDietaryPreference(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Vegetarian',
+      'v2': 'Pescatarian',
+      'v3': 'Vegan',
+      'v4': 'High protein',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String enumsHealthConcern(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Diabetes',
+      'v2': 'High blood pressure',
+      'v3': 'Gluten intolerance',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get planDeleteConfirm => 'Delete this meal plan?';
 
   @override
@@ -438,6 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'removeEntry': 'Remove meal',
       'swapEntries': 'Swap meals',
       'deletePlan': 'Delete plan',
+      'addEntry': 'Add meal',
       'other': 'Change',
     });
     return '$_temp0';

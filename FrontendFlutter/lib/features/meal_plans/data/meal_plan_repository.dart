@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../api/meal_plan_dto.dart';
@@ -77,6 +78,48 @@ class MealPlanRepository {
         await _outbox.enqueue(type: MealPlanCommandType.removeEntry, planId: planId, payload: {'entryId': entryId});
       });
 
+  /// Plans a meal for the chosen people. Returns false (and changes nothing) when one of them already has a meal in
+  /// that slot, which the server would refuse too.
+  Future<bool> addEntry({
+    required String planId,
+    required String recipeId,
+    required String recipeName,
+    required String plannedDate,
+    required int mealType,
+    required List<String> personIds,
+    required List<String> personNames,
+  }) =>
+      _db.transaction(() async {
+        final taken = await (_db.select(_db.mealPlanEntries)
+              ..where((e) => e.planId.equals(planId) & e.plannedDate.equals(plannedDate) & e.mealType.equals(mealType)))
+            .get();
+        for (final e in taken) {
+          if (e.personIds.split(',').where((id) => id.isNotEmpty).toSet().intersection(personIds.toSet()).isNotEmpty) {
+            return false;
+          }
+        }
+        final id = const Uuid().v4();
+        await _db.into(_db.mealPlanEntries).insert(MealPlanEntriesCompanion.insert(
+              id: id,
+              planId: planId,
+              recipeId: recipeId,
+              recipeName: recipeName,
+              plannedDate: plannedDate,
+              mealType: mealType,
+              scope: 1,
+              people: Value(personNames.join(', ')),
+              personIds: Value(personIds.join(',')),
+            ));
+        await _outbox.enqueue(type: MealPlanCommandType.addEntry, planId: planId, payload: {
+          'entryId': id,
+          'recipeId': recipeId,
+          'plannedDate': plannedDate,
+          'mealType': mealType,
+          'personIds': personIds,
+        });
+        return true;
+      });
+
   /// The two meals exchange their slots (date and meal type), as on the server.
   Future<void> swapEntries(String planId, String entryAId, String entryBId) => _db.transaction(() async {
         if (entryAId == entryBId) return;
@@ -132,6 +175,7 @@ class MealPlanRepository {
                   mealType: e.mealType,
                   scope: e.scope,
                   people: Value(e.people.join(', ')),
+                  personIds: Value(e.personIds.join(',')),
                 ));
           }
         }

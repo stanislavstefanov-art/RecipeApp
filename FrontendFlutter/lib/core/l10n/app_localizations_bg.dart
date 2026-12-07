@@ -424,6 +424,79 @@ class AppLocalizationsBg extends AppLocalizations {
   String get planDelete => 'Изтрий менюто';
 
   @override
+  String get planAddMeal => 'Добави хранене';
+
+  @override
+  String get planMealRecipe => 'Рецепта';
+
+  @override
+  String get planMealType => 'Хранене';
+
+  @override
+  String get planMealWho => 'Кой го яде';
+
+  @override
+  String get planNoPeople =>
+      'Още не са известни хора за това домакинство. Синхронизирайте веднъж или ги добавете в уеб приложението.';
+
+  @override
+  String get planMealTaken => 'Някой вече има хранене в това време.';
+
+  @override
+  String get peopleTitle => 'Хора и домакинства';
+
+  @override
+  String get peopleEmpty => 'Още няма домакинства';
+
+  @override
+  String get peopleEmptyDesc =>
+      'Домакинствата и хората в тях идват от уеб приложението. Дръпнете надолу, за да синхронизирате.';
+
+  @override
+  String get peopleNoOne => 'Още няма никой в това домакинство.';
+
+  @override
+  String get peopleDiet => 'Хранене';
+
+  @override
+  String get peopleHealth => 'Здраве';
+
+  @override
+  String get peopleBorn => 'Роден(а)';
+
+  @override
+  String get peopleNotes => 'Бележки';
+
+  @override
+  String get peopleNoDetails => 'Няма подробности.';
+
+  @override
+  String get commonClose => 'Затвори';
+
+  @override
+  String enumsDietaryPreference(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Вегетарианско',
+      'v2': 'Песко-вегетарианско',
+      'v3': 'Веган',
+      'v4': 'Високо съдържание на протеин',
+      'other': 'Друго',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String enumsHealthConcern(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'v1': 'Диабет',
+      'v2': 'Високо кръвно',
+      'v3': 'Непоносимост към глутен',
+      'other': 'Друго',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get planDeleteConfirm => 'Да изтрия ли това меню?';
 
   @override
@@ -439,6 +512,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'removeEntry': 'Махане на хранене',
       'swapEntries': 'Размяна на хранения',
       'deletePlan': 'Изтриване на меню',
+      'addEntry': 'Добавяне на хранене',
       'other': 'Промяна',
     });
     return '$_temp0';

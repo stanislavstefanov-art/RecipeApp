@@ -5704,6 +5704,18 @@ class $MealPlanEntriesTable extends MealPlanEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _personIdsMeta = const VerificationMeta(
+    'personIds',
+  );
+  @override
+  late final GeneratedColumn<String> personIds = GeneratedColumn<String>(
+    'person_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5715,6 +5727,7 @@ class $MealPlanEntriesTable extends MealPlanEntries
     mealType,
     scope,
     people,
+    personIds,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5799,6 +5812,12 @@ class $MealPlanEntriesTable extends MealPlanEntries
         people.isAcceptableOrUnknown(data['people']!, _peopleMeta),
       );
     }
+    if (data.containsKey('person_ids')) {
+      context.handle(
+        _personIdsMeta,
+        personIds.isAcceptableOrUnknown(data['person_ids']!, _personIdsMeta),
+      );
+    }
     return context;
   }
 
@@ -5844,6 +5863,10 @@ class $MealPlanEntriesTable extends MealPlanEntries
         DriftSqlType.string,
         data['${effectivePrefix}people'],
       )!,
+      personIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}person_ids'],
+      )!,
     );
   }
 
@@ -5864,6 +5887,9 @@ class MealPlanEntryRow extends DataClass
   final int mealType;
   final int scope;
   final String people;
+
+  /// The assigned persons' ids, comma separated (to tell who already has a meal in a slot).
+  final String personIds;
   const MealPlanEntryRow({
     required this.id,
     required this.planId,
@@ -5874,6 +5900,7 @@ class MealPlanEntryRow extends DataClass
     required this.mealType,
     required this.scope,
     required this.people,
+    required this.personIds,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5889,6 +5916,7 @@ class MealPlanEntryRow extends DataClass
     map['meal_type'] = Variable<int>(mealType);
     map['scope'] = Variable<int>(scope);
     map['people'] = Variable<String>(people);
+    map['person_ids'] = Variable<String>(personIds);
     return map;
   }
 
@@ -5905,6 +5933,7 @@ class MealPlanEntryRow extends DataClass
       mealType: Value(mealType),
       scope: Value(scope),
       people: Value(people),
+      personIds: Value(personIds),
     );
   }
 
@@ -5923,6 +5952,7 @@ class MealPlanEntryRow extends DataClass
       mealType: serializer.fromJson<int>(json['mealType']),
       scope: serializer.fromJson<int>(json['scope']),
       people: serializer.fromJson<String>(json['people']),
+      personIds: serializer.fromJson<String>(json['personIds']),
     );
   }
   @override
@@ -5938,6 +5968,7 @@ class MealPlanEntryRow extends DataClass
       'mealType': serializer.toJson<int>(mealType),
       'scope': serializer.toJson<int>(scope),
       'people': serializer.toJson<String>(people),
+      'personIds': serializer.toJson<String>(personIds),
     };
   }
 
@@ -5951,6 +5982,7 @@ class MealPlanEntryRow extends DataClass
     int? mealType,
     int? scope,
     String? people,
+    String? personIds,
   }) => MealPlanEntryRow(
     id: id ?? this.id,
     planId: planId ?? this.planId,
@@ -5963,6 +5995,7 @@ class MealPlanEntryRow extends DataClass
     mealType: mealType ?? this.mealType,
     scope: scope ?? this.scope,
     people: people ?? this.people,
+    personIds: personIds ?? this.personIds,
   );
   MealPlanEntryRow copyWithCompanion(MealPlanEntriesCompanion data) {
     return MealPlanEntryRow(
@@ -5981,6 +6014,7 @@ class MealPlanEntryRow extends DataClass
       mealType: data.mealType.present ? data.mealType.value : this.mealType,
       scope: data.scope.present ? data.scope.value : this.scope,
       people: data.people.present ? data.people.value : this.people,
+      personIds: data.personIds.present ? data.personIds.value : this.personIds,
     );
   }
 
@@ -5995,7 +6029,8 @@ class MealPlanEntryRow extends DataClass
           ..write('plannedDate: $plannedDate, ')
           ..write('mealType: $mealType, ')
           ..write('scope: $scope, ')
-          ..write('people: $people')
+          ..write('people: $people, ')
+          ..write('personIds: $personIds')
           ..write(')'))
         .toString();
   }
@@ -6011,6 +6046,7 @@ class MealPlanEntryRow extends DataClass
     mealType,
     scope,
     people,
+    personIds,
   );
   @override
   bool operator ==(Object other) =>
@@ -6024,7 +6060,8 @@ class MealPlanEntryRow extends DataClass
           other.plannedDate == this.plannedDate &&
           other.mealType == this.mealType &&
           other.scope == this.scope &&
-          other.people == this.people);
+          other.people == this.people &&
+          other.personIds == this.personIds);
 }
 
 class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
@@ -6037,6 +6074,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
   final Value<int> mealType;
   final Value<int> scope;
   final Value<String> people;
+  final Value<String> personIds;
   final Value<int> rowid;
   const MealPlanEntriesCompanion({
     this.id = const Value.absent(),
@@ -6048,6 +6086,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     this.mealType = const Value.absent(),
     this.scope = const Value.absent(),
     this.people = const Value.absent(),
+    this.personIds = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MealPlanEntriesCompanion.insert({
@@ -6060,6 +6099,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     required int mealType,
     required int scope,
     this.people = const Value.absent(),
+    this.personIds = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        planId = Value(planId),
@@ -6078,6 +6118,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     Expression<int>? mealType,
     Expression<int>? scope,
     Expression<String>? people,
+    Expression<String>? personIds,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6090,6 +6131,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
       if (mealType != null) 'meal_type': mealType,
       if (scope != null) 'scope': scope,
       if (people != null) 'people': people,
+      if (personIds != null) 'person_ids': personIds,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6104,6 +6146,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     Value<int>? mealType,
     Value<int>? scope,
     Value<String>? people,
+    Value<String>? personIds,
     Value<int>? rowid,
   }) {
     return MealPlanEntriesCompanion(
@@ -6116,6 +6159,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
       mealType: mealType ?? this.mealType,
       scope: scope ?? this.scope,
       people: people ?? this.people,
+      personIds: personIds ?? this.personIds,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6150,6 +6194,9 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
     if (people.present) {
       map['people'] = Variable<String>(people.value);
     }
+    if (personIds.present) {
+      map['person_ids'] = Variable<String>(personIds.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6168,6 +6215,7 @@ class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
           ..write('mealType: $mealType, ')
           ..write('scope: $scope, ')
           ..write('people: $people, ')
+          ..write('personIds: $personIds, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6685,6 +6733,1114 @@ class MealPlanOutboxCommandsCompanion
   }
 }
 
+class $RefHouseholdsTable extends RefHouseholds
+    with TableInfo<$RefHouseholdsTable, HouseholdRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RefHouseholdsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ref_households';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HouseholdRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HouseholdRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HouseholdRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+    );
+  }
+
+  @override
+  $RefHouseholdsTable createAlias(String alias) {
+    return $RefHouseholdsTable(attachedDatabase, alias);
+  }
+}
+
+class HouseholdRow extends DataClass implements Insertable<HouseholdRow> {
+  final String id;
+  final String name;
+  const HouseholdRow({required this.id, required this.name});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  RefHouseholdsCompanion toCompanion(bool nullToAbsent) {
+    return RefHouseholdsCompanion(id: Value(id), name: Value(name));
+  }
+
+  factory HouseholdRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HouseholdRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  HouseholdRow copyWith({String? id, String? name}) =>
+      HouseholdRow(id: id ?? this.id, name: name ?? this.name);
+  HouseholdRow copyWithCompanion(RefHouseholdsCompanion data) {
+    return HouseholdRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HouseholdRow(')
+          ..write('id: $id, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HouseholdRow && other.id == this.id && other.name == this.name);
+}
+
+class RefHouseholdsCompanion extends UpdateCompanion<HouseholdRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> rowid;
+  const RefHouseholdsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RefHouseholdsCompanion.insert({
+    required String id,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<HouseholdRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RefHouseholdsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return RefHouseholdsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RefHouseholdsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RefPersonsTable extends RefPersons
+    with TableInfo<$RefPersonsTable, PersonRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RefPersonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dietaryPreferencesMeta =
+      const VerificationMeta('dietaryPreferences');
+  @override
+  late final GeneratedColumn<String> dietaryPreferences =
+      GeneratedColumn<String>(
+        'dietary_preferences',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _healthConcernsMeta = const VerificationMeta(
+    'healthConcerns',
+  );
+  @override
+  late final GeneratedColumn<String> healthConcerns = GeneratedColumn<String>(
+    'health_concerns',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dateOfBirthMeta = const VerificationMeta(
+    'dateOfBirth',
+  );
+  @override
+  late final GeneratedColumn<String> dateOfBirth = GeneratedColumn<String>(
+    'date_of_birth',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _genderMeta = const VerificationMeta('gender');
+  @override
+  late final GeneratedColumn<int> gender = GeneratedColumn<int>(
+    'gender',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    dietaryPreferences,
+    healthConcerns,
+    notes,
+    dateOfBirth,
+    gender,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ref_persons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PersonRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('dietary_preferences')) {
+      context.handle(
+        _dietaryPreferencesMeta,
+        dietaryPreferences.isAcceptableOrUnknown(
+          data['dietary_preferences']!,
+          _dietaryPreferencesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('health_concerns')) {
+      context.handle(
+        _healthConcernsMeta,
+        healthConcerns.isAcceptableOrUnknown(
+          data['health_concerns']!,
+          _healthConcernsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('date_of_birth')) {
+      context.handle(
+        _dateOfBirthMeta,
+        dateOfBirth.isAcceptableOrUnknown(
+          data['date_of_birth']!,
+          _dateOfBirthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('gender')) {
+      context.handle(
+        _genderMeta,
+        gender.isAcceptableOrUnknown(data['gender']!, _genderMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PersonRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PersonRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      dietaryPreferences: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dietary_preferences'],
+      )!,
+      healthConcerns: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}health_concerns'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      dateOfBirth: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_of_birth'],
+      ),
+      gender: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gender'],
+      ),
+    );
+  }
+
+  @override
+  $RefPersonsTable createAlias(String alias) {
+    return $RefPersonsTable(attachedDatabase, alias);
+  }
+}
+
+class PersonRow extends DataClass implements Insertable<PersonRow> {
+  final String id;
+  final String name;
+
+  /// Comma-separated enum ints (DietaryPreference / HealthConcern), e.g. "1,4".
+  final String dietaryPreferences;
+  final String healthConcerns;
+  final String? notes;
+
+  /// `yyyy-MM-dd`.
+  final String? dateOfBirth;
+  final int? gender;
+  const PersonRow({
+    required this.id,
+    required this.name,
+    required this.dietaryPreferences,
+    required this.healthConcerns,
+    this.notes,
+    this.dateOfBirth,
+    this.gender,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['dietary_preferences'] = Variable<String>(dietaryPreferences);
+    map['health_concerns'] = Variable<String>(healthConcerns);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || dateOfBirth != null) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth);
+    }
+    if (!nullToAbsent || gender != null) {
+      map['gender'] = Variable<int>(gender);
+    }
+    return map;
+  }
+
+  RefPersonsCompanion toCompanion(bool nullToAbsent) {
+    return RefPersonsCompanion(
+      id: Value(id),
+      name: Value(name),
+      dietaryPreferences: Value(dietaryPreferences),
+      healthConcerns: Value(healthConcerns),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      dateOfBirth: dateOfBirth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dateOfBirth),
+      gender: gender == null && nullToAbsent
+          ? const Value.absent()
+          : Value(gender),
+    );
+  }
+
+  factory PersonRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PersonRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      dietaryPreferences: serializer.fromJson<String>(
+        json['dietaryPreferences'],
+      ),
+      healthConcerns: serializer.fromJson<String>(json['healthConcerns']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      dateOfBirth: serializer.fromJson<String?>(json['dateOfBirth']),
+      gender: serializer.fromJson<int?>(json['gender']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'dietaryPreferences': serializer.toJson<String>(dietaryPreferences),
+      'healthConcerns': serializer.toJson<String>(healthConcerns),
+      'notes': serializer.toJson<String?>(notes),
+      'dateOfBirth': serializer.toJson<String?>(dateOfBirth),
+      'gender': serializer.toJson<int?>(gender),
+    };
+  }
+
+  PersonRow copyWith({
+    String? id,
+    String? name,
+    String? dietaryPreferences,
+    String? healthConcerns,
+    Value<String?> notes = const Value.absent(),
+    Value<String?> dateOfBirth = const Value.absent(),
+    Value<int?> gender = const Value.absent(),
+  }) => PersonRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    dietaryPreferences: dietaryPreferences ?? this.dietaryPreferences,
+    healthConcerns: healthConcerns ?? this.healthConcerns,
+    notes: notes.present ? notes.value : this.notes,
+    dateOfBirth: dateOfBirth.present ? dateOfBirth.value : this.dateOfBirth,
+    gender: gender.present ? gender.value : this.gender,
+  );
+  PersonRow copyWithCompanion(RefPersonsCompanion data) {
+    return PersonRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      dietaryPreferences: data.dietaryPreferences.present
+          ? data.dietaryPreferences.value
+          : this.dietaryPreferences,
+      healthConcerns: data.healthConcerns.present
+          ? data.healthConcerns.value
+          : this.healthConcerns,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      dateOfBirth: data.dateOfBirth.present
+          ? data.dateOfBirth.value
+          : this.dateOfBirth,
+      gender: data.gender.present ? data.gender.value : this.gender,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PersonRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dietaryPreferences: $dietaryPreferences, ')
+          ..write('healthConcerns: $healthConcerns, ')
+          ..write('notes: $notes, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('gender: $gender')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    dietaryPreferences,
+    healthConcerns,
+    notes,
+    dateOfBirth,
+    gender,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PersonRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.dietaryPreferences == this.dietaryPreferences &&
+          other.healthConcerns == this.healthConcerns &&
+          other.notes == this.notes &&
+          other.dateOfBirth == this.dateOfBirth &&
+          other.gender == this.gender);
+}
+
+class RefPersonsCompanion extends UpdateCompanion<PersonRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> dietaryPreferences;
+  final Value<String> healthConcerns;
+  final Value<String?> notes;
+  final Value<String?> dateOfBirth;
+  final Value<int?> gender;
+  final Value<int> rowid;
+  const RefPersonsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.dietaryPreferences = const Value.absent(),
+    this.healthConcerns = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.dateOfBirth = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RefPersonsCompanion.insert({
+    required String id,
+    required String name,
+    this.dietaryPreferences = const Value.absent(),
+    this.healthConcerns = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.dateOfBirth = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<PersonRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? dietaryPreferences,
+    Expression<String>? healthConcerns,
+    Expression<String>? notes,
+    Expression<String>? dateOfBirth,
+    Expression<int>? gender,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (dietaryPreferences != null) 'dietary_preferences': dietaryPreferences,
+      if (healthConcerns != null) 'health_concerns': healthConcerns,
+      if (notes != null) 'notes': notes,
+      if (dateOfBirth != null) 'date_of_birth': dateOfBirth,
+      if (gender != null) 'gender': gender,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RefPersonsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? dietaryPreferences,
+    Value<String>? healthConcerns,
+    Value<String?>? notes,
+    Value<String?>? dateOfBirth,
+    Value<int?>? gender,
+    Value<int>? rowid,
+  }) {
+    return RefPersonsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      dietaryPreferences: dietaryPreferences ?? this.dietaryPreferences,
+      healthConcerns: healthConcerns ?? this.healthConcerns,
+      notes: notes ?? this.notes,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      gender: gender ?? this.gender,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (dietaryPreferences.present) {
+      map['dietary_preferences'] = Variable<String>(dietaryPreferences.value);
+    }
+    if (healthConcerns.present) {
+      map['health_concerns'] = Variable<String>(healthConcerns.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (dateOfBirth.present) {
+      map['date_of_birth'] = Variable<String>(dateOfBirth.value);
+    }
+    if (gender.present) {
+      map['gender'] = Variable<int>(gender.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RefPersonsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('dietaryPreferences: $dietaryPreferences, ')
+          ..write('healthConcerns: $healthConcerns, ')
+          ..write('notes: $notes, ')
+          ..write('dateOfBirth: $dateOfBirth, ')
+          ..write('gender: $gender, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RefHouseholdPersonsTable extends RefHouseholdPersons
+    with TableInfo<$RefHouseholdPersonsTable, HouseholdPersonRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RefHouseholdPersonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _personIdMeta = const VerificationMeta(
+    'personId',
+  );
+  @override
+  late final GeneratedColumn<String> personId = GeneratedColumn<String>(
+    'person_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [householdId, personId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ref_household_persons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HouseholdPersonRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_householdIdMeta);
+    }
+    if (data.containsKey('person_id')) {
+      context.handle(
+        _personIdMeta,
+        personId.isAcceptableOrUnknown(data['person_id']!, _personIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_personIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {householdId, personId};
+  @override
+  HouseholdPersonRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HouseholdPersonRow(
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      )!,
+      personId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}person_id'],
+      )!,
+    );
+  }
+
+  @override
+  $RefHouseholdPersonsTable createAlias(String alias) {
+    return $RefHouseholdPersonsTable(attachedDatabase, alias);
+  }
+}
+
+class HouseholdPersonRow extends DataClass
+    implements Insertable<HouseholdPersonRow> {
+  final String householdId;
+  final String personId;
+  const HouseholdPersonRow({required this.householdId, required this.personId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['household_id'] = Variable<String>(householdId);
+    map['person_id'] = Variable<String>(personId);
+    return map;
+  }
+
+  RefHouseholdPersonsCompanion toCompanion(bool nullToAbsent) {
+    return RefHouseholdPersonsCompanion(
+      householdId: Value(householdId),
+      personId: Value(personId),
+    );
+  }
+
+  factory HouseholdPersonRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HouseholdPersonRow(
+      householdId: serializer.fromJson<String>(json['householdId']),
+      personId: serializer.fromJson<String>(json['personId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'householdId': serializer.toJson<String>(householdId),
+      'personId': serializer.toJson<String>(personId),
+    };
+  }
+
+  HouseholdPersonRow copyWith({String? householdId, String? personId}) =>
+      HouseholdPersonRow(
+        householdId: householdId ?? this.householdId,
+        personId: personId ?? this.personId,
+      );
+  HouseholdPersonRow copyWithCompanion(RefHouseholdPersonsCompanion data) {
+    return HouseholdPersonRow(
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
+      personId: data.personId.present ? data.personId.value : this.personId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HouseholdPersonRow(')
+          ..write('householdId: $householdId, ')
+          ..write('personId: $personId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(householdId, personId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HouseholdPersonRow &&
+          other.householdId == this.householdId &&
+          other.personId == this.personId);
+}
+
+class RefHouseholdPersonsCompanion extends UpdateCompanion<HouseholdPersonRow> {
+  final Value<String> householdId;
+  final Value<String> personId;
+  final Value<int> rowid;
+  const RefHouseholdPersonsCompanion({
+    this.householdId = const Value.absent(),
+    this.personId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RefHouseholdPersonsCompanion.insert({
+    required String householdId,
+    required String personId,
+    this.rowid = const Value.absent(),
+  }) : householdId = Value(householdId),
+       personId = Value(personId);
+  static Insertable<HouseholdPersonRow> custom({
+    Expression<String>? householdId,
+    Expression<String>? personId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (householdId != null) 'household_id': householdId,
+      if (personId != null) 'person_id': personId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RefHouseholdPersonsCompanion copyWith({
+    Value<String>? householdId,
+    Value<String>? personId,
+    Value<int>? rowid,
+  }) {
+    return RefHouseholdPersonsCompanion(
+      householdId: householdId ?? this.householdId,
+      personId: personId ?? this.personId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (personId.present) {
+      map['person_id'] = Variable<String>(personId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RefHouseholdPersonsCompanion(')
+          ..write('householdId: $householdId, ')
+          ..write('personId: $personId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RefProductsTable extends RefProducts
+    with TableInfo<$RefProductsTable, ProductRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RefProductsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'ref_products';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProductRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+    );
+  }
+
+  @override
+  $RefProductsTable createAlias(String alias) {
+    return $RefProductsTable(attachedDatabase, alias);
+  }
+}
+
+class ProductRow extends DataClass implements Insertable<ProductRow> {
+  final String id;
+  final String name;
+  const ProductRow({required this.id, required this.name});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  RefProductsCompanion toCompanion(bool nullToAbsent) {
+    return RefProductsCompanion(id: Value(id), name: Value(name));
+  }
+
+  factory ProductRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  ProductRow copyWith({String? id, String? name}) =>
+      ProductRow(id: id ?? this.id, name: name ?? this.name);
+  ProductRow copyWithCompanion(RefProductsCompanion data) {
+    return ProductRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductRow(')
+          ..write('id: $id, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductRow && other.id == this.id && other.name == this.name);
+}
+
+class RefProductsCompanion extends UpdateCompanion<ProductRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> rowid;
+  const RefProductsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RefProductsCompanion.insert({
+    required String id,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<ProductRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RefProductsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return RefProductsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RefProductsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6709,6 +7865,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $MealPlanOutboxCommandsTable mealPlanOutboxCommands =
       $MealPlanOutboxCommandsTable(this);
+  late final $RefHouseholdsTable refHouseholds = $RefHouseholdsTable(this);
+  late final $RefPersonsTable refPersons = $RefPersonsTable(this);
+  late final $RefHouseholdPersonsTable refHouseholdPersons =
+      $RefHouseholdPersonsTable(this);
+  late final $RefProductsTable refProducts = $RefProductsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6728,6 +7889,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     mealPlans,
     mealPlanEntries,
     mealPlanOutboxCommands,
+    refHouseholds,
+    refPersons,
+    refHouseholdPersons,
+    refProducts,
   ];
 }
 
@@ -9781,6 +10946,7 @@ typedef $$MealPlanEntriesTableCreateCompanionBuilder =
       required int mealType,
       required int scope,
       Value<String> people,
+      Value<String> personIds,
       Value<int> rowid,
     });
 typedef $$MealPlanEntriesTableUpdateCompanionBuilder =
@@ -9794,6 +10960,7 @@ typedef $$MealPlanEntriesTableUpdateCompanionBuilder =
       Value<int> mealType,
       Value<int> scope,
       Value<String> people,
+      Value<String> personIds,
       Value<int> rowid,
     });
 
@@ -9848,6 +11015,11 @@ class $$MealPlanEntriesTableFilterComposer
 
   ColumnFilters<String> get people => $composableBuilder(
     column: $table.people,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get personIds => $composableBuilder(
+    column: $table.personIds,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9905,6 +11077,11 @@ class $$MealPlanEntriesTableOrderingComposer
     column: $table.people,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get personIds => $composableBuilder(
+    column: $table.personIds,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$MealPlanEntriesTableAnnotationComposer
@@ -9948,6 +11125,9 @@ class $$MealPlanEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get people =>
       $composableBuilder(column: $table.people, builder: (column) => column);
+
+  GeneratedColumn<String> get personIds =>
+      $composableBuilder(column: $table.personIds, builder: (column) => column);
 }
 
 class $$MealPlanEntriesTableTableManager
@@ -9996,6 +11176,7 @@ class $$MealPlanEntriesTableTableManager
                 Value<int> mealType = const Value.absent(),
                 Value<int> scope = const Value.absent(),
                 Value<String> people = const Value.absent(),
+                Value<String> personIds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MealPlanEntriesCompanion(
                 id: id,
@@ -10007,6 +11188,7 @@ class $$MealPlanEntriesTableTableManager
                 mealType: mealType,
                 scope: scope,
                 people: people,
+                personIds: personIds,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -10020,6 +11202,7 @@ class $$MealPlanEntriesTableTableManager
                 required int mealType,
                 required int scope,
                 Value<String> people = const Value.absent(),
+                Value<String> personIds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MealPlanEntriesCompanion.insert(
                 id: id,
@@ -10031,6 +11214,7 @@ class $$MealPlanEntriesTableTableManager
                 mealType: mealType,
                 scope: scope,
                 people: people,
+                personIds: personIds,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -10352,6 +11536,721 @@ typedef $$MealPlanOutboxCommandsTableProcessedTableManager =
       MealPlanOutboxRow,
       PrefetchHooks Function()
     >;
+typedef $$RefHouseholdsTableCreateCompanionBuilder =
+    RefHouseholdsCompanion Function({
+      required String id,
+      required String name,
+      Value<int> rowid,
+    });
+typedef $$RefHouseholdsTableUpdateCompanionBuilder =
+    RefHouseholdsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> rowid,
+    });
+
+class $$RefHouseholdsTableFilterComposer
+    extends Composer<_$AppDatabase, $RefHouseholdsTable> {
+  $$RefHouseholdsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RefHouseholdsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RefHouseholdsTable> {
+  $$RefHouseholdsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RefHouseholdsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RefHouseholdsTable> {
+  $$RefHouseholdsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$RefHouseholdsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RefHouseholdsTable,
+          HouseholdRow,
+          $$RefHouseholdsTableFilterComposer,
+          $$RefHouseholdsTableOrderingComposer,
+          $$RefHouseholdsTableAnnotationComposer,
+          $$RefHouseholdsTableCreateCompanionBuilder,
+          $$RefHouseholdsTableUpdateCompanionBuilder,
+          (
+            HouseholdRow,
+            BaseReferences<_$AppDatabase, $RefHouseholdsTable, HouseholdRow>,
+          ),
+          HouseholdRow,
+          PrefetchHooks Function()
+        > {
+  $$RefHouseholdsTableTableManager(_$AppDatabase db, $RefHouseholdsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RefHouseholdsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RefHouseholdsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RefHouseholdsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RefHouseholdsCompanion(id: id, name: name, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<int> rowid = const Value.absent(),
+              }) => RefHouseholdsCompanion.insert(
+                id: id,
+                name: name,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RefHouseholdsTable, HouseholdRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RefHouseholdsTable,
+                    HouseholdRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RefHouseholdsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RefHouseholdsTable,
+      HouseholdRow,
+      $$RefHouseholdsTableFilterComposer,
+      $$RefHouseholdsTableOrderingComposer,
+      $$RefHouseholdsTableAnnotationComposer,
+      $$RefHouseholdsTableCreateCompanionBuilder,
+      $$RefHouseholdsTableUpdateCompanionBuilder,
+      (
+        HouseholdRow,
+        BaseReferences<_$AppDatabase, $RefHouseholdsTable, HouseholdRow>,
+      ),
+      HouseholdRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RefPersonsTableCreateCompanionBuilder =
+    RefPersonsCompanion Function({
+      required String id,
+      required String name,
+      Value<String> dietaryPreferences,
+      Value<String> healthConcerns,
+      Value<String?> notes,
+      Value<String?> dateOfBirth,
+      Value<int?> gender,
+      Value<int> rowid,
+    });
+typedef $$RefPersonsTableUpdateCompanionBuilder =
+    RefPersonsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> dietaryPreferences,
+      Value<String> healthConcerns,
+      Value<String?> notes,
+      Value<String?> dateOfBirth,
+      Value<int?> gender,
+      Value<int> rowid,
+    });
+
+class $$RefPersonsTableFilterComposer
+    extends Composer<_$AppDatabase, $RefPersonsTable> {
+  $$RefPersonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dietaryPreferences => $composableBuilder(
+    column: $table.dietaryPreferences,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get healthConcerns => $composableBuilder(
+    column: $table.healthConcerns,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RefPersonsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RefPersonsTable> {
+  $$RefPersonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dietaryPreferences => $composableBuilder(
+    column: $table.dietaryPreferences,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get healthConcerns => $composableBuilder(
+    column: $table.healthConcerns,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RefPersonsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RefPersonsTable> {
+  $$RefPersonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get dietaryPreferences => $composableBuilder(
+    column: $table.dietaryPreferences,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get healthConcerns => $composableBuilder(
+    column: $table.healthConcerns,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get dateOfBirth => $composableBuilder(
+    column: $table.dateOfBirth,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => column);
+}
+
+class $$RefPersonsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RefPersonsTable,
+          PersonRow,
+          $$RefPersonsTableFilterComposer,
+          $$RefPersonsTableOrderingComposer,
+          $$RefPersonsTableAnnotationComposer,
+          $$RefPersonsTableCreateCompanionBuilder,
+          $$RefPersonsTableUpdateCompanionBuilder,
+          (
+            PersonRow,
+            BaseReferences<_$AppDatabase, $RefPersonsTable, PersonRow>,
+          ),
+          PersonRow,
+          PrefetchHooks Function()
+        > {
+  $$RefPersonsTableTableManager(_$AppDatabase db, $RefPersonsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RefPersonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RefPersonsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RefPersonsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> dietaryPreferences = const Value.absent(),
+                Value<String> healthConcerns = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<int?> gender = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RefPersonsCompanion(
+                id: id,
+                name: name,
+                dietaryPreferences: dietaryPreferences,
+                healthConcerns: healthConcerns,
+                notes: notes,
+                dateOfBirth: dateOfBirth,
+                gender: gender,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String> dietaryPreferences = const Value.absent(),
+                Value<String> healthConcerns = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> dateOfBirth = const Value.absent(),
+                Value<int?> gender = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RefPersonsCompanion.insert(
+                id: id,
+                name: name,
+                dietaryPreferences: dietaryPreferences,
+                healthConcerns: healthConcerns,
+                notes: notes,
+                dateOfBirth: dateOfBirth,
+                gender: gender,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RefPersonsTable, PersonRow>(table),
+                  BaseReferences<_$AppDatabase, $RefPersonsTable, PersonRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RefPersonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RefPersonsTable,
+      PersonRow,
+      $$RefPersonsTableFilterComposer,
+      $$RefPersonsTableOrderingComposer,
+      $$RefPersonsTableAnnotationComposer,
+      $$RefPersonsTableCreateCompanionBuilder,
+      $$RefPersonsTableUpdateCompanionBuilder,
+      (PersonRow, BaseReferences<_$AppDatabase, $RefPersonsTable, PersonRow>),
+      PersonRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RefHouseholdPersonsTableCreateCompanionBuilder =
+    RefHouseholdPersonsCompanion Function({
+      required String householdId,
+      required String personId,
+      Value<int> rowid,
+    });
+typedef $$RefHouseholdPersonsTableUpdateCompanionBuilder =
+    RefHouseholdPersonsCompanion Function({
+      Value<String> householdId,
+      Value<String> personId,
+      Value<int> rowid,
+    });
+
+class $$RefHouseholdPersonsTableFilterComposer
+    extends Composer<_$AppDatabase, $RefHouseholdPersonsTable> {
+  $$RefHouseholdPersonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get personId => $composableBuilder(
+    column: $table.personId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RefHouseholdPersonsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RefHouseholdPersonsTable> {
+  $$RefHouseholdPersonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get personId => $composableBuilder(
+    column: $table.personId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RefHouseholdPersonsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RefHouseholdPersonsTable> {
+  $$RefHouseholdPersonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get personId =>
+      $composableBuilder(column: $table.personId, builder: (column) => column);
+}
+
+class $$RefHouseholdPersonsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RefHouseholdPersonsTable,
+          HouseholdPersonRow,
+          $$RefHouseholdPersonsTableFilterComposer,
+          $$RefHouseholdPersonsTableOrderingComposer,
+          $$RefHouseholdPersonsTableAnnotationComposer,
+          $$RefHouseholdPersonsTableCreateCompanionBuilder,
+          $$RefHouseholdPersonsTableUpdateCompanionBuilder,
+          (
+            HouseholdPersonRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RefHouseholdPersonsTable,
+              HouseholdPersonRow
+            >,
+          ),
+          HouseholdPersonRow,
+          PrefetchHooks Function()
+        > {
+  $$RefHouseholdPersonsTableTableManager(
+    _$AppDatabase db,
+    $RefHouseholdPersonsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RefHouseholdPersonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RefHouseholdPersonsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RefHouseholdPersonsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> householdId = const Value.absent(),
+                Value<String> personId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RefHouseholdPersonsCompanion(
+                householdId: householdId,
+                personId: personId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String householdId,
+                required String personId,
+                Value<int> rowid = const Value.absent(),
+              }) => RefHouseholdPersonsCompanion.insert(
+                householdId: householdId,
+                personId: personId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RefHouseholdPersonsTable, HouseholdPersonRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RefHouseholdPersonsTable,
+                    HouseholdPersonRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RefHouseholdPersonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RefHouseholdPersonsTable,
+      HouseholdPersonRow,
+      $$RefHouseholdPersonsTableFilterComposer,
+      $$RefHouseholdPersonsTableOrderingComposer,
+      $$RefHouseholdPersonsTableAnnotationComposer,
+      $$RefHouseholdPersonsTableCreateCompanionBuilder,
+      $$RefHouseholdPersonsTableUpdateCompanionBuilder,
+      (
+        HouseholdPersonRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RefHouseholdPersonsTable,
+          HouseholdPersonRow
+        >,
+      ),
+      HouseholdPersonRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RefProductsTableCreateCompanionBuilder =
+    RefProductsCompanion Function({
+      required String id,
+      required String name,
+      Value<int> rowid,
+    });
+typedef $$RefProductsTableUpdateCompanionBuilder =
+    RefProductsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> rowid,
+    });
+
+class $$RefProductsTableFilterComposer
+    extends Composer<_$AppDatabase, $RefProductsTable> {
+  $$RefProductsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RefProductsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RefProductsTable> {
+  $$RefProductsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RefProductsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RefProductsTable> {
+  $$RefProductsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$RefProductsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RefProductsTable,
+          ProductRow,
+          $$RefProductsTableFilterComposer,
+          $$RefProductsTableOrderingComposer,
+          $$RefProductsTableAnnotationComposer,
+          $$RefProductsTableCreateCompanionBuilder,
+          $$RefProductsTableUpdateCompanionBuilder,
+          (
+            ProductRow,
+            BaseReferences<_$AppDatabase, $RefProductsTable, ProductRow>,
+          ),
+          ProductRow,
+          PrefetchHooks Function()
+        > {
+  $$RefProductsTableTableManager(_$AppDatabase db, $RefProductsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RefProductsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RefProductsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RefProductsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RefProductsCompanion(id: id, name: name, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<int> rowid = const Value.absent(),
+              }) =>
+                  RefProductsCompanion.insert(id: id, name: name, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RefProductsTable, ProductRow>(table),
+                  BaseReferences<_$AppDatabase, $RefProductsTable, ProductRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RefProductsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RefProductsTable,
+      ProductRow,
+      $$RefProductsTableFilterComposer,
+      $$RefProductsTableOrderingComposer,
+      $$RefProductsTableAnnotationComposer,
+      $$RefProductsTableCreateCompanionBuilder,
+      $$RefProductsTableUpdateCompanionBuilder,
+      (
+        ProductRow,
+        BaseReferences<_$AppDatabase, $RefProductsTable, ProductRow>,
+      ),
+      ProductRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10393,4 +12292,12 @@ class $AppDatabaseManager {
         _db,
         _db.mealPlanOutboxCommands,
       );
+  $$RefHouseholdsTableTableManager get refHouseholds =>
+      $$RefHouseholdsTableTableManager(_db, _db.refHouseholds);
+  $$RefPersonsTableTableManager get refPersons =>
+      $$RefPersonsTableTableManager(_db, _db.refPersons);
+  $$RefHouseholdPersonsTableTableManager get refHouseholdPersons =>
+      $$RefHouseholdPersonsTableTableManager(_db, _db.refHouseholdPersons);
+  $$RefProductsTableTableManager get refProducts =>
+      $$RefProductsTableTableManager(_db, _db.refProducts);
 }

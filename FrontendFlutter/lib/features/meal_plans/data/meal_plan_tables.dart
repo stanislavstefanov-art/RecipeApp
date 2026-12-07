@@ -25,6 +25,9 @@ class MealPlanEntries extends Table {
   IntColumn get scope => integer()();
   TextColumn get people => text().withDefault(const Constant(''))();
 
+  /// The assigned persons' ids, comma separated (to tell who already has a meal in a slot).
+  TextColumn get personIds => text().withDefault(const Constant(''))();
+
   @override
   Set<Column> get primaryKey => {id};
 }

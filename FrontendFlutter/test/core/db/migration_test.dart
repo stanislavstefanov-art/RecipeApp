@@ -95,5 +95,42 @@ void main() {
     expect(await db.select(db.cookingLogEntries).get(), hasLength(1));
     expect(await db.select(db.mealPlanEntries).get(), hasLength(1));
     expect(await db.select(db.mealPlanOutboxCommands).get(), hasLength(1));
+
+    // FL-7: who eats a planned meal (a new column with a default) and the reference-data tables.
+    expect((await db.select(db.mealPlanEntries).getSingle()).personIds, '');
+    await db.into(db.refHouseholds).insert(RefHouseholdsCompanion.insert(id: 'h1', name: 'Home'));
+    await db.into(db.refPersons).insert(RefPersonsCompanion.insert(id: 'pe1', name: 'Elena'));
+    await db.into(db.refHouseholdPersons).insert(RefHouseholdPersonsCompanion.insert(householdId: 'h1', personId: 'pe1'));
+    await db.into(db.refProducts).insert(RefProductsCompanion.insert(id: 'pr1', name: 'Milk'));
+    expect(await db.select(db.refPersons).get(), hasLength(1));
+    expect(await db.select(db.refHouseholdPersons).get(), hasLength(1));
+  });
+
+  test('upgrading from schema v5 (meal plans without person ids) adds the column and keeps the meals', () async {
+    final executor = NativeDatabase.memory(setup: (Database raw) {
+      raw.execute('''
+        CREATE TABLE meal_plan_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          plan_id TEXT NOT NULL,
+          recipe_id TEXT NOT NULL,
+          recipe_name TEXT NOT NULL,
+          salad_recipe_name TEXT NULL,
+          planned_date TEXT NOT NULL,
+          meal_type INTEGER NOT NULL,
+          scope INTEGER NOT NULL,
+          people TEXT NOT NULL DEFAULT ''
+        );
+      ''');
+      raw.execute("INSERT INTO meal_plan_entries VALUES ('m1','p1','r1','Soup',NULL,'2026-12-07',3,1,'Elena');");
+      raw.execute('PRAGMA user_version = 5;');
+    });
+    final db = AppDatabase(executor);
+    addTearDown(db.close);
+
+    final meal = await db.select(db.mealPlanEntries).getSingle();
+
+    expect(meal.recipeName, 'Soup');
+    expect(meal.people, 'Elena');
+    expect(meal.personIds, '');
   });
 }
