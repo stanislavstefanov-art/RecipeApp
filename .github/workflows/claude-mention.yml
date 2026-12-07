@@ -47,9 +47,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          model: claude-haiku-4-5-20251001
-          max_turns: '8'
-          allowed_tools: 'Bash,Read,Grep,Glob'
+          claude_args: "--model claude-haiku-4-5-20251001 --max-turns 8 --allowedTools Bash,Read,Grep,Glob"
           prompt: |
             You were summoned by a comment on:
             ${{ github.event.issue.html_url || github.event.pull_request.html_url }}
