@@ -474,4 +474,58 @@ class AppLocalizationsBg extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get voiceListening => 'Слушам…';
+
+  @override
+  String get voiceUnavailable => 'Гласовото въвеждане не е налично в момента.';
+
+  @override
+  String get voiceReadFailed => 'Не успях да прочета това на глас.';
+
+  @override
+  String get voiceNotUnderstood => 'Съжалявам, не разбрах тази команда';
+
+  @override
+  String get voiceDictate => 'Диктувай';
+
+  @override
+  String get cookStart => 'Готви';
+
+  @override
+  String cookStepOf(int n, int total) {
+    return 'Стъпка $n от $total';
+  }
+
+  @override
+  String get cookBack => 'Назад';
+
+  @override
+  String get cookNext => 'Напред';
+
+  @override
+  String get cookFinish => 'Готово';
+
+  @override
+  String get cookNoSteps => 'Тази рецепта още няма стъпки.';
+
+  @override
+  String get cookReadAloud => 'Прочети стъпката на глас';
+
+  @override
+  String get cookStopReading => 'Спри четенето';
+
+  @override
+  String get cookVoiceCommand => 'Гласова команда';
+
+  @override
+  String get settingsCooking => 'Режим на готвене';
+
+  @override
+  String get settingsCookingReadAloud => 'Чети всяка стъпка на глас';
+
+  @override
+  String get settingsCookingReadAloudHint =>
+      'По подразбиране е изключено: режимът на готвене мълчи, освен ако не докоснете високоговорителя или не кажете „повтори“.';
 }

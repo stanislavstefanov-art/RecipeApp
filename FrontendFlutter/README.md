@@ -36,6 +36,16 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5106
   `l10n.enumsRecipeType('v${recipe.recipeType}')`.
 - In widget tests that watch a drift stream, call `unmountScreen(tester)` at the end (see `test/support/pump_app.dart`).
 
+## Cooking mode and voice
+
+Recipe screen → the cooking-pot action opens cooking mode (`/recipes/:id/cook`): one big step at a time, screen kept on,
+works offline. Speech is **platform only** (Android recognizer and TextToSpeech; nothing is recorded or sent anywhere),
+quiet by default, in the in-app language. Pure interpretation lives in `lib/core/voice/` (`cooking_commands.dart`,
+`step_speech.dart`); `platform_voice.dart` is the only file that touches the plugins, behind the ports in
+`voice_ports.dart` so tests use fakes (`test/support/fake_voice.dart`). The command vocabulary is shared with the other
+apps in `Docs/voice-vocabulary.json` (`domains.cooking`), and `test/core/voice/cooking_commands_test.dart` runs that
+file's test vectors. Spec, conformance table and the manual device checklist: `Docs/specs/FL-4-cooking-mode-and-voice.md`.
+
 ## Launcher icon
 
 Chef's hat with a utensil medal (see `Docs/specs/FL-ICON-1-launcher-icon.md`). The SVGs in `assets/icon/src` are the source of truth; after editing one run:

@@ -42,4 +42,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(_FakeSyncController.manualRuns, 1);
   });
+
+  testWidgets('"Read each step aloud" is off by default and the choice persists', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await pumpScreen(tester, const SettingsScreen(), overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      syncControllerProvider.overrideWith(_FakeSyncController.new),
+    ]);
+    await tester.pumpAndSettle();
+
+    final tile = find.byKey(const Key('cooking-read-aloud'));
+    await tester.scrollUntilVisible(tile, 200, scrollable: find.byType(Scrollable).first);
+    expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+    expect(prefs.getBool('settings.cookingReadAloud'), isTrue);
+  });
 }
