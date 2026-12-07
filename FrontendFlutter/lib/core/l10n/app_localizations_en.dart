@@ -874,4 +874,20 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get receiptScan => 'Scan a receipt';
+
+  @override
+  String get insightsTitle => 'Spending insights';
+
+  @override
+  String get insightsFindings => 'What stands out';
+
+  @override
+  String get insightsRecommendations => 'Suggestions';
+
+  @override
+  String get insightsNeedsReview =>
+      'The assistant is not sure about this one, so check the figures yourself.';
 }

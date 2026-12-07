@@ -878,4 +878,20 @@ class AppLocalizationsBg extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get receiptScan => 'Сканирай касов бон';
+
+  @override
+  String get insightsTitle => 'Анализ на разходите';
+
+  @override
+  String get insightsFindings => 'Какво се откроява';
+
+  @override
+  String get insightsRecommendations => 'Предложения';
+
+  @override
+  String get insightsNeedsReview =>
+      'Асистентът не е сигурен в това, затова провери цифрите сам.';
 }

@@ -26,6 +26,9 @@ Future<ExpenseInput?> askExpense(
   String? title,
   bool categoryLocked = false,
   String? initialDescription,
+  String? initialAmount,
+  String? initialCurrency,
+  DateTime? initialDate,
 }) =>
     showDialog<ExpenseInput>(
       context: context,
@@ -35,6 +38,9 @@ Future<ExpenseInput?> askExpense(
         title: title,
         categoryLocked: categoryLocked,
         initialDescription: initialDescription,
+        initialAmount: initialAmount,
+        initialCurrency: initialCurrency,
+        initialDate: initialDate,
       ),
     );
 
@@ -45,6 +51,9 @@ class _ExpenseDialog extends StatefulWidget {
     this.title,
     this.categoryLocked = false,
     this.initialDescription,
+    this.initialAmount,
+    this.initialCurrency,
+    this.initialDate,
   });
 
   final List<HouseholdRow> households;
@@ -52,6 +61,9 @@ class _ExpenseDialog extends StatefulWidget {
   final String? title;
   final bool categoryLocked;
   final String? initialDescription;
+  final String? initialAmount;
+  final String? initialCurrency;
+  final DateTime? initialDate;
 
   @override
   State<_ExpenseDialog> createState() => _ExpenseDialogState();
@@ -59,12 +71,18 @@ class _ExpenseDialog extends StatefulWidget {
 
 class _ExpenseDialogState extends State<_ExpenseDialog> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _amount = TextEditingController();
+  late final TextEditingController _amount = TextEditingController(text: widget.initialAmount);
   late final TextEditingController _description = TextEditingController(text: widget.initialDescription);
-  String _currency = expenseCurrencies.first;
+  late String _currency = expenseCurrencies.contains(widget.initialCurrency) ? widget.initialCurrency! : expenseCurrencies.first;
   int _category = 1;
-  late DateTime _date = DateTime(widget.today.year, widget.today.month, widget.today.day);
+  late DateTime _date = _clampDate(widget.initialDate ?? widget.today);
   late HouseholdRow _household = widget.households.first;
+
+  DateTime _clampDate(DateTime d) {
+    final last = DateTime(widget.today.year, widget.today.month, widget.today.day);
+    final day = DateTime(d.year, d.month, d.day);
+    return day.isAfter(last) ? last : day;
+  }
 
   @override
   void dispose() {
