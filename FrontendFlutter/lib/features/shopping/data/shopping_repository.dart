@@ -35,7 +35,9 @@ class ShoppingRepository {
   final DateTime Function() _clock;
 
   // Both lists and items feed these screens, so both are watched (a child-only change must refresh the UI).
-  Stream<void> _changes() => _db.customSelect('SELECT 1', readsFrom: {_db.shoppingLists, _db.shoppingItems}).watch();
+  // drift shares a watch stream between queries with identical SQL (and keeps the first one's tables), so each
+  // 'something changed' stream needs SQL of its own.
+  Stream<void> _changes() => _db.customSelect("SELECT 'shopping'", readsFrom: {_db.shoppingLists, _db.shoppingItems}).watch();
 
   Stream<List<ShoppingListSummary>> watchLists() => _changes().asyncMap((_) async {
         final lists = await (_db.select(_db.shoppingLists)..orderBy([(l) => OrderingTerm(expression: l.name)])).get();

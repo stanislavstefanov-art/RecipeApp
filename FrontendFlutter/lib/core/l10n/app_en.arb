@@ -176,6 +176,29 @@
   "editDeleteRecipe": "Delete recipe",
   "editDeleteRecipeConfirm": "Delete this recipe and everything in it?",
   "editRemove": "Remove",
+  "cookedTitle": "I cooked this",
+  "cookedServings": "Servings",
+  "cookedNotes": "Notes (optional)",
+  "cookedLog": "Log it",
+  "cookedNotNow": "Not now",
+  "cookedLogged": "Added to your cooking history",
+  "historyTitle": "Cooking history",
+  "historyEmpty": "Not cooked yet.",
+  "historyServings": "{count, plural, =1{1 serving} other{{count} servings}}",
+  "@historyServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyWaiting": "Waiting to sync",
+  "historyRefused": "Could not be saved",
+  "settingsData": "Your data",
+  "exportTitle": "Export to LifeStyleBuddy",
+  "exportHint": "Your cooking history as a file to import into LifeStyleBuddy. Importing the same file twice counts it twice.",
+  "exportEmpty": "Nothing to export yet.",
+  "exportNeedsConnection": "The export needs a connection. Try again when you are online.",
   "imageAdd": "Add photo",
   "imageChange": "Change photo",
   "imageRemove": "Remove photo",

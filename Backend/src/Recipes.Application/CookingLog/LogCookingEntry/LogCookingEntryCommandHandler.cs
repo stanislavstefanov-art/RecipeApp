@@ -42,6 +42,28 @@ public sealed class LogCookingEntryCommandHandler : IRequestHandler<LogCookingEn
                 return Error.NotFound("Recipe.NotFound", $"Recipe '{request.RecipeId}' was not found.");
         }
 
+        CookingLogEntryId? clientId = request.Id is { } raw ? CookingLogEntryId.From(raw) : null;
+        if (clientId is { } id)
+        {
+            var existing = await _cookingLog.GetByIdAsync(id, cancellationToken);
+            if (existing is not null)
+            {
+                // The same offline request arriving twice is fine; someone else's entry with this id is not.
+                if (existing.UserId != _currentUser.UserId || existing.RecipeId != recipeId)
+                    return Error.Conflict("CookingLogEntry.IdInUse", "A cooking log entry with this id already exists.");
+
+                return new CookingLogEntryDto(
+                    existing.Id.Value,
+                    existing.RecipeId.Value,
+                    recipe.Name.Value,
+                    existing.CookedOn,
+                    existing.Servings,
+                    existing.Notes,
+                    existing.CreatedAt,
+                    await BuildPreparerDtosAsync(existing.PreparedBy.Select(p => p.PersonId).ToList(), cancellationToken));
+            }
+        }
+
         var preparerIds = request.PreparedByPersonIds?
             .Select(id => PersonId.From(id))
             .ToList() ?? [];
@@ -54,7 +76,8 @@ public sealed class LogCookingEntryCommandHandler : IRequestHandler<LogCookingEn
             request.Servings,
             request.Notes,
             DateTimeOffset.UtcNow,
-            preparerIds);
+            preparerIds,
+            clientId);
 
         _cookingLog.Add(entry);
         await _cookingLog.SaveChangesAsync(cancellationToken);

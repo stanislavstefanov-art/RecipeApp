@@ -26,8 +26,14 @@ public sealed class CookingLogEntry : Entity
         int servings,
         string? notes,
         DateTimeOffset now,
-        IEnumerable<PersonId>? preparedBy = null)
+        IEnumerable<PersonId>? preparedBy = null,
+        CookingLogEntryId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         RecipeId = recipeId;
         UserId = userId;
         HouseholdId = householdId;

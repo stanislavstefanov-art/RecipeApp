@@ -333,6 +333,8 @@ void main() {
       await openDetail(tester);
       final button = find.byKey(const Key('rating-remove'));
       await tester.scrollUntilVisible(button, 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
 
       await tester.tap(button);
       await tester.pumpAndSettle();

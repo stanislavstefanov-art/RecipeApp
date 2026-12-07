@@ -90,6 +90,10 @@ void main() {
 
       await tester.tap(find.byKey(const Key('cook-finish')));
       await tester.pumpAndSettle();
+      expect(find.text('I cooked this'), findsOneWidget, reason: 'Finish offers to log it');
+      await tester.tap(find.byKey(const Key('cooked-skip')));
+      await tester.pumpAndSettle();
+      expect(await h.cookingLogOutbox.all(), isEmpty, reason: 'Not now logs nothing');
       expect(find.byKey(const Key('cook-step-text')), findsNothing, reason: 'back on the recipe screen');
       expect(voice.awake.on, isFalse, reason: 'screen released when cooking mode closes');
 

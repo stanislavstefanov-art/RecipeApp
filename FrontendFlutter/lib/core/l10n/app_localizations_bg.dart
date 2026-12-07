@@ -382,6 +382,64 @@ class AppLocalizationsBg extends AppLocalizations {
   String get editRemove => 'Премахни';
 
   @override
+  String get cookedTitle => 'Сготвих това';
+
+  @override
+  String get cookedServings => 'Порции';
+
+  @override
+  String get cookedNotes => 'Бележки (по желание)';
+
+  @override
+  String get cookedLog => 'Запиши';
+
+  @override
+  String get cookedNotNow => 'Не сега';
+
+  @override
+  String get cookedLogged => 'Добавено в историята на готвенето';
+
+  @override
+  String get historyTitle => 'История на готвенето';
+
+  @override
+  String get historyEmpty => 'Още не е готвено.';
+
+  @override
+  String historyServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count порции',
+      one: '1 порция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyWaiting => 'Чака синхронизиране';
+
+  @override
+  String get historyRefused => 'Не можа да бъде запазено';
+
+  @override
+  String get settingsData => 'Вашите данни';
+
+  @override
+  String get exportTitle => 'Експорт към LifeStyleBuddy';
+
+  @override
+  String get exportHint =>
+      'Историята на готвенето ви като файл за внасяне в LifeStyleBuddy. Ако внесете същия файл два пъти, ще се брои два пъти.';
+
+  @override
+  String get exportEmpty => 'Още няма какво да се експортира.';
+
+  @override
+  String get exportNeedsConnection =>
+      'Експортът изисква връзка. Опитайте пак, когато сте онлайн.';
+
+  @override
   String get imageAdd => 'Добави снимка';
 
   @override

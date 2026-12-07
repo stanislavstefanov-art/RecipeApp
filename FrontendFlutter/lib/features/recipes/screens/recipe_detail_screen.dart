@@ -8,6 +8,7 @@ import '../data/recipe_editor.dart';
 import '../data/recipes_repository.dart';
 import '../providers/recipe_edit_providers.dart';
 import '../providers/recipes_providers.dart';
+import '../../cooking_log/widgets/cooking_history.dart';
 import '../widgets/edit_dialogs.dart';
 import '../widgets/photo_actions.dart';
 import '../widgets/recipe_image.dart';
@@ -307,6 +308,7 @@ class _DetailBody extends ConsumerWidget {
               if (text != null) await _edit(ref, (e) => e.updateStep(id, s.id, text));
             },
           ),
+        CookingHistory(recipeId: id, recipeName: r.name, mealsPerCook: r.mealsPerCook),
         section(l10n.ratingsTitle),
         Text(r.averageStars == null
             ? l10n.ratingsNoRatings

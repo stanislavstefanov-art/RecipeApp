@@ -8,4 +8,5 @@ public sealed record LogCookingEntryCommand(
     DateOnly CookedOn,
     int Servings,
     string? Notes,
-    IReadOnlyList<Guid>? PreparedByPersonIds = null) : IRequest<ErrorOr<CookingLogEntryDto>>;
+    IReadOnlyList<Guid>? PreparedByPersonIds = null,
+    Guid? Id = null) : IRequest<ErrorOr<CookingLogEntryDto>>;

@@ -13,6 +13,8 @@ import 'package:recipes_flutter/core/sync/outbox/outbox_repository.dart';
 import 'package:recipes_flutter/core/sync/sync_engine.dart';
 import 'package:recipes_flutter/core/sync/sync_ports.dart';
 import 'package:recipes_flutter/core/sync/sync_providers.dart';
+import 'package:recipes_flutter/features/cooking_log/data/cooking_log_outbox.dart';
+import 'package:recipes_flutter/features/cooking_log/data/cooking_log_repository.dart';
 import 'package:recipes_flutter/features/recipes/data/recipe_editor.dart';
 import 'package:recipes_flutter/features/recipes/data/recipes_repository.dart';
 import 'package:recipes_flutter/features/recipes/providers/recipe_edit_providers.dart';
@@ -60,6 +62,8 @@ class EditHarness {
     sender = FakeSender();
     resolver = ConflictResolver(repository: repo, outbox: outbox, sender: sender);
     scheduler = NoopEditScheduler();
+    cookingLogOutbox = CookingLogOutbox(db);
+    cookingLog = CookingLogRepository(db, cookingLogOutbox);
   }
 
   factory EditHarness.create() => EditHarness._(AppDatabase(NativeDatabase.memory()));
@@ -71,6 +75,8 @@ class EditHarness {
   late final FakeSender sender;
   late final ConflictResolver resolver;
   late final NoopEditScheduler scheduler;
+  late final CookingLogOutbox cookingLogOutbox;
+  late final CookingLogRepository cookingLog;
 
   List<Override> get overrides => overridesWith();
 
@@ -78,6 +84,8 @@ class EditHarness {
   /// overridden once per container, so this must replace the default rather than add a second override).
   List<Override> overridesWith({ConflictResolver? conflictResolver}) => [
         recipesRepositoryProvider.overrideWithValue(repo),
+        cookingLogRepositoryProvider.overrideWithValue(cookingLog),
+        cookingLogOutboxProvider.overrideWithValue(cookingLogOutbox),
         recipeEditorProvider.overrideWithValue(editor),
         editSyncSchedulerProvider.overrideWithValue(scheduler),
         outboxCountsProvider.overrideWith((ref) => outbox.watchCounts()),

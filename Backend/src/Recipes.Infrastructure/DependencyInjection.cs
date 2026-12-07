@@ -118,6 +118,7 @@ public static class DependencyInjection
         services.AddScoped<IIdempotencyStore, IdempotencyStore>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ICookingLogRepository, CookingLogRepository>();
+        services.AddScoped<ICookingLogSyncReader, CookingLogSyncReader>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IShoppingListRepository, ShoppingListRepository>();
         services.AddScoped<IShoppingListSyncReader, ShoppingListRepository>();
