@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_providers.dart';
+import '../api/list_fill_api.dart';
+
 import '../../../core/sync/sync_providers.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../data/shopping_outbox.dart';
@@ -24,3 +27,5 @@ final shoppingHouseholdProvider = Provider<Future<String?> Function()>((ref) {
   final editor = ref.watch(recipeEditorProvider);
   return () async => await shopping.defaultHouseholdId() ?? await editor.defaultHouseholdId();
 });
+
+final listFillApiProvider = Provider<ListFillApi>((ref) => HttpListFillApi(ref.watch(apiClientProvider)));

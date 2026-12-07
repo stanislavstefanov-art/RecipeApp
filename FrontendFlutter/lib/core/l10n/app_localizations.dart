@@ -1693,6 +1693,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A recipe you don\'t have yet'**
   String get suggestUnknownRecipe;
+
+  /// No description provided for @shoppingFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from a recipe or plan'**
+  String get shoppingFill;
+
+  /// No description provided for @shoppingFillRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipe'**
+  String get shoppingFillRecipe;
+
+  /// No description provided for @shoppingFillPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get shoppingFillPlan;
+
+  /// No description provided for @shoppingFillGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get shoppingFillGo;
+
+  /// No description provided for @shoppingFillDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the list.'**
+  String get shoppingFillDone;
 }
 
 class _AppLocalizationsDelegate

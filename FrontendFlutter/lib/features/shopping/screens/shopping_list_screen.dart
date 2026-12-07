@@ -3,13 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/db/app_database.dart';
 import '../../expenses/widgets/ask_expense.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
+import '../../recipes/providers/recipes_providers.dart';
 import '../data/shopping_repository.dart';
+import '../widgets/fill_list_dialog.dart';
 import '../providers/shopping_providers.dart';
 
 class ShoppingListScreen extends ConsumerWidget {
@@ -24,6 +28,32 @@ class ShoppingListScreen extends ConsumerWidget {
     final scheduler = ref.read(editSyncSchedulerProvider);
     await action(repo);
     scheduler.noteEdit();
+  }
+
+  /// Adds a recipe's ingredients, or a whole meal plan's, to this list. The server merges them, so this needs a
+  /// connection: pending changes are sent first (so the server knows this list), then the list is pulled afterwards.
+  Future<void> _fill(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final api = ref.read(listFillApiProvider);
+    final sync = ref.read(syncControllerProvider.notifier);
+    final recipes = [for (final r in await ref.read(recipesRepositoryProvider).watchAll().first) (r.recipe.id, r.recipe.name)];
+    final plans = [for (final p in await ref.read(mealPlanRepositoryProvider).watchPlans().first) (p.plan.id, p.plan.name)];
+    if (!context.mounted) return;
+    final choice = await askFillList(context, recipes: recipes, plans: plans);
+    if (choice == null) return;
+    try {
+      await sync.sync(manual: true);
+      if (choice.isPlan) {
+        await api.addMealPlan(listId, choice.id);
+      } else {
+        await api.addRecipe(listId, choice.id);
+      }
+      await sync.sync(manual: true);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.shoppingFillDone)));
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, e))));
+    }
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -85,6 +115,13 @@ class ShoppingListScreen extends ConsumerWidget {
         title: Text(detail.value?.list.name ?? l10n.shoppingTitle),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/shopping')),
         actions: [
+          if (detail.value != null)
+            IconButton(
+              key: const Key('fill-list'),
+              icon: const Icon(Icons.playlist_add),
+              tooltip: l10n.shoppingFill,
+              onPressed: () => _fill(context, ref),
+            ),
           if (detail.value != null)
             IconButton(
               key: const Key('delete-list'),
