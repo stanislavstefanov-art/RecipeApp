@@ -984,4 +984,58 @@ class AppLocalizationsBg extends AppLocalizations {
   String aiScaledFor(int n) {
     return 'За $n порции:';
   }
+
+  @override
+  String get suggestTitle => 'Предложи план';
+
+  @override
+  String get suggestName => 'Име на плана';
+
+  @override
+  String get suggestDays => 'Дни';
+
+  @override
+  String get suggestStart => 'Започва';
+
+  @override
+  String get suggestMeals => 'Хранения';
+
+  @override
+  String get suggestModeSingle => 'Бързо предложение';
+
+  @override
+  String get suggestModeMulti => 'Няколко асистента';
+
+  @override
+  String get suggestModeReviewed => 'С преглед и проверки';
+
+  @override
+  String get suggestGo => 'Предложи';
+
+  @override
+  String get suggestAccept => 'Създай този план';
+
+  @override
+  String get suggestApprove => 'Одобри и създай';
+
+  @override
+  String get suggestNotes => 'Бележки към прегледа (само ако се поиска)';
+
+  @override
+  String get suggestNone => 'Не са предложени хранения.';
+
+  @override
+  String get suggestChecks => 'Проверки';
+
+  @override
+  String suggestBlocked(String reason) {
+    return 'Проверките спряха този план: $reason';
+  }
+
+  @override
+  String get suggestNeedsHousehold =>
+      'Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.';
+
+  @override
+  String get suggestUnknownRecipe => 'Рецепта, която още нямаш';
 }

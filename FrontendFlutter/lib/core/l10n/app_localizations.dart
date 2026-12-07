@@ -1591,6 +1591,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For {n} servings:'**
   String aiScaledFor(int n);
+
+  /// No description provided for @suggestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a plan'**
+  String get suggestTitle;
+
+  /// No description provided for @suggestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name'**
+  String get suggestName;
+
+  /// No description provided for @suggestDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get suggestDays;
+
+  /// No description provided for @suggestStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get suggestStart;
+
+  /// No description provided for @suggestMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals'**
+  String get suggestMeals;
+
+  /// No description provided for @suggestModeSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick suggestion'**
+  String get suggestModeSingle;
+
+  /// No description provided for @suggestModeMulti.
+  ///
+  /// In en, this message translates to:
+  /// **'Several assistants'**
+  String get suggestModeMulti;
+
+  /// No description provided for @suggestModeReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed, with checks'**
+  String get suggestModeReviewed;
+
+  /// No description provided for @suggestGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest'**
+  String get suggestGo;
+
+  /// No description provided for @suggestAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Create this plan'**
+  String get suggestAccept;
+
+  /// No description provided for @suggestApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve and create'**
+  String get suggestApprove;
+
+  /// No description provided for @suggestNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Review notes (only if asked)'**
+  String get suggestNotes;
+
+  /// No description provided for @suggestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals were suggested.'**
+  String get suggestNone;
+
+  /// No description provided for @suggestChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get suggestChecks;
+
+  /// No description provided for @suggestBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The checks stopped this plan: {reason}'**
+  String suggestBlocked(String reason);
+
+  /// No description provided for @suggestNeedsHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync once so the app knows your household, then try again.'**
+  String get suggestNeedsHousehold;
+
+  /// No description provided for @suggestUnknownRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'A recipe you don\'t have yet'**
+  String get suggestUnknownRecipe;
 }
 
 class _AppLocalizationsDelegate

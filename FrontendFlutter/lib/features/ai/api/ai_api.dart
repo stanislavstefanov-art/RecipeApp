@@ -20,6 +20,23 @@ abstract interface class AiApi {
   Future<RecipeNutrition> nutrition(String recipeId);
 
   Future<ScaledRecipe> scale(String recipeId, {required int from, required int to});
+
+  /// The single or multi-agent suggestion (the reviewed route uses [runWorkflow] instead).
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent});
+
+  Future<WorkflowRun> runWorkflow(PlanRequest request);
+
+  /// Approves a workflow draft; the server returns the final suggestion to accept.
+  Future<PlanSuggestion> approveWorkflow({
+    required String? sessionId,
+    required PlanSuggestion draft,
+    required int days,
+    required List<int> mealTypes,
+    String? notes,
+  });
+
+  /// Creates the plan from a suggestion. Returns the new plan's id.
+  Future<String> acceptPlan({required String name, required String householdId, required PlanSuggestion suggestion});
 }
 
 class HttpAiApi implements AiApi {
@@ -74,4 +91,43 @@ class HttpAiApi implements AiApi {
   @override
   Future<ScaledRecipe> scale(String recipeId, {required int from, required int to}) async => ScaledRecipe.fromJson(
       await _client.postJson('/api/recipes/$recipeId/scale', {'fromServings': from, 'toServings': to}) as Map<String, dynamic>);
+
+  static Map<String, Object?> _body(PlanRequest r) =>
+      {'name': r.name, 'householdId': r.householdId, 'startDate': r.startDate, 'numberOfDays': r.days, 'mealTypes': r.mealTypes};
+
+  @override
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent}) async => PlanSuggestion.fromJson(
+      await _client.postJson(multiAgent ? '/api/meal-plans/suggest/multi-agent' : '/api/meal-plans/suggest', _body(request))
+          as Map<String, dynamic>);
+
+  @override
+  Future<WorkflowRun> runWorkflow(PlanRequest request) async =>
+      WorkflowRun.fromJson(await _client.postJson('/api/meal-plans/workflow/run', _body(request)) as Map<String, dynamic>);
+
+  @override
+  Future<PlanSuggestion> approveWorkflow({
+    required String? sessionId,
+    required PlanSuggestion draft,
+    required int days,
+    required List<int> mealTypes,
+    String? notes,
+  }) async =>
+      PlanSuggestion.fromJson(await _client.postJson('/api/meal-plans/workflow/approve', {
+        'sessionId': sessionId,
+        'draft': draft.raw,
+        'approved': true,
+        'reviewNotes': notes,
+        'numberOfDays': days,
+        'mealTypes': mealTypes,
+      }) as Map<String, dynamic>);
+
+  @override
+  Future<String> acceptPlan({required String name, required String householdId, required PlanSuggestion suggestion}) async {
+    final json = await _client.postJson('/api/meal-plans/accept-suggestion', {
+      'name': name,
+      'householdId': householdId,
+      'entries': suggestion.raw['entries'],
+    }) as Map<String, dynamic>;
+    return (json['mealPlanId'] ?? json['id'] ?? '') as String;
+  }
 }

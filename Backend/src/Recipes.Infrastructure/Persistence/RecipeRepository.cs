@@ -22,10 +22,14 @@ public sealed class RecipeRepository : IRecipeRepository, IRecipeSyncReader, IRe
             .FirstOrDefaultAsync(r => r.Id == id, cancellationToken);
 
     public async Task<IReadOnlyList<Recipe>> GetAllAsync(CancellationToken cancellationToken = default)
-        => await _db.Recipes
+    {
+        // Sorted in memory: ordering by the converted Name column does not translate on the in-memory provider used by
+        // local mock mode. Volumes are small on the free-tier app (same approach as GetByHouseholdIdsAsync).
+        var all = await _db.Recipes
             .AsNoTracking()
-            .OrderBy(r => EF.Property<string>(r, "Name"))
             .ToListAsync(cancellationToken);
+        return all.OrderBy(r => r.Name.Value, StringComparer.OrdinalIgnoreCase).ToList();
+    }
 
     public async Task<IReadOnlyList<Recipe>> GetByHouseholdIdsAsync(
         IReadOnlyList<HouseholdId> householdIds,
