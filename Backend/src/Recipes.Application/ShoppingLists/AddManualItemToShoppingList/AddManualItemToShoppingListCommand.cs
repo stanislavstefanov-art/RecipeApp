@@ -7,4 +7,5 @@ public sealed record AddManualItemToShoppingListCommand(
     Guid ShoppingListId,
     string ProductName,
     decimal Quantity,
-    string Unit) : IRequest<ErrorOr<Success>>;
+    string Unit,
+    Guid? ItemId = null) : IRequest<ErrorOr<Success>>;

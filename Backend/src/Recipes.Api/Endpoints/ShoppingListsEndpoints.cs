@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Recipes.Api.Extensions;
 using Recipes.Application.ShoppingLists.AddItemToShoppingList;
 using Recipes.Application.ShoppingLists.AddRecipeToShoppingList;
@@ -12,6 +13,7 @@ using Recipes.Application.ShoppingLists.MarkShoppingListItemPurchased;
 using Recipes.Application.ShoppingLists.PurchaseShoppingListItem;
 using Recipes.Application.ShoppingLists.AddManualItemToShoppingList;
 using Recipes.Application.ShoppingLists.RemoveShoppingListItem;
+using Recipes.Application.ShoppingLists.SyncShoppingLists;
 
 namespace Recipes.Api.Endpoints;
 
@@ -25,7 +27,7 @@ public static class ShoppingListsEndpoints
 
         group.MapPost("/", async (CreateShoppingListRequest request, ISender sender, CancellationToken ct) =>
         {
-            var result = await sender.Send(new CreateShoppingListCommand(request.Name, request.HouseholdId), ct);
+            var result = await sender.Send(new CreateShoppingListCommand(request.Name, request.HouseholdId, request.Id), ct);
             return result.ToHttpResult(response => Results.Created($"/api/shopping-lists/{response.Id}", response));
         });
 
@@ -55,7 +57,8 @@ public static class ShoppingListsEndpoints
                     shoppingListId,
                     request.ProductName,
                     request.Quantity,
-                    request.Unit),
+                    request.Unit,
+                    request.Id),
                 ct);
 
             return result.ToHttpResult(_ => Results.NoContent());
@@ -94,6 +97,12 @@ public static class ShoppingListsEndpoints
                 ct);
 
             return result.ToHttpResult(_ => Results.NoContent());
+        });
+
+        group.MapGet("/sync", async (DateTimeOffset? changedSince, [FromQuery] Guid[]? ids, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new SyncShoppingListsQuery(changedSince, ids), ct);
+            return result.ToHttpResult(sync => Results.Ok(sync));
         });
 
         group.MapGet("/{shoppingListId:guid}", async (
@@ -158,8 +167,8 @@ public static class ShoppingListsEndpoints
     }
 }
 
-public sealed record CreateShoppingListRequest(string Name, Guid HouseholdId);
+public sealed record CreateShoppingListRequest(string Name, Guid HouseholdId, Guid? Id = null);
 public sealed record AddShoppingListItemRequest(Guid ProductId, decimal Quantity, string Unit);
-public sealed record AddManualShoppingListItemRequest(string ProductName, decimal Quantity, string Unit);
+public sealed record AddManualShoppingListItemRequest(string ProductName, decimal Quantity, string Unit, Guid? Id = null);
 public sealed record AddRecipesToShoppingListRequest(IReadOnlyList<Guid> RecipeIds);
 public sealed record PurchaseShoppingListItemRequest(decimal Amount, string Currency, DateOnly ExpenseDate, string? Description);

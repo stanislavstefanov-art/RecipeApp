@@ -120,6 +120,7 @@ public static class DependencyInjection
         services.AddScoped<ICookingLogRepository, CookingLogRepository>();
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IShoppingListRepository, ShoppingListRepository>();
+        services.AddScoped<IShoppingListSyncReader, ShoppingListRepository>();
         services.AddScoped<IMealPlanRepository, MealPlanRepository>();
         services.AddScoped<IExpenseRepository, ExpenseRepository>();
         services.AddScoped<IPersonRepository, PersonRepository>();
