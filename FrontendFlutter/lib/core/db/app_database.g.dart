@@ -5292,6 +5292,1399 @@ class CookingLogOutboxCommandsCompanion
   }
 }
 
+class $MealPlansTable extends MealPlans
+    with TableInfo<$MealPlansTable, MealPlanRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MealPlansTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _householdIdMeta = const VerificationMeta(
+    'householdId',
+  );
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+    'household_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, householdId, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meal_plans';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MealPlanRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('household_id')) {
+      context.handle(
+        _householdIdMeta,
+        householdId.isAcceptableOrUnknown(
+          data['household_id']!,
+          _householdIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MealPlanRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MealPlanRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      householdId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}household_id'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MealPlansTable createAlias(String alias) {
+    return $MealPlansTable(attachedDatabase, alias);
+  }
+}
+
+class MealPlanRow extends DataClass implements Insertable<MealPlanRow> {
+  final String id;
+  final String name;
+  final String? householdId;
+  final DateTime updatedAt;
+  const MealPlanRow({
+    required this.id,
+    required this.name,
+    this.householdId,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || householdId != null) {
+      map['household_id'] = Variable<String>(householdId);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  MealPlansCompanion toCompanion(bool nullToAbsent) {
+    return MealPlansCompanion(
+      id: Value(id),
+      name: Value(name),
+      householdId: householdId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(householdId),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MealPlanRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MealPlanRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      householdId: serializer.fromJson<String?>(json['householdId']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'householdId': serializer.toJson<String?>(householdId),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  MealPlanRow copyWith({
+    String? id,
+    String? name,
+    Value<String?> householdId = const Value.absent(),
+    DateTime? updatedAt,
+  }) => MealPlanRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    householdId: householdId.present ? householdId.value : this.householdId,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MealPlanRow copyWithCompanion(MealPlansCompanion data) {
+    return MealPlanRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      householdId: data.householdId.present
+          ? data.householdId.value
+          : this.householdId,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlanRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('householdId: $householdId, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, householdId, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MealPlanRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.householdId == this.householdId &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MealPlansCompanion extends UpdateCompanion<MealPlanRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String?> householdId;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const MealPlansCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.householdId = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MealPlansCompanion.insert({
+    required String id,
+    required String name,
+    this.householdId = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       updatedAt = Value(updatedAt);
+  static Insertable<MealPlanRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? householdId,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (householdId != null) 'household_id': householdId,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MealPlansCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? householdId,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return MealPlansCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      householdId: householdId ?? this.householdId,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlansCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('householdId: $householdId, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MealPlanEntriesTable extends MealPlanEntries
+    with TableInfo<$MealPlanEntriesTable, MealPlanEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MealPlanEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<String> planId = GeneratedColumn<String>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recipeIdMeta = const VerificationMeta(
+    'recipeId',
+  );
+  @override
+  late final GeneratedColumn<String> recipeId = GeneratedColumn<String>(
+    'recipe_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recipeNameMeta = const VerificationMeta(
+    'recipeName',
+  );
+  @override
+  late final GeneratedColumn<String> recipeName = GeneratedColumn<String>(
+    'recipe_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _saladRecipeNameMeta = const VerificationMeta(
+    'saladRecipeName',
+  );
+  @override
+  late final GeneratedColumn<String> saladRecipeName = GeneratedColumn<String>(
+    'salad_recipe_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _plannedDateMeta = const VerificationMeta(
+    'plannedDate',
+  );
+  @override
+  late final GeneratedColumn<String> plannedDate = GeneratedColumn<String>(
+    'planned_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mealTypeMeta = const VerificationMeta(
+    'mealType',
+  );
+  @override
+  late final GeneratedColumn<int> mealType = GeneratedColumn<int>(
+    'meal_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scopeMeta = const VerificationMeta('scope');
+  @override
+  late final GeneratedColumn<int> scope = GeneratedColumn<int>(
+    'scope',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _peopleMeta = const VerificationMeta('people');
+  @override
+  late final GeneratedColumn<String> people = GeneratedColumn<String>(
+    'people',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    planId,
+    recipeId,
+    recipeName,
+    saladRecipeName,
+    plannedDate,
+    mealType,
+    scope,
+    people,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meal_plan_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MealPlanEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(
+        _planIdMeta,
+        planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('recipe_id')) {
+      context.handle(
+        _recipeIdMeta,
+        recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recipeIdMeta);
+    }
+    if (data.containsKey('recipe_name')) {
+      context.handle(
+        _recipeNameMeta,
+        recipeName.isAcceptableOrUnknown(data['recipe_name']!, _recipeNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recipeNameMeta);
+    }
+    if (data.containsKey('salad_recipe_name')) {
+      context.handle(
+        _saladRecipeNameMeta,
+        saladRecipeName.isAcceptableOrUnknown(
+          data['salad_recipe_name']!,
+          _saladRecipeNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('planned_date')) {
+      context.handle(
+        _plannedDateMeta,
+        plannedDate.isAcceptableOrUnknown(
+          data['planned_date']!,
+          _plannedDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_plannedDateMeta);
+    }
+    if (data.containsKey('meal_type')) {
+      context.handle(
+        _mealTypeMeta,
+        mealType.isAcceptableOrUnknown(data['meal_type']!, _mealTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mealTypeMeta);
+    }
+    if (data.containsKey('scope')) {
+      context.handle(
+        _scopeMeta,
+        scope.isAcceptableOrUnknown(data['scope']!, _scopeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scopeMeta);
+    }
+    if (data.containsKey('people')) {
+      context.handle(
+        _peopleMeta,
+        people.isAcceptableOrUnknown(data['people']!, _peopleMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MealPlanEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MealPlanEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      recipeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recipe_id'],
+      )!,
+      recipeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recipe_name'],
+      )!,
+      saladRecipeName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}salad_recipe_name'],
+      ),
+      plannedDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}planned_date'],
+      )!,
+      mealType: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}meal_type'],
+      )!,
+      scope: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scope'],
+      )!,
+      people: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}people'],
+      )!,
+    );
+  }
+
+  @override
+  $MealPlanEntriesTable createAlias(String alias) {
+    return $MealPlanEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class MealPlanEntryRow extends DataClass
+    implements Insertable<MealPlanEntryRow> {
+  final String id;
+  final String planId;
+  final String recipeId;
+  final String recipeName;
+  final String? saladRecipeName;
+  final String plannedDate;
+  final int mealType;
+  final int scope;
+  final String people;
+  const MealPlanEntryRow({
+    required this.id,
+    required this.planId,
+    required this.recipeId,
+    required this.recipeName,
+    this.saladRecipeName,
+    required this.plannedDate,
+    required this.mealType,
+    required this.scope,
+    required this.people,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['plan_id'] = Variable<String>(planId);
+    map['recipe_id'] = Variable<String>(recipeId);
+    map['recipe_name'] = Variable<String>(recipeName);
+    if (!nullToAbsent || saladRecipeName != null) {
+      map['salad_recipe_name'] = Variable<String>(saladRecipeName);
+    }
+    map['planned_date'] = Variable<String>(plannedDate);
+    map['meal_type'] = Variable<int>(mealType);
+    map['scope'] = Variable<int>(scope);
+    map['people'] = Variable<String>(people);
+    return map;
+  }
+
+  MealPlanEntriesCompanion toCompanion(bool nullToAbsent) {
+    return MealPlanEntriesCompanion(
+      id: Value(id),
+      planId: Value(planId),
+      recipeId: Value(recipeId),
+      recipeName: Value(recipeName),
+      saladRecipeName: saladRecipeName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(saladRecipeName),
+      plannedDate: Value(plannedDate),
+      mealType: Value(mealType),
+      scope: Value(scope),
+      people: Value(people),
+    );
+  }
+
+  factory MealPlanEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MealPlanEntryRow(
+      id: serializer.fromJson<String>(json['id']),
+      planId: serializer.fromJson<String>(json['planId']),
+      recipeId: serializer.fromJson<String>(json['recipeId']),
+      recipeName: serializer.fromJson<String>(json['recipeName']),
+      saladRecipeName: serializer.fromJson<String?>(json['saladRecipeName']),
+      plannedDate: serializer.fromJson<String>(json['plannedDate']),
+      mealType: serializer.fromJson<int>(json['mealType']),
+      scope: serializer.fromJson<int>(json['scope']),
+      people: serializer.fromJson<String>(json['people']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'planId': serializer.toJson<String>(planId),
+      'recipeId': serializer.toJson<String>(recipeId),
+      'recipeName': serializer.toJson<String>(recipeName),
+      'saladRecipeName': serializer.toJson<String?>(saladRecipeName),
+      'plannedDate': serializer.toJson<String>(plannedDate),
+      'mealType': serializer.toJson<int>(mealType),
+      'scope': serializer.toJson<int>(scope),
+      'people': serializer.toJson<String>(people),
+    };
+  }
+
+  MealPlanEntryRow copyWith({
+    String? id,
+    String? planId,
+    String? recipeId,
+    String? recipeName,
+    Value<String?> saladRecipeName = const Value.absent(),
+    String? plannedDate,
+    int? mealType,
+    int? scope,
+    String? people,
+  }) => MealPlanEntryRow(
+    id: id ?? this.id,
+    planId: planId ?? this.planId,
+    recipeId: recipeId ?? this.recipeId,
+    recipeName: recipeName ?? this.recipeName,
+    saladRecipeName: saladRecipeName.present
+        ? saladRecipeName.value
+        : this.saladRecipeName,
+    plannedDate: plannedDate ?? this.plannedDate,
+    mealType: mealType ?? this.mealType,
+    scope: scope ?? this.scope,
+    people: people ?? this.people,
+  );
+  MealPlanEntryRow copyWithCompanion(MealPlanEntriesCompanion data) {
+    return MealPlanEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
+      recipeName: data.recipeName.present
+          ? data.recipeName.value
+          : this.recipeName,
+      saladRecipeName: data.saladRecipeName.present
+          ? data.saladRecipeName.value
+          : this.saladRecipeName,
+      plannedDate: data.plannedDate.present
+          ? data.plannedDate.value
+          : this.plannedDate,
+      mealType: data.mealType.present ? data.mealType.value : this.mealType,
+      scope: data.scope.present ? data.scope.value : this.scope,
+      people: data.people.present ? data.people.value : this.people,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlanEntryRow(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('recipeName: $recipeName, ')
+          ..write('saladRecipeName: $saladRecipeName, ')
+          ..write('plannedDate: $plannedDate, ')
+          ..write('mealType: $mealType, ')
+          ..write('scope: $scope, ')
+          ..write('people: $people')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    planId,
+    recipeId,
+    recipeName,
+    saladRecipeName,
+    plannedDate,
+    mealType,
+    scope,
+    people,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MealPlanEntryRow &&
+          other.id == this.id &&
+          other.planId == this.planId &&
+          other.recipeId == this.recipeId &&
+          other.recipeName == this.recipeName &&
+          other.saladRecipeName == this.saladRecipeName &&
+          other.plannedDate == this.plannedDate &&
+          other.mealType == this.mealType &&
+          other.scope == this.scope &&
+          other.people == this.people);
+}
+
+class MealPlanEntriesCompanion extends UpdateCompanion<MealPlanEntryRow> {
+  final Value<String> id;
+  final Value<String> planId;
+  final Value<String> recipeId;
+  final Value<String> recipeName;
+  final Value<String?> saladRecipeName;
+  final Value<String> plannedDate;
+  final Value<int> mealType;
+  final Value<int> scope;
+  final Value<String> people;
+  final Value<int> rowid;
+  const MealPlanEntriesCompanion({
+    this.id = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.recipeId = const Value.absent(),
+    this.recipeName = const Value.absent(),
+    this.saladRecipeName = const Value.absent(),
+    this.plannedDate = const Value.absent(),
+    this.mealType = const Value.absent(),
+    this.scope = const Value.absent(),
+    this.people = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MealPlanEntriesCompanion.insert({
+    required String id,
+    required String planId,
+    required String recipeId,
+    required String recipeName,
+    this.saladRecipeName = const Value.absent(),
+    required String plannedDate,
+    required int mealType,
+    required int scope,
+    this.people = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       planId = Value(planId),
+       recipeId = Value(recipeId),
+       recipeName = Value(recipeName),
+       plannedDate = Value(plannedDate),
+       mealType = Value(mealType),
+       scope = Value(scope);
+  static Insertable<MealPlanEntryRow> custom({
+    Expression<String>? id,
+    Expression<String>? planId,
+    Expression<String>? recipeId,
+    Expression<String>? recipeName,
+    Expression<String>? saladRecipeName,
+    Expression<String>? plannedDate,
+    Expression<int>? mealType,
+    Expression<int>? scope,
+    Expression<String>? people,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (planId != null) 'plan_id': planId,
+      if (recipeId != null) 'recipe_id': recipeId,
+      if (recipeName != null) 'recipe_name': recipeName,
+      if (saladRecipeName != null) 'salad_recipe_name': saladRecipeName,
+      if (plannedDate != null) 'planned_date': plannedDate,
+      if (mealType != null) 'meal_type': mealType,
+      if (scope != null) 'scope': scope,
+      if (people != null) 'people': people,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MealPlanEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? planId,
+    Value<String>? recipeId,
+    Value<String>? recipeName,
+    Value<String?>? saladRecipeName,
+    Value<String>? plannedDate,
+    Value<int>? mealType,
+    Value<int>? scope,
+    Value<String>? people,
+    Value<int>? rowid,
+  }) {
+    return MealPlanEntriesCompanion(
+      id: id ?? this.id,
+      planId: planId ?? this.planId,
+      recipeId: recipeId ?? this.recipeId,
+      recipeName: recipeName ?? this.recipeName,
+      saladRecipeName: saladRecipeName ?? this.saladRecipeName,
+      plannedDate: plannedDate ?? this.plannedDate,
+      mealType: mealType ?? this.mealType,
+      scope: scope ?? this.scope,
+      people: people ?? this.people,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<String>(planId.value);
+    }
+    if (recipeId.present) {
+      map['recipe_id'] = Variable<String>(recipeId.value);
+    }
+    if (recipeName.present) {
+      map['recipe_name'] = Variable<String>(recipeName.value);
+    }
+    if (saladRecipeName.present) {
+      map['salad_recipe_name'] = Variable<String>(saladRecipeName.value);
+    }
+    if (plannedDate.present) {
+      map['planned_date'] = Variable<String>(plannedDate.value);
+    }
+    if (mealType.present) {
+      map['meal_type'] = Variable<int>(mealType.value);
+    }
+    if (scope.present) {
+      map['scope'] = Variable<int>(scope.value);
+    }
+    if (people.present) {
+      map['people'] = Variable<String>(people.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlanEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('planId: $planId, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('recipeName: $recipeName, ')
+          ..write('saladRecipeName: $saladRecipeName, ')
+          ..write('plannedDate: $plannedDate, ')
+          ..write('mealType: $mealType, ')
+          ..write('scope: $scope, ')
+          ..write('people: $people, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MealPlanOutboxCommandsTable extends MealPlanOutboxCommands
+    with TableInfo<$MealPlanOutboxCommandsTable, MealPlanOutboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MealPlanOutboxCommandsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planIdMeta = const VerificationMeta('planId');
+  @override
+  late final GeneratedColumn<String> planId = GeneratedColumn<String>(
+    'plan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pending'),
+  );
+  static const VerificationMeta _errorMessageMeta = const VerificationMeta(
+    'errorMessage',
+  );
+  @override
+  late final GeneratedColumn<String> errorMessage = GeneratedColumn<String>(
+    'error_message',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    type,
+    planId,
+    payload,
+    idempotencyKey,
+    status,
+    errorMessage,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meal_plan_outbox_commands';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MealPlanOutboxRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('plan_id')) {
+      context.handle(
+        _planIdMeta,
+        planId.isAcceptableOrUnknown(data['plan_id']!, _planIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_planIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('error_message')) {
+      context.handle(
+        _errorMessageMeta,
+        errorMessage.isAcceptableOrUnknown(
+          data['error_message']!,
+          _errorMessageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MealPlanOutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MealPlanOutboxRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      planId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      errorMessage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error_message'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MealPlanOutboxCommandsTable createAlias(String alias) {
+    return $MealPlanOutboxCommandsTable(attachedDatabase, alias);
+  }
+}
+
+class MealPlanOutboxRow extends DataClass
+    implements Insertable<MealPlanOutboxRow> {
+  final int id;
+
+  /// A `MealPlanCommandType` name.
+  final String type;
+  final String planId;
+  final String payload;
+  final String idempotencyKey;
+
+  /// `pending` or `rejected`. A rejected command blocks later commands for the same plan until dismissed.
+  final String status;
+  final String? errorMessage;
+  final DateTime createdAt;
+  const MealPlanOutboxRow({
+    required this.id,
+    required this.type,
+    required this.planId,
+    required this.payload,
+    required this.idempotencyKey,
+    required this.status,
+    this.errorMessage,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['type'] = Variable<String>(type);
+    map['plan_id'] = Variable<String>(planId);
+    map['payload'] = Variable<String>(payload);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || errorMessage != null) {
+      map['error_message'] = Variable<String>(errorMessage);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  MealPlanOutboxCommandsCompanion toCompanion(bool nullToAbsent) {
+    return MealPlanOutboxCommandsCompanion(
+      id: Value(id),
+      type: Value(type),
+      planId: Value(planId),
+      payload: Value(payload),
+      idempotencyKey: Value(idempotencyKey),
+      status: Value(status),
+      errorMessage: errorMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorMessage),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory MealPlanOutboxRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MealPlanOutboxRow(
+      id: serializer.fromJson<int>(json['id']),
+      type: serializer.fromJson<String>(json['type']),
+      planId: serializer.fromJson<String>(json['planId']),
+      payload: serializer.fromJson<String>(json['payload']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      status: serializer.fromJson<String>(json['status']),
+      errorMessage: serializer.fromJson<String?>(json['errorMessage']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'type': serializer.toJson<String>(type),
+      'planId': serializer.toJson<String>(planId),
+      'payload': serializer.toJson<String>(payload),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'status': serializer.toJson<String>(status),
+      'errorMessage': serializer.toJson<String?>(errorMessage),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  MealPlanOutboxRow copyWith({
+    int? id,
+    String? type,
+    String? planId,
+    String? payload,
+    String? idempotencyKey,
+    String? status,
+    Value<String?> errorMessage = const Value.absent(),
+    DateTime? createdAt,
+  }) => MealPlanOutboxRow(
+    id: id ?? this.id,
+    type: type ?? this.type,
+    planId: planId ?? this.planId,
+    payload: payload ?? this.payload,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    status: status ?? this.status,
+    errorMessage: errorMessage.present ? errorMessage.value : this.errorMessage,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  MealPlanOutboxRow copyWithCompanion(MealPlanOutboxCommandsCompanion data) {
+    return MealPlanOutboxRow(
+      id: data.id.present ? data.id.value : this.id,
+      type: data.type.present ? data.type.value : this.type,
+      planId: data.planId.present ? data.planId.value : this.planId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      status: data.status.present ? data.status.value : this.status,
+      errorMessage: data.errorMessage.present
+          ? data.errorMessage.value
+          : this.errorMessage,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlanOutboxRow(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('planId: $planId, ')
+          ..write('payload: $payload, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('status: $status, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    type,
+    planId,
+    payload,
+    idempotencyKey,
+    status,
+    errorMessage,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MealPlanOutboxRow &&
+          other.id == this.id &&
+          other.type == this.type &&
+          other.planId == this.planId &&
+          other.payload == this.payload &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.status == this.status &&
+          other.errorMessage == this.errorMessage &&
+          other.createdAt == this.createdAt);
+}
+
+class MealPlanOutboxCommandsCompanion
+    extends UpdateCompanion<MealPlanOutboxRow> {
+  final Value<int> id;
+  final Value<String> type;
+  final Value<String> planId;
+  final Value<String> payload;
+  final Value<String> idempotencyKey;
+  final Value<String> status;
+  final Value<String?> errorMessage;
+  final Value<DateTime> createdAt;
+  const MealPlanOutboxCommandsCompanion({
+    this.id = const Value.absent(),
+    this.type = const Value.absent(),
+    this.planId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.status = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  MealPlanOutboxCommandsCompanion.insert({
+    this.id = const Value.absent(),
+    required String type,
+    required String planId,
+    required String payload,
+    required String idempotencyKey,
+    this.status = const Value.absent(),
+    this.errorMessage = const Value.absent(),
+    required DateTime createdAt,
+  }) : type = Value(type),
+       planId = Value(planId),
+       payload = Value(payload),
+       idempotencyKey = Value(idempotencyKey),
+       createdAt = Value(createdAt);
+  static Insertable<MealPlanOutboxRow> custom({
+    Expression<int>? id,
+    Expression<String>? type,
+    Expression<String>? planId,
+    Expression<String>? payload,
+    Expression<String>? idempotencyKey,
+    Expression<String>? status,
+    Expression<String>? errorMessage,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (planId != null) 'plan_id': planId,
+      if (payload != null) 'payload': payload,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (status != null) 'status': status,
+      if (errorMessage != null) 'error_message': errorMessage,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  MealPlanOutboxCommandsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? type,
+    Value<String>? planId,
+    Value<String>? payload,
+    Value<String>? idempotencyKey,
+    Value<String>? status,
+    Value<String?>? errorMessage,
+    Value<DateTime>? createdAt,
+  }) {
+    return MealPlanOutboxCommandsCompanion(
+      id: id ?? this.id,
+      type: type ?? this.type,
+      planId: planId ?? this.planId,
+      payload: payload ?? this.payload,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      status: status ?? this.status,
+      errorMessage: errorMessage ?? this.errorMessage,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (planId.present) {
+      map['plan_id'] = Variable<String>(planId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (errorMessage.present) {
+      map['error_message'] = Variable<String>(errorMessage.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MealPlanOutboxCommandsCompanion(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('planId: $planId, ')
+          ..write('payload: $payload, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('status: $status, ')
+          ..write('errorMessage: $errorMessage, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5310,6 +6703,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $CookingLogEntriesTable(this);
   late final $CookingLogOutboxCommandsTable cookingLogOutboxCommands =
       $CookingLogOutboxCommandsTable(this);
+  late final $MealPlansTable mealPlans = $MealPlansTable(this);
+  late final $MealPlanEntriesTable mealPlanEntries = $MealPlanEntriesTable(
+    this,
+  );
+  late final $MealPlanOutboxCommandsTable mealPlanOutboxCommands =
+      $MealPlanOutboxCommandsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5326,6 +6725,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     shoppingOutboxCommands,
     cookingLogEntries,
     cookingLogOutboxCommands,
+    mealPlans,
+    mealPlanEntries,
+    mealPlanOutboxCommands,
   ];
 }
 
@@ -8176,6 +9578,780 @@ typedef $$CookingLogOutboxCommandsTableProcessedTableManager =
       CookingLogOutboxRow,
       PrefetchHooks Function()
     >;
+typedef $$MealPlansTableCreateCompanionBuilder =
+    MealPlansCompanion Function({
+      required String id,
+      required String name,
+      Value<String?> householdId,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$MealPlansTableUpdateCompanionBuilder =
+    MealPlansCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String?> householdId,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$MealPlansTableFilterComposer
+    extends Composer<_$AppDatabase, $MealPlansTable> {
+  $$MealPlansTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MealPlansTableOrderingComposer
+    extends Composer<_$AppDatabase, $MealPlansTable> {
+  $$MealPlansTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MealPlansTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MealPlansTable> {
+  $$MealPlansTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get householdId => $composableBuilder(
+    column: $table.householdId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$MealPlansTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MealPlansTable,
+          MealPlanRow,
+          $$MealPlansTableFilterComposer,
+          $$MealPlansTableOrderingComposer,
+          $$MealPlansTableAnnotationComposer,
+          $$MealPlansTableCreateCompanionBuilder,
+          $$MealPlansTableUpdateCompanionBuilder,
+          (
+            MealPlanRow,
+            BaseReferences<_$AppDatabase, $MealPlansTable, MealPlanRow>,
+          ),
+          MealPlanRow,
+          PrefetchHooks Function()
+        > {
+  $$MealPlansTableTableManager(_$AppDatabase db, $MealPlansTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MealPlansTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MealPlansTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MealPlansTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> householdId = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MealPlansCompanion(
+                id: id,
+                name: name,
+                householdId: householdId,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String?> householdId = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MealPlansCompanion.insert(
+                id: id,
+                name: name,
+                householdId: householdId,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MealPlansTable, MealPlanRow>(table),
+                  BaseReferences<_$AppDatabase, $MealPlansTable, MealPlanRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MealPlansTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MealPlansTable,
+      MealPlanRow,
+      $$MealPlansTableFilterComposer,
+      $$MealPlansTableOrderingComposer,
+      $$MealPlansTableAnnotationComposer,
+      $$MealPlansTableCreateCompanionBuilder,
+      $$MealPlansTableUpdateCompanionBuilder,
+      (
+        MealPlanRow,
+        BaseReferences<_$AppDatabase, $MealPlansTable, MealPlanRow>,
+      ),
+      MealPlanRow,
+      PrefetchHooks Function()
+    >;
+typedef $$MealPlanEntriesTableCreateCompanionBuilder =
+    MealPlanEntriesCompanion Function({
+      required String id,
+      required String planId,
+      required String recipeId,
+      required String recipeName,
+      Value<String?> saladRecipeName,
+      required String plannedDate,
+      required int mealType,
+      required int scope,
+      Value<String> people,
+      Value<int> rowid,
+    });
+typedef $$MealPlanEntriesTableUpdateCompanionBuilder =
+    MealPlanEntriesCompanion Function({
+      Value<String> id,
+      Value<String> planId,
+      Value<String> recipeId,
+      Value<String> recipeName,
+      Value<String?> saladRecipeName,
+      Value<String> plannedDate,
+      Value<int> mealType,
+      Value<int> scope,
+      Value<String> people,
+      Value<int> rowid,
+    });
+
+class $$MealPlanEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $MealPlanEntriesTable> {
+  $$MealPlanEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recipeName => $composableBuilder(
+    column: $table.recipeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get saladRecipeName => $composableBuilder(
+    column: $table.saladRecipeName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get plannedDate => $composableBuilder(
+    column: $table.plannedDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get mealType => $composableBuilder(
+    column: $table.mealType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scope => $composableBuilder(
+    column: $table.scope,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get people => $composableBuilder(
+    column: $table.people,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MealPlanEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MealPlanEntriesTable> {
+  $$MealPlanEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recipeName => $composableBuilder(
+    column: $table.recipeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get saladRecipeName => $composableBuilder(
+    column: $table.saladRecipeName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get plannedDate => $composableBuilder(
+    column: $table.plannedDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mealType => $composableBuilder(
+    column: $table.mealType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scope => $composableBuilder(
+    column: $table.scope,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get people => $composableBuilder(
+    column: $table.people,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MealPlanEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MealPlanEntriesTable> {
+  $$MealPlanEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get planId =>
+      $composableBuilder(column: $table.planId, builder: (column) => column);
+
+  GeneratedColumn<String> get recipeId =>
+      $composableBuilder(column: $table.recipeId, builder: (column) => column);
+
+  GeneratedColumn<String> get recipeName => $composableBuilder(
+    column: $table.recipeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get saladRecipeName => $composableBuilder(
+    column: $table.saladRecipeName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get plannedDate => $composableBuilder(
+    column: $table.plannedDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get mealType =>
+      $composableBuilder(column: $table.mealType, builder: (column) => column);
+
+  GeneratedColumn<int> get scope =>
+      $composableBuilder(column: $table.scope, builder: (column) => column);
+
+  GeneratedColumn<String> get people =>
+      $composableBuilder(column: $table.people, builder: (column) => column);
+}
+
+class $$MealPlanEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MealPlanEntriesTable,
+          MealPlanEntryRow,
+          $$MealPlanEntriesTableFilterComposer,
+          $$MealPlanEntriesTableOrderingComposer,
+          $$MealPlanEntriesTableAnnotationComposer,
+          $$MealPlanEntriesTableCreateCompanionBuilder,
+          $$MealPlanEntriesTableUpdateCompanionBuilder,
+          (
+            MealPlanEntryRow,
+            BaseReferences<
+              _$AppDatabase,
+              $MealPlanEntriesTable,
+              MealPlanEntryRow
+            >,
+          ),
+          MealPlanEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$MealPlanEntriesTableTableManager(
+    _$AppDatabase db,
+    $MealPlanEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MealPlanEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MealPlanEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MealPlanEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> planId = const Value.absent(),
+                Value<String> recipeId = const Value.absent(),
+                Value<String> recipeName = const Value.absent(),
+                Value<String?> saladRecipeName = const Value.absent(),
+                Value<String> plannedDate = const Value.absent(),
+                Value<int> mealType = const Value.absent(),
+                Value<int> scope = const Value.absent(),
+                Value<String> people = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MealPlanEntriesCompanion(
+                id: id,
+                planId: planId,
+                recipeId: recipeId,
+                recipeName: recipeName,
+                saladRecipeName: saladRecipeName,
+                plannedDate: plannedDate,
+                mealType: mealType,
+                scope: scope,
+                people: people,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String planId,
+                required String recipeId,
+                required String recipeName,
+                Value<String?> saladRecipeName = const Value.absent(),
+                required String plannedDate,
+                required int mealType,
+                required int scope,
+                Value<String> people = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MealPlanEntriesCompanion.insert(
+                id: id,
+                planId: planId,
+                recipeId: recipeId,
+                recipeName: recipeName,
+                saladRecipeName: saladRecipeName,
+                plannedDate: plannedDate,
+                mealType: mealType,
+                scope: scope,
+                people: people,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MealPlanEntriesTable, MealPlanEntryRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $MealPlanEntriesTable,
+                    MealPlanEntryRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MealPlanEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MealPlanEntriesTable,
+      MealPlanEntryRow,
+      $$MealPlanEntriesTableFilterComposer,
+      $$MealPlanEntriesTableOrderingComposer,
+      $$MealPlanEntriesTableAnnotationComposer,
+      $$MealPlanEntriesTableCreateCompanionBuilder,
+      $$MealPlanEntriesTableUpdateCompanionBuilder,
+      (
+        MealPlanEntryRow,
+        BaseReferences<_$AppDatabase, $MealPlanEntriesTable, MealPlanEntryRow>,
+      ),
+      MealPlanEntryRow,
+      PrefetchHooks Function()
+    >;
+typedef $$MealPlanOutboxCommandsTableCreateCompanionBuilder =
+    MealPlanOutboxCommandsCompanion Function({
+      Value<int> id,
+      required String type,
+      required String planId,
+      required String payload,
+      required String idempotencyKey,
+      Value<String> status,
+      Value<String?> errorMessage,
+      required DateTime createdAt,
+    });
+typedef $$MealPlanOutboxCommandsTableUpdateCompanionBuilder =
+    MealPlanOutboxCommandsCompanion Function({
+      Value<int> id,
+      Value<String> type,
+      Value<String> planId,
+      Value<String> payload,
+      Value<String> idempotencyKey,
+      Value<String> status,
+      Value<String?> errorMessage,
+      Value<DateTime> createdAt,
+    });
+
+class $$MealPlanOutboxCommandsTableFilterComposer
+    extends Composer<_$AppDatabase, $MealPlanOutboxCommandsTable> {
+  $$MealPlanOutboxCommandsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MealPlanOutboxCommandsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MealPlanOutboxCommandsTable> {
+  $$MealPlanOutboxCommandsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planId => $composableBuilder(
+    column: $table.planId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MealPlanOutboxCommandsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MealPlanOutboxCommandsTable> {
+  $$MealPlanOutboxCommandsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get planId =>
+      $composableBuilder(column: $table.planId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get errorMessage => $composableBuilder(
+    column: $table.errorMessage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$MealPlanOutboxCommandsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MealPlanOutboxCommandsTable,
+          MealPlanOutboxRow,
+          $$MealPlanOutboxCommandsTableFilterComposer,
+          $$MealPlanOutboxCommandsTableOrderingComposer,
+          $$MealPlanOutboxCommandsTableAnnotationComposer,
+          $$MealPlanOutboxCommandsTableCreateCompanionBuilder,
+          $$MealPlanOutboxCommandsTableUpdateCompanionBuilder,
+          (
+            MealPlanOutboxRow,
+            BaseReferences<
+              _$AppDatabase,
+              $MealPlanOutboxCommandsTable,
+              MealPlanOutboxRow
+            >,
+          ),
+          MealPlanOutboxRow,
+          PrefetchHooks Function()
+        > {
+  $$MealPlanOutboxCommandsTableTableManager(
+    _$AppDatabase db,
+    $MealPlanOutboxCommandsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MealPlanOutboxCommandsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$MealPlanOutboxCommandsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$MealPlanOutboxCommandsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> planId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> errorMessage = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => MealPlanOutboxCommandsCompanion(
+                id: id,
+                type: type,
+                planId: planId,
+                payload: payload,
+                idempotencyKey: idempotencyKey,
+                status: status,
+                errorMessage: errorMessage,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String type,
+                required String planId,
+                required String payload,
+                required String idempotencyKey,
+                Value<String> status = const Value.absent(),
+                Value<String?> errorMessage = const Value.absent(),
+                required DateTime createdAt,
+              }) => MealPlanOutboxCommandsCompanion.insert(
+                id: id,
+                type: type,
+                planId: planId,
+                payload: payload,
+                idempotencyKey: idempotencyKey,
+                status: status,
+                errorMessage: errorMessage,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MealPlanOutboxCommandsTable, MealPlanOutboxRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $MealPlanOutboxCommandsTable,
+                    MealPlanOutboxRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MealPlanOutboxCommandsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MealPlanOutboxCommandsTable,
+      MealPlanOutboxRow,
+      $$MealPlanOutboxCommandsTableFilterComposer,
+      $$MealPlanOutboxCommandsTableOrderingComposer,
+      $$MealPlanOutboxCommandsTableAnnotationComposer,
+      $$MealPlanOutboxCommandsTableCreateCompanionBuilder,
+      $$MealPlanOutboxCommandsTableUpdateCompanionBuilder,
+      (
+        MealPlanOutboxRow,
+        BaseReferences<
+          _$AppDatabase,
+          $MealPlanOutboxCommandsTable,
+          MealPlanOutboxRow
+        >,
+      ),
+      MealPlanOutboxRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8207,5 +10383,14 @@ class $AppDatabaseManager {
       $$CookingLogOutboxCommandsTableTableManager(
         _db,
         _db.cookingLogOutboxCommands,
+      );
+  $$MealPlansTableTableManager get mealPlans =>
+      $$MealPlansTableTableManager(_db, _db.mealPlans);
+  $$MealPlanEntriesTableTableManager get mealPlanEntries =>
+      $$MealPlanEntriesTableTableManager(_db, _db.mealPlanEntries);
+  $$MealPlanOutboxCommandsTableTableManager get mealPlanOutboxCommands =>
+      $$MealPlanOutboxCommandsTableTableManager(
+        _db,
+        _db.mealPlanOutboxCommands,
       );
 }

@@ -382,6 +382,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editRemove => 'Remove';
 
   @override
+  String get plansTitle => 'Meal plans';
+
+  @override
+  String get plansEmpty => 'No meal plans yet';
+
+  @override
+  String get plansEmptyDesc =>
+      'Plans you make in the web app show up here and can be viewed offline.';
+
+  @override
+  String plansMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planNoMeals => 'No meals planned yet.';
+
+  @override
+  String get planToday => 'Today';
+
+  @override
+  String get planUnknownRecipe => 'A recipe that is no longer available';
+
+  @override
+  String get planSwap => 'Swap with another meal';
+
+  @override
+  String get planSwapWith => 'Swap with';
+
+  @override
+  String get planRemoveMeal => 'Remove from the plan';
+
+  @override
+  String get planDelete => 'Delete plan';
+
+  @override
+  String get planDeleteConfirm => 'Delete this meal plan?';
+
+  @override
+  String get planNotFound => 'This plan is no longer available.';
+
+  @override
+  String get plansRejectedTitle => 'Some meal plan changes could not be saved';
+
+  @override
+  String planCommandLabel(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'removeEntry': 'Remove meal',
+      'swapEntries': 'Swap meals',
+      'deletePlan': 'Delete plan',
+      'other': 'Change',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get cookedTitle => 'I cooked this';
 
   @override

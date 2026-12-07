@@ -6,6 +6,8 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/conflicts/screens/conflicts_screen.dart';
 import '../../features/cooking/screens/cooking_screen.dart';
+import '../../features/meal_plans/screens/meal_plan_screen.dart';
+import '../../features/meal_plans/screens/meal_plans_screen.dart';
 import '../../features/recipes/screens/new_recipe_screen.dart';
 import '../../features/recipes/screens/recipe_detail_screen.dart';
 import '../../features/recipes/screens/recipe_list_screen.dart';
@@ -46,6 +48,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(path: 'cook', builder: (_, state) => CookingScreen(recipeId: state.pathParameters['id']!)),
                 ],
               ),
+            ],
+          ),
+          GoRoute(
+            path: '/plans',
+            builder: (_, _) => const MealPlansScreen(),
+            routes: [
+              GoRoute(path: ':id', builder: (_, state) => MealPlanScreen(planId: state.pathParameters['id']!)),
             ],
           ),
           GoRoute(
