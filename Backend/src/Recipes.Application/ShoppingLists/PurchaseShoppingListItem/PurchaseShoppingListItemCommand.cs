@@ -9,4 +9,5 @@ public sealed record PurchaseShoppingListItemCommand(
     decimal Amount,
     string Currency,
     DateOnly ExpenseDate,
-    string? Description) : IRequest<ErrorOr<Success>>;
+    string? Description,
+    Guid? ExpenseId = null) : IRequest<ErrorOr<Success>>;

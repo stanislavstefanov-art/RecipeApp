@@ -124,6 +124,7 @@ public static class DependencyInjection
         services.AddScoped<IShoppingListSyncReader, ShoppingListRepository>();
         services.AddScoped<IMealPlanRepository, MealPlanRepository>();
         services.AddScoped<IMealPlanSyncReader, MealPlanSyncReader>();
+        services.AddScoped<IExpenseSyncReader, ExpenseSyncReader>();
         services.AddScoped<IExpenseRepository, ExpenseRepository>();
         services.AddScoped<IPersonRepository, PersonRepository>();
         services.AddScoped<IHouseholdRepository, HouseholdRepository>();

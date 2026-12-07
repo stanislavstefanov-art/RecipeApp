@@ -12,7 +12,8 @@ public sealed record CreateExpenseCommand(
     int SourceType,
     Guid? SourceReferenceId,
     Guid HouseholdId,
-    IReadOnlyList<CreateExpenseItemDto>? Items = null) : IRequest<ErrorOr<CreateExpenseResponse>>;
+    IReadOnlyList<CreateExpenseItemDto>? Items = null,
+    Guid? Id = null) : IRequest<ErrorOr<CreateExpenseResponse>>;
 
 public sealed record CreateExpenseItemDto(
     string Description,

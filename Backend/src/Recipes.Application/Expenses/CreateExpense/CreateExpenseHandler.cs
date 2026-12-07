@@ -32,6 +32,25 @@ public sealed class CreateExpenseHandler
             return Error.Forbidden("Expense.HouseholdAccessDenied", "You are not a member of the specified household.");
         }
 
+        ExpenseId? clientId = request.Id is { } raw ? ExpenseId.From(raw) : null;
+        if (clientId is { } existingId)
+        {
+            var existing = await _expenseRepository.GetByIdAsync(existingId, cancellationToken);
+            if (existing is not null)
+            {
+                // The same offline request arriving twice is fine; someone else's expense with this id is not.
+                return existing.HouseholdId == householdId
+                    ? new CreateExpenseResponse(
+                        existing.Id.Value,
+                        existing.Amount,
+                        existing.Currency,
+                        existing.ExpenseDate,
+                        (int)existing.Category,
+                        existing.Description)
+                    : Error.Conflict("Expense.IdInUse", "An expense with this id already exists.");
+            }
+        }
+
         var expense = new Expense(
             request.Amount,
             request.Currency,
@@ -40,7 +59,8 @@ public sealed class CreateExpenseHandler
             request.Description,
             (ExpenseSourceType)request.SourceType,
             request.SourceReferenceId,
-            householdId);
+            householdId,
+            clientId);
 
         if (request.Items is { Count: > 0 })
         {

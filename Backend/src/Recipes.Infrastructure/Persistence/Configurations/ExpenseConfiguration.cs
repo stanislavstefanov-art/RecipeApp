@@ -27,6 +27,12 @@ public sealed class ExpenseConfiguration : IEntityTypeConfiguration<Expense>
 
         builder.HasIndex(x => x.HouseholdId);
 
+        builder.Property(x => x.CreatedAt)
+            .IsRequired()
+            .HasDefaultValueSql("SYSDATETIMEOFFSET()");
+
+        builder.HasIndex(x => x.CreatedAt);
+
         builder.Property(x => x.Amount)
             .HasPrecision(18, 2)
             .IsRequired();

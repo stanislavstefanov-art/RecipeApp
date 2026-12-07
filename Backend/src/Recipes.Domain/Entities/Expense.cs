@@ -16,6 +16,9 @@ public sealed class Expense : Entity
     public ExpenseSourceType SourceType { get; private set; }
     public Guid? SourceReferenceId { get; private set; }
 
+    /// <summary>When the expense was recorded (not the day it was spent). Expenses are never edited, so this is the sync change signal.</summary>
+    public DateTimeOffset CreatedAt { get; private set; }
+
     private readonly List<ReceiptItem> _items = [];
     public IReadOnlyList<ReceiptItem> Items => _items;
 
@@ -29,8 +32,15 @@ public sealed class Expense : Entity
         string? description,
         ExpenseSourceType sourceType,
         Guid? sourceReferenceId = null,
-        HouseholdId? householdId = null)
+        HouseholdId? householdId = null,
+        ExpenseId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
+        CreatedAt = DateTimeOffset.UtcNow;
         HouseholdId = householdId;
         SetAmount(amount);
         SetCurrency(currency);

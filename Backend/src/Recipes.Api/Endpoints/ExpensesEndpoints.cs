@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Recipes.Api.Extensions;
 using Recipes.Application.Expenses.CreateExpense;
 using Recipes.Application.Expenses.DeleteExpense;
@@ -6,6 +7,7 @@ using Recipes.Application.Expenses.ExtractReceipt;
 using Recipes.Application.Expenses.GetExpenseInsights;
 using Recipes.Application.Expenses.GetMonthlyExpenseReport;
 using Recipes.Application.Expenses.ListExpenses;
+using Recipes.Application.Expenses.SyncExpenses;
 
 namespace Recipes.Api.Endpoints;
 
@@ -33,7 +35,8 @@ public static class ExpensesEndpoints
                     request.SourceType,
                     request.SourceReferenceId,
                     request.HouseholdId,
-                    items),
+                    items,
+                    request.Id),
                 ct);
 
             return result.ToHttpResult(response => Results.Created($"/api/expenses/{response.Id}", response));
@@ -43,6 +46,12 @@ public static class ExpensesEndpoints
         {
             var result = await sender.Send(new ListExpensesQuery(), ct);
             return result.ToHttpResult(response => Results.Ok(response));
+        });
+
+        group.MapGet("/sync", async (DateTimeOffset? changedSince, [FromQuery] Guid[]? ids, ISender sender, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new SyncExpensesQuery(changedSince, ids), ct);
+            return result.ToHttpResult(sync => Results.Ok(sync));
         });
 
         group.MapGet("/monthly-report", async (int year, int month, ISender sender, CancellationToken ct) =>
@@ -93,7 +102,8 @@ public sealed record CreateExpenseRequest(
     int SourceType,
     Guid? SourceReferenceId,
     Guid HouseholdId,
-    IReadOnlyList<CreateExpenseItemRequest>? Items = null);
+    IReadOnlyList<CreateExpenseItemRequest>? Items = null,
+    Guid? Id = null);
 
 public sealed record CreateExpenseItemRequest(
     string Description,
