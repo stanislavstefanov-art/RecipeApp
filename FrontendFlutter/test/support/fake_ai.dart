@@ -9,6 +9,9 @@ class FakeAiApi implements AiApi {
   Object? error;
   SubstitutionSuggestion? substitution;
   ImportedRecipe? imported;
+  RecipeCritique? critiqueResult;
+  RecipeNutrition? nutritionResult;
+  ScaledRecipe? scaled;
   final List<String> asked = [];
   int receiptCalls = 0;
   int insightCalls = 0;
@@ -46,5 +49,26 @@ class FakeAiApi implements AiApi {
     asked.add('url:$url');
     if (error != null) throw error!;
     return imported!;
+  }
+
+  @override
+  Future<RecipeCritique> critique(String recipeId) async {
+    asked.add('critique:$recipeId');
+    if (error != null) throw error!;
+    return critiqueResult!;
+  }
+
+  @override
+  Future<RecipeNutrition> nutrition(String recipeId) async {
+    asked.add('nutrition:$recipeId');
+    if (error != null) throw error!;
+    return nutritionResult!;
+  }
+
+  @override
+  Future<ScaledRecipe> scale(String recipeId, {required int from, required int to}) async {
+    asked.add('scale:$recipeId:$from>$to');
+    if (error != null) throw error!;
+    return scaled!;
   }
 }

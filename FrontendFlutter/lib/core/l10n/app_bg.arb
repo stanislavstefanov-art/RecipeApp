@@ -242,5 +242,25 @@
         "type": "String"
       }
     }
+  },
+  "aiTools": "AI инструменти",
+  "aiCritique": "Оцени рецептата",
+  "aiNutrition": "Хранителна стойност",
+  "aiScale": "Промени порциите",
+  "aiCalories": "Калории",
+  "aiProtein": "Протеини",
+  "aiCarbs": "Въглехидрати",
+  "aiFat": "Мазнини",
+  "aiFiber": "Фибри",
+  "aiServingsFrom": "Порции сега",
+  "aiServingsTo": "Желани порции",
+  "aiScaleGo": "Промени",
+  "aiScaledFor": "За {n} порции:",
+  "@aiScaledFor": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -1513,6 +1513,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sync once so the app knows your household, then try again.'**
   String get importNeedsSync;
+
+  /// No description provided for @aiTools.
+  ///
+  /// In en, this message translates to:
+  /// **'AI tools'**
+  String get aiTools;
+
+  /// No description provided for @aiCritique.
+  ///
+  /// In en, this message translates to:
+  /// **'Critique this recipe'**
+  String get aiCritique;
+
+  /// No description provided for @aiNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition estimate'**
+  String get aiNutrition;
+
+  /// No description provided for @aiScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale the servings'**
+  String get aiScale;
+
+  /// No description provided for @aiCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get aiCalories;
+
+  /// No description provided for @aiProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get aiProtein;
+
+  /// No description provided for @aiCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get aiCarbs;
+
+  /// No description provided for @aiFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get aiFat;
+
+  /// No description provided for @aiFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre'**
+  String get aiFiber;
+
+  /// No description provided for @aiServingsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings now'**
+  String get aiServingsFrom;
+
+  /// No description provided for @aiServingsTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Servings wanted'**
+  String get aiServingsTo;
+
+  /// No description provided for @aiScaleGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get aiScaleGo;
+
+  /// No description provided for @aiScaledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {n} servings:'**
+  String aiScaledFor(int n);
 }
 
 class _AppLocalizationsDelegate

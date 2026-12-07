@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../ai/providers/ai_providers.dart';
+import '../../ai/widgets/recipe_ai_tools.dart';
 import '../../ai/widgets/substitutions_dialog.dart';
 import '../data/recipe_editor.dart';
 import '../data/recipes_repository.dart';
@@ -36,6 +37,13 @@ class RecipeDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.restaurant_menu),
               tooltip: l10n.cookStart,
               onPressed: () => context.push('/recipes/$recipeId/cook'),
+            ),
+          if (loaded != null)
+            IconButton(
+              key: const Key('recipe-ai-tools'),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              tooltip: l10n.aiTools,
+              onPressed: () => showRecipeAiTools(context, ref.read(aiApiProvider), recipeId: recipeId),
             ),
           if (loaded != null)
             IconButton(

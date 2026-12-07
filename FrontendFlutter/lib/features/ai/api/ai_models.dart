@@ -98,3 +98,78 @@ class ImportedRecipe {
   final List<String> steps;
   final bool needsReview;
 }
+
+class CritiqueDimension {
+  const CritiqueDimension({required this.dimension, required this.rating, required this.rationale, required this.suggestions});
+
+  factory CritiqueDimension.fromJson(Map<String, dynamic> j) => CritiqueDimension(
+        dimension: j['dimension'] as String? ?? '',
+        rating: (j['rating'] as num?)?.toInt() ?? 0,
+        rationale: j['rationale'] as String? ?? '',
+        suggestions: [for (final v in (j['suggestions'] as List?) ?? const []) '$v'],
+      );
+
+  final String dimension;
+  final int rating;
+  final String rationale;
+  final List<String> suggestions;
+}
+
+class RecipeCritique {
+  const RecipeCritique({required this.summary, required this.dimensions, required this.needsReview});
+
+  factory RecipeCritique.fromJson(Map<String, dynamic> j) => RecipeCritique(
+        summary: j['summary'] as String? ?? '',
+        dimensions: [
+          for (final v in (j['dimensions'] as List?) ?? const []) CritiqueDimension.fromJson(v as Map<String, dynamic>),
+        ],
+        needsReview: j['needsReview'] as bool? ?? false,
+      );
+
+  final String summary;
+  final List<CritiqueDimension> dimensions;
+  final bool needsReview;
+}
+
+class RecipeNutrition {
+  const RecipeNutrition({required this.calories, required this.proteinG, required this.carbG, required this.fatG, required this.fiberG});
+
+  factory RecipeNutrition.fromJson(Map<String, dynamic> j) {
+    final t = (j['totals'] as Map<String, dynamic>?) ?? const {};
+    double d(String k) => (t[k] as num?)?.toDouble() ?? 0;
+    return RecipeNutrition(calories: d('calories'), proteinG: d('proteinG'), carbG: d('carbG'), fatG: d('fatG'), fiberG: d('fiberG'));
+  }
+
+  final double calories;
+  final double proteinG;
+  final double carbG;
+  final double fatG;
+  final double fiberG;
+}
+
+class ScaledIngredient {
+  const ScaledIngredient({required this.name, required this.quantity, required this.unit});
+
+  final String name;
+  final double quantity;
+  final String unit;
+}
+
+class ScaledRecipe {
+  const ScaledRecipe({required this.toServings, required this.ingredients});
+
+  factory ScaledRecipe.fromJson(Map<String, dynamic> j) => ScaledRecipe(
+        toServings: (j['toServings'] as num?)?.toInt() ?? 0,
+        ingredients: [
+          for (final v in (j['ingredients'] as List?) ?? const [])
+            ScaledIngredient(
+              name: (v as Map)['name'] as String? ?? '',
+              quantity: (v['quantity'] as num?)?.toDouble() ?? 0,
+              unit: v['unit'] as String? ?? '',
+            ),
+        ],
+      );
+
+  final int toServings;
+  final List<ScaledIngredient> ingredients;
+}
