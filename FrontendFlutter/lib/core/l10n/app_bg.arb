@@ -220,5 +220,27 @@
   "insightsTitle": "Анализ на разходите",
   "insightsFindings": "Какво се откроява",
   "insightsRecommendations": "Предложения",
-  "insightsNeedsReview": "Асистентът не е сигурен в това, затова провери цифрите сам."
+  "insightsNeedsReview": "Асистентът не е сигурен в това, затова провери цифрите сам.",
+  "substituteTitle": "Заместители на {name}",
+  "substituteFor": "Намери заместител",
+  "substituteUse": "Използвай този",
+  "substituteNone": "Не са намерени заместители.",
+  "importTitle": "Импортиране на рецепта",
+  "importFromText": "Постави текста на рецептата",
+  "importFromUrl": "Или адрес на уеб страница",
+  "importRead": "Прочети рецептата",
+  "importCreate": "Създай рецептата",
+  "importReview": "Провери внимателно: асистентът не е сигурен, че е прочел всичко правилно.",
+  "importIngredients": "Съставки",
+  "importSteps": "Стъпки",
+  "importNothing": "От това не можа да се прочете нищо.",
+  "importAction": "Импортирай рецепта",
+  "importNeedsSync": "Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.",
+  "@substituteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

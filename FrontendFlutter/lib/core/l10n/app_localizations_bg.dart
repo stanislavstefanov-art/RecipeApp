@@ -894,4 +894,53 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get insightsNeedsReview =>
       'Асистентът не е сигурен в това, затова провери цифрите сам.';
+
+  @override
+  String substituteTitle(String name) {
+    return 'Заместители на $name';
+  }
+
+  @override
+  String get substituteFor => 'Намери заместител';
+
+  @override
+  String get substituteUse => 'Използвай този';
+
+  @override
+  String get substituteNone => 'Не са намерени заместители.';
+
+  @override
+  String get importTitle => 'Импортиране на рецепта';
+
+  @override
+  String get importFromText => 'Постави текста на рецептата';
+
+  @override
+  String get importFromUrl => 'Или адрес на уеб страница';
+
+  @override
+  String get importRead => 'Прочети рецептата';
+
+  @override
+  String get importCreate => 'Създай рецептата';
+
+  @override
+  String get importReview =>
+      'Провери внимателно: асистентът не е сигурен, че е прочел всичко правилно.';
+
+  @override
+  String get importIngredients => 'Съставки';
+
+  @override
+  String get importSteps => 'Стъпки';
+
+  @override
+  String get importNothing => 'От това не можа да се прочете нищо.';
+
+  @override
+  String get importAction => 'Импортирай рецепта';
+
+  @override
+  String get importNeedsSync =>
+      'Синхронизирай веднъж, за да познае приложението домакинството ти, и опитай пак.';
 }

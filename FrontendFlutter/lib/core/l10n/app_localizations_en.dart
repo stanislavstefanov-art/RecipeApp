@@ -890,4 +890,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get insightsNeedsReview =>
       'The assistant is not sure about this one, so check the figures yourself.';
+
+  @override
+  String substituteTitle(String name) {
+    return 'Substitutes for $name';
+  }
+
+  @override
+  String get substituteFor => 'Find a substitute';
+
+  @override
+  String get substituteUse => 'Use this';
+
+  @override
+  String get substituteNone => 'No substitutes found.';
+
+  @override
+  String get importTitle => 'Import a recipe';
+
+  @override
+  String get importFromText => 'Paste the recipe text';
+
+  @override
+  String get importFromUrl => 'Or the address of a web page';
+
+  @override
+  String get importRead => 'Read the recipe';
+
+  @override
+  String get importCreate => 'Create this recipe';
+
+  @override
+  String get importReview =>
+      'Check this over: the assistant is not sure it read everything correctly.';
+
+  @override
+  String get importIngredients => 'Ingredients';
+
+  @override
+  String get importSteps => 'Steps';
+
+  @override
+  String get importNothing => 'Nothing could be read from that.';
+
+  @override
+  String get importAction => 'Import a recipe';
+
+  @override
+  String get importNeedsSync =>
+      'Sync once so the app knows your household, then try again.';
 }

@@ -8,6 +8,12 @@ abstract interface class AiApi {
   Future<ExtractedReceipt> extractReceipt(PickedImage image);
 
   Future<ExpenseInsight> expenseInsights({required int year, required int month});
+
+  Future<SubstitutionSuggestion> suggestSubstitutions({required String ingredient, String? recipeContext, String? dietaryGoal});
+
+  Future<ImportedRecipe> importFromText(String text);
+
+  Future<ImportedRecipe> importFromUrl(String url);
 }
 
 class HttpAiApi implements AiApi {
@@ -32,4 +38,22 @@ class HttpAiApi implements AiApi {
     final json = await _client.getJson('/api/expenses/insights', query: {'year': year, 'month': month});
     return ExpenseInsight.fromJson(json as Map<String, dynamic>);
   }
+
+  @override
+  Future<SubstitutionSuggestion> suggestSubstitutions({required String ingredient, String? recipeContext, String? dietaryGoal}) async {
+    final json = await _client.postJson('/api/recipes/suggest-substitutions', {
+      'ingredientName': ingredient,
+      'recipeContext': recipeContext,
+      'dietaryGoal': dietaryGoal,
+    });
+    return SubstitutionSuggestion.fromJson(json as Map<String, dynamic>);
+  }
+
+  @override
+  Future<ImportedRecipe> importFromText(String text) async =>
+      ImportedRecipe.fromJson(await _client.postJson('/api/recipes/import', {'text': text}) as Map<String, dynamic>);
+
+  @override
+  Future<ImportedRecipe> importFromUrl(String url) async =>
+      ImportedRecipe.fromJson(await _client.postJson('/api/recipes/import/url', {'sourceUrl': url}) as Map<String, dynamic>);
 }

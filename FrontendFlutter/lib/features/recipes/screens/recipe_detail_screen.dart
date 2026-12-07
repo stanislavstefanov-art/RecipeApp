@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../ai/providers/ai_providers.dart';
+import '../../ai/widgets/substitutions_dialog.dart';
 import '../data/recipe_editor.dart';
 import '../data/recipes_repository.dart';
 import '../providers/recipe_edit_providers.dart';
@@ -238,12 +240,33 @@ class _DetailBody extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             dense: true,
             title: Text('${i.name} — ${quantity.format(i.quantity)} ${i.unit}'.trimRight()),
-            trailing: IconButton(
-              key: Key('ingredient-remove-${i.id}'),
-              icon: const Icon(Icons.delete_outline),
-              tooltip: l10n.editRemove,
-              onPressed: () => _edit(ref, (e) => e.removeIngredient(id, i.id)),
-            ),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                key: Key('ingredient-substitute-${i.id}'),
+                icon: const Icon(Icons.swap_horiz),
+                tooltip: l10n.substituteFor,
+                onPressed: () async {
+                  final chosen = await showSubstitutions(
+                    context,
+                    ref.read(aiApiProvider),
+                    ingredient: i.name,
+                    recipeName: detail.recipe.name,
+                  );
+                  if (chosen != null) {
+                    await _edit(
+                      ref,
+                      (e) => e.updateIngredient(id, i.id, name: chosen, quantity: i.quantity, unit: i.unit),
+                    );
+                  }
+                },
+              ),
+              IconButton(
+                key: Key('ingredient-remove-${i.id}'),
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l10n.editRemove,
+                onPressed: () => _edit(ref, (e) => e.removeIngredient(id, i.id)),
+              ),
+            ]),
             onTap: () async {
               final input = await askIngredient(
                 context,
