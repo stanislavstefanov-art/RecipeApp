@@ -9,7 +9,8 @@ public sealed record AddRecipeToMealPlanCommand(
     DateOnly PlannedDate,
     int MealType,
     int Scope,
-    IReadOnlyList<MealPlanPersonAssignmentInputDto> Assignments) : IRequest<ErrorOr<Success>>;
+    IReadOnlyList<MealPlanPersonAssignmentInputDto> Assignments,
+    Guid? EntryId = null) : IRequest<ErrorOr<Success>>;
 
 public sealed record MealPlanPersonAssignmentInputDto(
     Guid PersonId,

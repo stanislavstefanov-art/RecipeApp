@@ -71,7 +71,8 @@ public static class MealPlansEndpoints
                     x.AssignedRecipeId,
                     x.RecipeVariationId,
                     x.PortionMultiplier,
-                    x.Notes)).ToList()),
+                    x.Notes)).ToList(),
+                    request.Id),
                 ct);
 
             return result.ToHttpResult(_ => Results.NoContent());
@@ -228,7 +229,7 @@ public static class MealPlansEndpoints
 }
 
 public sealed record CreateMealPlanRequest(string Name, Guid HouseholdId);
-public sealed record AddMealPlanEntryRequest(Guid RecipeId, DateOnly PlannedDate, int MealType, int Scope, IReadOnlyList<AddMealPlanEntryAssignmentRequest> Assignments);
+public sealed record AddMealPlanEntryRequest(Guid RecipeId, DateOnly PlannedDate, int MealType, int Scope, IReadOnlyList<AddMealPlanEntryAssignmentRequest> Assignments, Guid? Id = null);
 public sealed record AddMealPlanEntryAssignmentRequest(Guid PersonId, Guid AssignedRecipeId, Guid? RecipeVariationId, decimal PortionMultiplier, string? Notes);
 public sealed record SuggestMealPlanRequest(string Name, Guid HouseholdId, DateOnly StartDate, int NumberOfDays, IReadOnlyList<int> MealTypes, string RecipeSource = "all", string RecipeOrigin = "all", IReadOnlyDictionary<int, IReadOnlyList<Guid>>? PersonsPerMealType = null, IReadOnlyList<string>? PriorityIngredients = null);
 public sealed record SwapMealPlanEntriesRequest(Guid EntryAId, Guid EntryBId);

@@ -41,9 +41,16 @@ public sealed class MealPlan : Entity
         MealType mealType,
         MealScope scope,
         IReadOnlyList<(PersonId PersonId, RecipeId AssignedRecipeId, RecipeVariationId? RecipeVariationId, decimal PortionMultiplier, string? Notes)> assignments,
-        RecipeId? saladRecipeId = null)
+        RecipeId? saladRecipeId = null,
+        MealPlanEntryId? entryId = null)
     {
         ArgumentNullException.ThrowIfNull(baseRecipe);
+
+        // A replayed offline add (same client id) is a no-op, never a second meal.
+        if (entryId.HasValue && _entries.Any(x => x.Id == entryId.Value))
+        {
+            return;
+        }
 
         if (assignments.Count == 0)
         {
@@ -61,7 +68,7 @@ public sealed class MealPlan : Entity
                 $"One or more persons already have a planned meal for {plannedDate:yyyy-MM-dd} as {mealType}.");
         }
 
-        var entry = new MealPlanEntry(Id, baseRecipe.Id, plannedDate, mealType, scope);
+        var entry = new MealPlanEntry(Id, baseRecipe.Id, plannedDate, mealType, scope, entryId);
         entry.SetSaladRecipe(saladRecipeId);
 
         foreach (var assignment in assignments)

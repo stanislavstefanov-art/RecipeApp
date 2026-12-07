@@ -151,6 +151,7 @@ app.MapAuthEndpoints();
 app.MapRecipesEndpoints();
 app.MapShoppingListsEndpoints();
 app.MapProductsEndpoints();
+app.MapReferenceDataEndpoints();
 app.MapMealPlansEndpoints();
 app.MapExpensesEndpoints();
 app.MapPersonsEndpoints();

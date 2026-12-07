@@ -23,8 +23,14 @@ public sealed class MealPlanEntry
         RecipeId baseRecipeId,
         DateOnly plannedDate,
         MealType mealType,
-        MealScope scope)
+        MealScope scope,
+        MealPlanEntryId? id = null)
     {
+        if (id.HasValue)
+        {
+            Id = id.Value;
+        }
+
         MealPlanId = mealPlanId;
         BaseRecipeId = baseRecipeId;
         PlannedDate = plannedDate;
