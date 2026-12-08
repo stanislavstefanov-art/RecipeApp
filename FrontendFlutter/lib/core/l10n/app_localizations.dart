@@ -2011,6 +2011,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By {names}'**
   String historyBy(String names);
+
+  /// No description provided for @settingsClearData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all my data'**
+  String get settingsClearData;
+
+  /// No description provided for @settingsClearDataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get settingsClearDataAction;
+
+  /// No description provided for @settingsClearDataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?'**
+  String get settingsClearDataWarning;
+
+  /// No description provided for @settingsClearDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data was deleted.'**
+  String get settingsClearDataDone;
 }
 
 class _AppLocalizationsDelegate

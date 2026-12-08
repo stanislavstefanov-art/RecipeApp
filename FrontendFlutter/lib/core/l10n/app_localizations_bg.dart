@@ -1233,4 +1233,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String historyBy(String names) {
     return 'Готвил(и): $names';
   }
+
+  @override
+  String get settingsClearData => 'Изчисти всички мои данни';
+
+  @override
+  String get settingsClearDataAction => 'Изтрий всичко';
+
+  @override
+  String get settingsClearDataWarning =>
+      'Това ще изтрие завинаги всичките ви рецепти, хора, домакинства, планове за хранене, списъци за пазаруване и разходи. Действието е необратимо. Сигурни ли сте?';
+
+  @override
+  String get settingsClearDataDone => 'Всичките ви данни бяха изтрити.';
 }

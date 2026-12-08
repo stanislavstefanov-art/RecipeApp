@@ -1228,4 +1228,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String historyBy(String names) {
     return 'By $names';
   }
+
+  @override
+  String get settingsClearData => 'Clear all my data';
+
+  @override
+  String get settingsClearDataAction => 'Delete everything';
+
+  @override
+  String get settingsClearDataWarning =>
+      'This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?';
+
+  @override
+  String get settingsClearDataDone => 'All your data was deleted.';
 }

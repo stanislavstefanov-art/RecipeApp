@@ -562,5 +562,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsClearData": "Clear all my data",
+  "settingsClearDataAction": "Delete everything",
+  "settingsClearDataWarning": "This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?",
+  "settingsClearDataDone": "All your data was deleted."
 }

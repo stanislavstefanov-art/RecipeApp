@@ -11,6 +11,7 @@ import '../../../core/settings/settings_providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
 import '../../../core/theme/app_theme.dart';
+import '../providers/settings_api_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -34,9 +35,43 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  /// Deletes everything of the user's on the server after a clear warning, then brings the phone up to date (which
+  /// empties it too). Offline shows one plain line; nothing is deleted then.
+  Future<void> _clearData(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final api = ref.read(userDataApiProvider);
+    final sync = ref.read(syncControllerProvider.notifier);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.settingsClearData),
+        content: Text(l10n.settingsClearDataWarning),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            key: const Key('clear-data-confirm'),
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.settingsClearDataAction),
+          ),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    try {
+      await api.clearAll();
+      await sync.sync(manual: true);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.settingsClearDataDone)));
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, e))));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionProvider);
     final settings = ref.watch(settingsProvider);
     final controller = ref.read(settingsProvider.notifier);
     final running = ref.watch(syncControllerProvider).value?.running ?? false;
@@ -45,6 +80,13 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
         children: [
+          if (session != null)
+            ListTile(
+              key: const Key('account-tile'),
+              leading: const CircleAvatar(child: Icon(Icons.person_outline)),
+              title: Text(session.displayName),
+              subtitle: Text(session.email),
+            ),
           ListTile(title: Text(l10n.settingsLanguage)),
           RadioGroup<String>(
             groupValue: settings.languageCode,
@@ -132,6 +174,12 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.exportTitle),
             subtitle: Text(l10n.exportHint),
             onTap: () => _export(context, ref),
+          ),
+          ListTile(
+            key: const Key('clear-data'),
+            leading: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
+            title: Text(l10n.settingsClearData, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            onTap: () => _clearData(context, ref),
           ),
           const Divider(),
           ListTile(
