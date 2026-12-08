@@ -36,8 +36,47 @@ class _SuggestPlanScreenState extends ConsumerState<SuggestPlanScreen> {
   Map<String, String> _recipeNames = const {};
   String? _householdId;
 
+  // Quick-suggestion options.
+  String _source = 'all';
+  String _origin = 'all';
+  final _priority = <String>[];
+  final _priorityField = TextEditingController();
+  List<(String, String)> _people = const [];
+
+  /// Meal type -> people left out of it.
+  final _excluded = <int, Set<String>>{};
+
+  @override
+  void initState() {
+    super.initState();
+    Future(() async {
+      final households = await ref.read(referenceRepositoryProvider).households();
+      if (!mounted || households.isEmpty) return;
+      setState(() => _people = [for (final p in households.first.people) (p.id, p.name)]);
+    });
+  }
+
+  void _addPriority() {
+    final v = _priorityField.text.trim();
+    if (v.isNotEmpty && !_priority.any((p) => p.toLowerCase() == v.toLowerCase())) _priority.add(v);
+    _priorityField.clear();
+    setState(() {});
+  }
+
+  PlanOptions _options(List<int> types) => PlanOptions(
+        source: _source,
+        origin: _origin,
+        priorityIngredients: List.of(_priority),
+        personsPerMealType: {
+          for (final t in types)
+            if ((_excluded[t] ?? const <String>{}).isNotEmpty)
+              t: [for (final p in _people) if (!_excluded[t]!.contains(p.$1)) p.$1],
+        },
+      );
+
   @override
   void dispose() {
+    _priorityField.dispose();
     _name.dispose();
     _notes.dispose();
     super.dispose();
@@ -105,7 +144,9 @@ class _SuggestPlanScreenState extends ConsumerState<SuggestPlanScreen> {
           });
         }
       } else {
-        final s = await api.suggestPlan(request, multiAgent: _mode == PlanSuggestMode.multiAgent);
+        final single = _mode == PlanSuggestMode.single;
+        final s = await api.suggestPlan(request,
+            multiAgent: _mode == PlanSuggestMode.multiAgent, options: single ? _options(request.mealTypes) : null);
         if (mounted) setState(() => _suggestion = s);
       }
       _recipeNames = names;
@@ -138,6 +179,71 @@ class _SuggestPlanScreenState extends ConsumerState<SuggestPlanScreen> {
       if (mounted) context.go('/plans');
     });
   }
+
+  List<Widget> _optionWidgets(AppLocalizations l10n, ThemeData theme) => [
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          key: const Key('suggest-source'),
+          initialValue: _source,
+          decoration: InputDecoration(labelText: l10n.suggestSource),
+          items: [
+            DropdownMenuItem(value: 'all', child: Text(l10n.suggestSourceAll)),
+            DropdownMenuItem(value: 'manual', child: Text(l10n.suggestSourceManual)),
+            DropdownMenuItem(value: 'imported', child: Text(l10n.suggestSourceImported)),
+          ],
+          onChanged: (v) => setState(() => _source = v ?? 'all'),
+        ),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          key: const Key('suggest-origin'),
+          initialValue: _origin,
+          decoration: InputDecoration(labelText: l10n.suggestOrigin),
+          items: [
+            DropdownMenuItem(value: 'all', child: Text(l10n.suggestOriginAll)),
+            DropdownMenuItem(value: 'home', child: Text(l10n.enumsRecipeOrigin('v1'))),
+            DropdownMenuItem(value: 'borrowed', child: Text(l10n.enumsRecipeOrigin('v2'))),
+          ],
+          onChanged: (v) => setState(() => _origin = v ?? 'all'),
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.suggestPriority, style: theme.textTheme.titleSmall),
+        Text(l10n.suggestPriorityHint, style: theme.textTheme.bodySmall),
+        Row(children: [
+          Expanded(
+            child: TextField(
+              key: const Key('suggest-priority'),
+              controller: _priorityField,
+              onSubmitted: (_) => _addPriority(),
+            ),
+          ),
+          IconButton(key: const Key('suggest-priority-add'), icon: const Icon(Icons.add), onPressed: _addPriority),
+        ]),
+        Wrap(spacing: 8, children: [
+          for (final p in _priority)
+            InputChip(
+              key: Key('priority-$p'),
+              label: Text(p),
+              onDeleted: () => setState(() => _priority.remove(p)),
+            ),
+        ]),
+        if (_people.length > 1)
+          for (final t in (_mealTypes.toList()..sort())) ...[
+            const SizedBox(height: 8),
+            Text(l10n.suggestWho(l10n.enumsMealType('v$t')), style: theme.textTheme.titleSmall),
+            Wrap(spacing: 8, children: [
+              for (final p in _people)
+                FilterChip(
+                  key: Key('who-$t-${p.$1}'),
+                  label: Text(p.$2),
+                  selected: !(_excluded[t]?.contains(p.$1) ?? false),
+                  onSelected: (on) => setState(() {
+                    final set = _excluded.putIfAbsent(t, () => <String>{});
+                    on ? set.remove(p.$1) : set.add(p.$1);
+                  }),
+                ),
+            ]),
+          ],
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -202,6 +308,7 @@ class _SuggestPlanScreenState extends ConsumerState<SuggestPlanScreen> {
           selected: {_mode},
           onSelectionChanged: (s) => setState(() => _mode = s.first),
         ),
+        if (_mode == PlanSuggestMode.single) ..._optionWidgets(l10n, theme),
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const Key('suggest-go'),

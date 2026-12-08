@@ -22,7 +22,7 @@ abstract interface class AiApi {
   Future<ScaledRecipe> scale(String recipeId, {required int from, required int to});
 
   /// The single or multi-agent suggestion (the reviewed route uses [runWorkflow] instead).
-  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent});
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent, PlanOptions? options});
 
   Future<WorkflowRun> runWorkflow(PlanRequest request);
 
@@ -96,9 +96,20 @@ class HttpAiApi implements AiApi {
       {'name': r.name, 'householdId': r.householdId, 'startDate': r.startDate, 'numberOfDays': r.days, 'mealTypes': r.mealTypes};
 
   @override
-  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent}) async => PlanSuggestion.fromJson(
-      await _client.postJson(multiAgent ? '/api/meal-plans/suggest/multi-agent' : '/api/meal-plans/suggest', _body(request))
-          as Map<String, dynamic>);
+  Future<PlanSuggestion> suggestPlan(PlanRequest request, {required bool multiAgent, PlanOptions? options}) async {
+    final body = _body(request);
+    if (!multiAgent && options != null) {
+      body['recipeSource'] = options.source;
+      body['recipeOrigin'] = options.origin;
+      if (options.personsPerMealType.isNotEmpty) {
+        body['personsPerMealType'] = {for (final e in options.personsPerMealType.entries) '${e.key}': e.value};
+      }
+      if (options.priorityIngredients.isNotEmpty) body['priorityIngredients'] = options.priorityIngredients;
+    }
+    return PlanSuggestion.fromJson(
+        await _client.postJson(multiAgent ? '/api/meal-plans/suggest/multi-agent' : '/api/meal-plans/suggest', body)
+            as Map<String, dynamic>);
+  }
 
   @override
   Future<WorkflowRun> runWorkflow(PlanRequest request) async =>

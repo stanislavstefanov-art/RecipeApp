@@ -501,5 +501,21 @@
   "planWhose": "Whose meal?",
   "planAssignedRecipe": "Recipe",
   "planPortion": "Portion multiplier",
-  "planNotes": "Notes"
+  "planNotes": "Notes",
+  "suggestSource": "Recipe source",
+  "suggestSourceAll": "All recipes",
+  "suggestSourceManual": "Created by hand only",
+  "suggestSourceImported": "Imported only",
+  "suggestOrigin": "Recipe kind",
+  "suggestOriginAll": "All",
+  "suggestPriority": "Ingredients to use up",
+  "suggestPriorityHint": "Recipes that use these are preferred.",
+  "suggestWho": "Who eats: {meal}",
+  "@suggestWho": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  }
 }

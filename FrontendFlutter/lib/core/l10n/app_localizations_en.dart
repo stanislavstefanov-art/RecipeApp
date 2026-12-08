@@ -1127,4 +1127,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planNotes => 'Notes';
+
+  @override
+  String get suggestSource => 'Recipe source';
+
+  @override
+  String get suggestSourceAll => 'All recipes';
+
+  @override
+  String get suggestSourceManual => 'Created by hand only';
+
+  @override
+  String get suggestSourceImported => 'Imported only';
+
+  @override
+  String get suggestOrigin => 'Recipe kind';
+
+  @override
+  String get suggestOriginAll => 'All';
+
+  @override
+  String get suggestPriority => 'Ingredients to use up';
+
+  @override
+  String get suggestPriorityHint => 'Recipes that use these are preferred.';
+
+  @override
+  String suggestWho(String meal) {
+    return 'Who eats: $meal';
+  }
 }

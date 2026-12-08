@@ -64,3 +64,11 @@ endpoints. No backend change.
   GetAllAsync` ordered by a converted column, which the in-memory provider cannot translate, so it now sorts in memory).
   **Multi-agent and workflow have no stub**: they call Claude directly and fail locally without a key (a 401 from
   Anthropic, so no tokens are spent), so they are untested against a live server until production.
+
+## FL-9e: quick-suggestion options
+
+The web app's quick suggestion also takes the recipe source (all, created by hand, imported), the recipe kind (all, home,
+borrowed), ingredients to use up, and who eats each kind of meal. The phone's quick-suggestion mode now offers the same,
+sent as `recipeSource`, `recipeOrigin`, `priorityIngredients` and `personsPerMealType`. Everyone is ticked by default and
+only meal types where someone was unticked are sent. The several-assistants and reviewed modes do not show these, because
+the server ignores them there (as on the web).

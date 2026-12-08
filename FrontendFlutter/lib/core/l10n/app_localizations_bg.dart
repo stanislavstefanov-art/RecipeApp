@@ -1131,4 +1131,34 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get planNotes => 'Бележки';
+
+  @override
+  String get suggestSource => 'Източник на рецептите';
+
+  @override
+  String get suggestSourceAll => 'Всички рецепти';
+
+  @override
+  String get suggestSourceManual => 'Само създадените ръчно';
+
+  @override
+  String get suggestSourceImported => 'Само импортираните';
+
+  @override
+  String get suggestOrigin => 'Вид рецепта';
+
+  @override
+  String get suggestOriginAll => 'Всички';
+
+  @override
+  String get suggestPriority => 'Продукти за изразходване';
+
+  @override
+  String get suggestPriorityHint =>
+      'Предпочитат се рецепти, които ги използват.';
+
+  @override
+  String suggestWho(String meal) {
+    return 'Кой яде: $meal';
+  }
 }

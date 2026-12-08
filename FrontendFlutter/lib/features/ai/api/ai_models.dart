@@ -250,4 +250,23 @@ class WorkflowRun {
 
 enum PlanSuggestMode { single, multiAgent, reviewed }
 
+/// What the quick suggestion can also be told (the other modes ignore these on the server): which recipes to draw
+/// from, ingredients to use up, and who eats which kind of meal (a meal type missing from the map means everyone).
+class PlanOptions {
+  const PlanOptions({
+    this.source = 'all',
+    this.origin = 'all',
+    this.priorityIngredients = const [],
+    this.personsPerMealType = const {},
+  });
+
+  /// `all`, `manual` or `imported`.
+  final String source;
+
+  /// `all`, `home` or `borrowed`.
+  final String origin;
+  final List<String> priorityIngredients;
+  final Map<int, List<String>> personsPerMealType;
+}
+
 typedef PlanRequest = ({String name, String householdId, String startDate, int days, List<int> mealTypes});
