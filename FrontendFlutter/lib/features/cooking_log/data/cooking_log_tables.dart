@@ -10,6 +10,9 @@ class CookingLogEntries extends Table {
   TextColumn get cookedOn => text()();
   IntColumn get servings => integer()();
   TextColumn get notes => text().nullable()();
+
+  /// Comma-separated ids of the people who cooked it (empty when not recorded).
+  TextColumn get preparedBy => text().withDefault(const Constant(''))();
   DateTimeColumn get createdAt => dateTime()();
 
   @override

@@ -68,7 +68,13 @@ void main() {
       final queued = (await outbox.all()).single;
       expect(queued.type, CookingLogCommandType.logEntry);
       expect(queued.entryId, id);
-      expect(queued.payload, {'recipeId': 'r1', 'cookedOn': '2026-12-07', 'servings': 3, 'notes': 'tasty'});
+      expect(queued.payload, {
+        'recipeId': 'r1',
+        'cookedOn': '2026-12-07',
+        'servings': 3,
+        'notes': 'tasty',
+        'preparedByPersonIds': null,
+      });
     });
 
     test('blank notes are stored as none', () async {

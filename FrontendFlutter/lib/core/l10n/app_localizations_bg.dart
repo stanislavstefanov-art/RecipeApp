@@ -1161,4 +1161,124 @@ class AppLocalizationsBg extends AppLocalizations {
   String suggestWho(String meal) {
     return 'Кой яде: $meal';
   }
+
+  @override
+  String get statsTitle => 'Статистика на готвенето';
+
+  @override
+  String get statsDescription => 'Колко пъти сте готвили всяка рецепта.';
+
+  @override
+  String get statsEmpty =>
+      'Още нищо не е сготвено. Натиснете „Сготвих го“ на рецепта.';
+
+  @override
+  String get statsLastCooked => 'Последно сготвено';
+
+  @override
+  String statsTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пъти',
+      one: '1 път',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitsTitle => 'Мерни единици';
+
+  @override
+  String get unitsAdd => 'Добавяне на единица';
+
+  @override
+  String get unitsName => 'Име, напр. грам';
+
+  @override
+  String get unitsAbbreviation => 'Кратко, напр. г';
+
+  @override
+  String get unitsAddAction => 'Добави';
+
+  @override
+  String get unitsDelete => 'Изтрий';
+
+  @override
+  String get unitsEmpty => 'Още няма единици.';
+
+  @override
+  String unitsConfirmDelete(String name) {
+    return 'Да се изтрие ли единицата „$name“?';
+  }
+
+  @override
+  String get settingsTheme => 'Цветова тема';
+
+  @override
+  String settingsThemeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'warm': 'Топла и земна',
+      'fresh': 'Свежа и зелена',
+      'indigo': 'Модерно индиго',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get cookedBy => 'Кой готви';
+
+  @override
+  String historyBy(String names) {
+    return 'Готвил(и): $names';
+  }
+
+  @override
+  String get settingsClearData => 'Изчисти всички мои данни';
+
+  @override
+  String get settingsClearDataAction => 'Изтрий всичко';
+
+  @override
+  String get settingsClearDataWarning =>
+      'Това ще изтрие завинаги всичките ви рецепти, хора, домакинства, планове за хранене, списъци за пазаруване и разходи. Действието е необратимо. Сигурни ли сте?';
+
+  @override
+  String get settingsClearDataDone => 'Всичките ви данни бяха изтрити.';
+
+  @override
+  String get filterTitle => 'Филтри';
+
+  @override
+  String get filterType => 'Вид';
+
+  @override
+  String get filterAll => 'Всички';
+
+  @override
+  String get filterSource => 'Източник';
+
+  @override
+  String get filterSourceManual => 'Създадени ръчно';
+
+  @override
+  String get filterSourceImported => 'Импортирани';
+
+  @override
+  String get filterOrigin => 'Произход';
+
+  @override
+  String get filterStars => 'Оценка';
+
+  @override
+  String filterStarsUp(int n) {
+    return '$n звезди и повече';
+  }
+
+  @override
+  String get filterApply => 'Покажи';
+
+  @override
+  String get filterClear => 'Изчисти филтрите';
 }

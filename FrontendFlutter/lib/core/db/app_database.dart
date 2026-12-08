@@ -41,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -84,8 +84,27 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 8) {
             // FL-6.3: what each person eats at a planned meal. A database older than v5 got the column with the table.
-            if (from >= 5) await m.addColumn(mealPlanEntries, mealPlanEntries.assignments);
+            if (from >= 5) {
+              await m.addColumn(mealPlanEntries, mealPlanEntries.assignments);
+              await _forceFullPull('mealPlans');
+            }
+          }
+          if (from < 9) {
+            // FL-14: who cooked an entry. A database older than v4 got the column with the table.
+            if (from >= 4) {
+              await m.addColumn(cookingLogEntries, cookingLogEntries.preparedBy);
+              await _forceFullPull('cookingLog');
+            }
+          }
+          if (from < 10) {
+            // FL-16: recipes made by the import, for the list filter. Recipes have existed since v1.
+            await m.addColumn(recipes, recipes.isImported);
+            await _forceFullPull('recipes');
           }
         },
       );
+
+  /// A new column is filled by the server, but a normal pull only brings what changed since the last one. Forgetting
+  /// the resource's watermark makes the next sync pull everything, so existing rows get the new value too.
+  Future<void> _forceFullPull(String kind) => (delete(syncStates)..where((s) => s.key.equals('watermark.$kind'))).go();
 }

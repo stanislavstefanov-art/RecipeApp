@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/auth/auth_providers.dart';
+import '../../../core/db/app_database.dart';
+import '../../people/providers/people_providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../data/cooking_log_repository.dart';
@@ -21,7 +24,12 @@ Future<bool> logCooked(
 }) async {
   final repository = ref.read(cookingLogRepositoryProvider);
   final scheduler = ref.read(editSyncSchedulerProvider);
-  final input = await askCooked(context, servings: servings);
+  final reference = ref.read(referenceRepositoryProvider);
+  final lookup = ref.read(userPersonLookupProvider);
+  final people = [for (final p in await reference.allPeople()) (p.id, p.name)];
+  final mine = people.isEmpty ? null : await lookup.personId();
+  if (!context.mounted) return false;
+  final input = await askCooked(context, servings: servings, people: people, preselected: {?mine});
   if (input == null) return false;
   await repository.log(
     recipeId: recipeId,
@@ -29,9 +37,17 @@ Future<bool> logCooked(
     cookedOn: input.cookedOn,
     servings: input.servings,
     notes: input.notes,
+    preparedBy: input.preparedBy,
   );
   scheduler.noteEdit();
   return true;
+}
+
+/// "By Elena, Milo" and the note of an entry, or nothing when it has neither.
+Widget? _details(AppLocalizations l10n, CookingLogRow entry, Map<String, String> names) {
+  final by = [for (final id in CookingLogRepository.preparers(entry)) if (names[id] != null) names[id]!];
+  final lines = [if (by.isNotEmpty) l10n.historyBy(by.join(', ')), if (entry.notes != null) entry.notes!];
+  return lines.isEmpty ? null : Text(lines.join('\n'));
 }
 
 /// "Cooking history" on the recipe screen: an "I cooked this" button and the last times it was cooked.
@@ -48,6 +64,7 @@ class CookingHistory extends ConsumerWidget {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final history = ref.watch(cookingHistoryProvider(recipeId)).value ?? const <HistoryItem>[];
+    final names = ref.watch(peopleNamesProvider).value ?? const <String, String>{};
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
@@ -84,7 +101,7 @@ class CookingHistory extends ConsumerWidget {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             HistoryState.waiting => Text(l10n.historyWaiting),
-            HistoryState.synced => item.entry.notes == null ? null : Text(item.entry.notes!),
+            HistoryState.synced => _details(l10n, item.entry, names),
           },
           trailing: item.state == HistoryState.refused
               ? TextButton(

@@ -8,6 +8,10 @@ final cookingHistoryProvider = StreamProvider.family<List<HistoryItem>, String>(
   (ref, recipeId) => ref.watch(cookingLogRepositoryProvider).watchForRecipe(recipeId),
 );
 
+final cookingStatsProvider = StreamProvider<List<CookingStat>>(
+  (ref) => ref.watch(cookingLogRepositoryProvider).watchStats(),
+);
+
 final fileSharerProvider = Provider<FileSharer>((ref) => const PlatformFileSharer());
 
 final lifeStyleBuddyExportProvider = Provider<LifeStyleBuddyExport>(

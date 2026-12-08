@@ -7,5 +7,8 @@ import '../data/reference_repository.dart';
 
 final peopleApiProvider = Provider<PeopleApi>((ref) => HttpPeopleApi(ref.watch(apiClientProvider)));
 
+final peopleNamesProvider =
+    StreamProvider<Map<String, String>>((ref) => ref.watch(referenceRepositoryProvider).watchPeopleNames());
+
 final householdsWithPeopleProvider =
     StreamProvider<List<HouseholdWithPeople>>((ref) => ref.watch(referenceRepositoryProvider).watchHouseholds());

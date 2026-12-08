@@ -10,6 +10,7 @@ import '../../../core/sync/sync_status_line.dart';
 import '../data/recipes_repository.dart';
 import '../logic/recipe_search.dart';
 import '../providers/recipes_providers.dart';
+import '../widgets/recipe_filter_sheet.dart';
 import '../widgets/recipe_image.dart';
 
 class RecipeListScreen extends ConsumerStatefulWidget {
@@ -21,6 +22,12 @@ class RecipeListScreen extends ConsumerStatefulWidget {
 
 class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
   String _query = '';
+  RecipeFilter _filter = const RecipeFilter();
+
+  Future<void> _askFilter() async {
+    final next = await askRecipeFilter(context, _filter);
+    if (next != null) setState(() => _filter = next);
+  }
 
   Future<void> _refresh() => ref.read(syncControllerProvider.notifier).sync(manual: true);
 
@@ -71,16 +78,31 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
           const SyncStatusLine(),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: TextField(
-              key: const Key('recipe-search'),
-              decoration: InputDecoration(
-                hintText: l10n.recipesSearchHint,
-                prefixIcon: const Icon(Icons.search),
-                border: const OutlineInputBorder(),
-                isDense: true,
+            child: Row(children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('recipe-search'),
+                  decoration: InputDecoration(
+                    hintText: l10n.recipesSearchHint,
+                    prefixIcon: const Icon(Icons.search),
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onChanged: (v) => setState(() => _query = v),
+                ),
               ),
-              onChanged: (v) => setState(() => _query = v),
-            ),
+              const SizedBox(width: 4),
+              IconButton(
+                key: const Key('recipe-filter'),
+                tooltip: l10n.filterTitle,
+                onPressed: _askFilter,
+                icon: Badge(
+                  isLabelVisible: _filter.isActive,
+                  label: Text('${_filter.activeCount}'),
+                  child: const Icon(Icons.filter_list),
+                ),
+              ),
+            ]),
           ),
           Expanded(
             child: RefreshIndicator(
@@ -126,8 +148,20 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
       );
     }
 
-    final visible = filterRecipes(items, _query);
-    if (visible.isEmpty) return _Centered(child: Text(l10n.recipesNoMatches));
+    final visible = filterRecipes(items, _query, filter: _filter);
+    if (visible.isEmpty) {
+      return _Centered(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(l10n.recipesNoMatches),
+          if (_filter.isActive)
+            TextButton(
+              key: const Key('filter-clear-inline'),
+              onPressed: () => setState(() => _filter = const RecipeFilter()),
+              child: Text(l10n.filterClear),
+            ),
+        ]),
+      );
+    }
 
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),

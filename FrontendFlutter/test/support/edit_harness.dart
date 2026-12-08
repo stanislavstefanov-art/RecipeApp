@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:recipes_flutter/core/auth/auth_providers.dart';
+import 'package:recipes_flutter/core/auth/user_profile.dart';
 import 'package:recipes_flutter/core/db/app_database.dart';
 import 'package:recipes_flutter/core/l10n/app_localizations.dart';
 import 'package:recipes_flutter/core/sync/outbox/conflict_resolver.dart';
@@ -15,6 +17,7 @@ import 'package:recipes_flutter/core/sync/sync_ports.dart';
 import 'package:recipes_flutter/core/sync/sync_providers.dart';
 import 'package:recipes_flutter/features/cooking_log/data/cooking_log_outbox.dart';
 import 'package:recipes_flutter/features/cooking_log/data/cooking_log_repository.dart';
+import 'package:recipes_flutter/features/people/data/reference_repository.dart';
 import 'package:recipes_flutter/features/recipes/data/recipe_editor.dart';
 import 'package:recipes_flutter/features/recipes/data/recipes_repository.dart';
 import 'package:recipes_flutter/features/recipes/providers/recipe_edit_providers.dart';
@@ -53,6 +56,14 @@ class FakeSender implements OutboxSender {
   }
 }
 
+/// The person the signed-in user is linked to, as a test sets it.
+class FakePersonLookup implements UserPersonLookup {
+  String? mine;
+
+  @override
+  Future<String?> personId() async => mine;
+}
+
 /// A real in-memory database with the real editor, outbox and resolver behind the Riverpod providers.
 class EditHarness {
   EditHarness._(this.db) {
@@ -77,6 +88,7 @@ class EditHarness {
   late final NoopEditScheduler scheduler;
   late final CookingLogOutbox cookingLogOutbox;
   late final CookingLogRepository cookingLog;
+  final personLookup = FakePersonLookup();
 
   List<Override> get overrides => overridesWith();
 
@@ -85,6 +97,8 @@ class EditHarness {
   List<Override> overridesWith({ConflictResolver? conflictResolver}) => [
         recipesRepositoryProvider.overrideWithValue(repo),
         cookingLogRepositoryProvider.overrideWithValue(cookingLog),
+        referenceRepositoryProvider.overrideWithValue(ReferenceRepository(db)),
+        userPersonLookupProvider.overrideWithValue(personLookup),
         cookingLogOutboxProvider.overrideWithValue(cookingLogOutbox),
         recipeEditorProvider.overrideWithValue(editor),
         editSyncSchedulerProvider.overrideWithValue(scheduler),

@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/api_providers.dart';
+import '../settings/settings_providers.dart';
 import 'auth_api.dart';
 import 'session.dart';
 import 'session_storage.dart';
+import 'user_profile.dart';
 
 /// Overridden in main() with the real secure storage.
 final sessionStorageProvider = Provider<SessionStorage>((ref) => throw UnimplementedError('override in main'));
@@ -12,6 +14,12 @@ final sessionStorageProvider = Provider<SessionStorage>((ref) => throw Unimpleme
 final initialSessionProvider = Provider<Session?>((ref) => null);
 
 final authApiProvider = Provider<AuthApi>((ref) => AuthApi(ref.watch(apiClientProvider)));
+
+final userPersonLookupProvider = Provider<UserPersonLookup>((ref) => CachedUserPersonLookup(
+      ref.watch(apiClientProvider),
+      ref.watch(sharedPreferencesProvider),
+      ref.watch(sessionProvider.select((s) => s?.userId ?? '')),
+    ));
 
 final sessionProvider = NotifierProvider<SessionController, Session?>(SessionController.new);
 

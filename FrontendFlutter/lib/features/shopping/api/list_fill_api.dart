@@ -5,6 +5,8 @@ import '../../../core/api/api_client.dart';
 abstract interface class ListFillApi {
   Future<void> addRecipe(String listId, String recipeId);
 
+  /// Fills the list from a meal plan. Uses the server's regenerate route, like the web: it first removes what this plan
+  /// added earlier, so running it again never doubles quantities; manual items and other plans' items are kept.
   Future<void> addMealPlan(String listId, String planId);
 }
 
@@ -20,6 +22,6 @@ class HttpListFillApi implements ListFillApi {
 
   @override
   Future<void> addMealPlan(String listId, String planId) async {
-    await _client.postJson('/api/meal-plans/$planId/shopping-lists/$listId', {});
+    await _client.postJson('/api/meal-plans/$planId/shopping-lists/$listId/regenerate', {});
   }
 }

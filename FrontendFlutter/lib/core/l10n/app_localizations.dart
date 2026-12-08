@@ -1909,6 +1909,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who eats: {meal}'**
   String suggestWho(String meal);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking stats'**
+  String get statsTitle;
+
+  /// No description provided for @statsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How often you cooked each recipe.'**
+  String get statsDescription;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing cooked yet. Tap \"I cooked this\" on a recipe.'**
+  String get statsEmpty;
+
+  /// No description provided for @statsLastCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last cooked'**
+  String get statsLastCooked;
+
+  /// No description provided for @statsTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}}'**
+  String statsTimes(int count);
+
+  /// No description provided for @unitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement units'**
+  String get unitsTitle;
+
+  /// No description provided for @unitsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a unit'**
+  String get unitsAdd;
+
+  /// No description provided for @unitsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, e.g. gram'**
+  String get unitsName;
+
+  /// No description provided for @unitsAbbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Short, e.g. g'**
+  String get unitsAbbreviation;
+
+  /// No description provided for @unitsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get unitsAddAction;
+
+  /// No description provided for @unitsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get unitsDelete;
+
+  /// No description provided for @unitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No units yet.'**
+  String get unitsEmpty;
+
+  /// No description provided for @unitsConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the unit \"{name}\"?'**
+  String unitsConfirmDelete(String name);
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, warm{Warm & Earthy} fresh{Fresh & Green} indigo{Indigo Modern} other{{id}}}'**
+  String settingsThemeName(String id);
+
+  /// No description provided for @cookedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked by'**
+  String get cookedBy;
+
+  /// No description provided for @historyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {names}'**
+  String historyBy(String names);
+
+  /// No description provided for @settingsClearData.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all my data'**
+  String get settingsClearData;
+
+  /// No description provided for @settingsClearDataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get settingsClearDataAction;
+
+  /// No description provided for @settingsClearDataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?'**
+  String get settingsClearDataWarning;
+
+  /// No description provided for @settingsClearDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data was deleted.'**
+  String get settingsClearDataDone;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filterTitle;
+
+  /// No description provided for @filterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get filterType;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get filterSource;
+
+  /// No description provided for @filterSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by hand'**
+  String get filterSourceManual;
+
+  /// No description provided for @filterSourceImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get filterSourceImported;
+
+  /// No description provided for @filterOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get filterOrigin;
+
+  /// No description provided for @filterStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get filterStars;
+
+  /// No description provided for @filterStarsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stars and up'**
+  String filterStarsUp(int n);
+
+  /// No description provided for @filterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get filterApply;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filterClear;
 }
 
 class _AppLocalizationsDelegate

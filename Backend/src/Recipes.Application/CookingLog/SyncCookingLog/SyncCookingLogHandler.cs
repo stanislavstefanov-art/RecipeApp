@@ -58,7 +58,8 @@ public sealed class SyncCookingLogHandler : IRequestHandler<SyncCookingLogQuery,
                 r.Entry.CookedOn,
                 r.Entry.Servings,
                 r.Entry.Notes,
-                r.Entry.CreatedAt))
+                r.Entry.CreatedAt,
+                r.Entry.PreparedBy.Select(p => p.PersonId.Value).ToList()))
             .ToList();
 
         return new CookingLogSyncDto(serverTime, items, liveIds.Select(id => id.Value).ToList());

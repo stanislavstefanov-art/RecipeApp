@@ -23,7 +23,8 @@ public sealed record RecipeDto(
     int Seasonality,
     DateTimeOffset UpdatedAt = default,
     int Version = 0,
-    Guid? HouseholdId = null);
+    Guid? HouseholdId = null,
+    bool IsImported = false);
 
 public sealed record IngredientDto(Guid Id, string Name, decimal Quantity, string Unit);
 

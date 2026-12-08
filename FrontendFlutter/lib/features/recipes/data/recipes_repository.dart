@@ -133,6 +133,7 @@ class RecipesRepository {
         recipeType: r.recipeType,
         origin: r.origin,
         mealsPerCook: r.mealsPerCook,
+        isImported: Value(r.isImported),
         appropriateForMealTypes: r.appropriateForMealTypes.join(','),
         seasonality: r.seasonality,
         myRatingStars: Value(r.myRatingStars),

@@ -517,5 +517,72 @@
         "type": "String"
       }
     }
+  },
+  "statsTitle": "Cooking stats",
+  "statsDescription": "How often you cooked each recipe.",
+  "statsEmpty": "Nothing cooked yet. Tap \"I cooked this\" on a recipe.",
+  "statsLastCooked": "Last cooked",
+  "statsTimes": "{count, plural, =1{1 time} other{{count} times}}",
+  "@statsTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsTitle": "Measurement units",
+  "unitsAdd": "Add a unit",
+  "unitsName": "Name, e.g. gram",
+  "unitsAbbreviation": "Short, e.g. g",
+  "unitsAddAction": "Add",
+  "unitsDelete": "Delete",
+  "unitsEmpty": "No units yet.",
+  "unitsConfirmDelete": "Delete the unit \"{name}\"?",
+  "@unitsConfirmDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTheme": "Colour theme",
+  "settingsThemeName": "{id, select, warm{Warm & Earthy} fresh{Fresh & Green} indigo{Indigo Modern} other{{id}}}",
+  "@settingsThemeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "cookedBy": "Cooked by",
+  "historyBy": "By {names}",
+  "@historyBy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsClearData": "Clear all my data",
+  "settingsClearDataAction": "Delete everything",
+  "settingsClearDataWarning": "This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?",
+  "settingsClearDataDone": "All your data was deleted.",
+  "filterTitle": "Filters",
+  "filterType": "Type",
+  "filterAll": "All",
+  "filterSource": "Source",
+  "filterSourceManual": "Created by hand",
+  "filterSourceImported": "Imported",
+  "filterOrigin": "Kind",
+  "filterStars": "Rating",
+  "filterStarsUp": "{n} stars and up",
+  "filterApply": "Show",
+  "filterClear": "Clear filters",
+  "@filterStarsUp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

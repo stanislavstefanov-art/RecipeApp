@@ -1156,4 +1156,124 @@ class AppLocalizationsEn extends AppLocalizations {
   String suggestWho(String meal) {
     return 'Who eats: $meal';
   }
+
+  @override
+  String get statsTitle => 'Cooking stats';
+
+  @override
+  String get statsDescription => 'How often you cooked each recipe.';
+
+  @override
+  String get statsEmpty =>
+      'Nothing cooked yet. Tap \"I cooked this\" on a recipe.';
+
+  @override
+  String get statsLastCooked => 'Last cooked';
+
+  @override
+  String statsTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitsTitle => 'Measurement units';
+
+  @override
+  String get unitsAdd => 'Add a unit';
+
+  @override
+  String get unitsName => 'Name, e.g. gram';
+
+  @override
+  String get unitsAbbreviation => 'Short, e.g. g';
+
+  @override
+  String get unitsAddAction => 'Add';
+
+  @override
+  String get unitsDelete => 'Delete';
+
+  @override
+  String get unitsEmpty => 'No units yet.';
+
+  @override
+  String unitsConfirmDelete(String name) {
+    return 'Delete the unit \"$name\"?';
+  }
+
+  @override
+  String get settingsTheme => 'Colour theme';
+
+  @override
+  String settingsThemeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'warm': 'Warm & Earthy',
+      'fresh': 'Fresh & Green',
+      'indigo': 'Indigo Modern',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get cookedBy => 'Cooked by';
+
+  @override
+  String historyBy(String names) {
+    return 'By $names';
+  }
+
+  @override
+  String get settingsClearData => 'Clear all my data';
+
+  @override
+  String get settingsClearDataAction => 'Delete everything';
+
+  @override
+  String get settingsClearDataWarning =>
+      'This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?';
+
+  @override
+  String get settingsClearDataDone => 'All your data was deleted.';
+
+  @override
+  String get filterTitle => 'Filters';
+
+  @override
+  String get filterType => 'Type';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterSource => 'Source';
+
+  @override
+  String get filterSourceManual => 'Created by hand';
+
+  @override
+  String get filterSourceImported => 'Imported';
+
+  @override
+  String get filterOrigin => 'Kind';
+
+  @override
+  String get filterStars => 'Rating';
+
+  @override
+  String filterStarsUp(int n) {
+    return '$n stars and up';
+  }
+
+  @override
+  String get filterApply => 'Show';
+
+  @override
+  String get filterClear => 'Clear filters';
 }
