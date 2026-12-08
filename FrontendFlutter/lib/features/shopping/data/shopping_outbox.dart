@@ -99,6 +99,12 @@ class ShoppingOutbox {
         ),
       );
 
+  /// Forgets the not-yet-sent [type] commands for one item. Bought/not-bought is a state, so only the last tap matters.
+  Future<void> deletePendingFor(String itemId, ShoppingCommandType type) => (_db.delete(_t)
+        ..where((c) =>
+            c.itemId.equals(itemId) & c.type.equals(type.name) & c.status.equals(ShoppingCommandStatus.pending.name)))
+      .go();
+
   Future<void> delete(int id) => (_db.delete(_t)..where((c) => c.id.equals(id))).go();
 
   Future<void> deleteAllForList(String listId) => (_db.delete(_t)..where((c) => c.listId.equals(listId))).go();

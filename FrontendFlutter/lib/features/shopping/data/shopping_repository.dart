@@ -129,6 +129,8 @@ class ShoppingRepository {
   Future<void> setPurchased(String listId, String itemId, bool purchased) => _db.transaction(() async {
         await (_db.update(_db.shoppingItems)..where((i) => i.id.equals(itemId)))
             .write(ShoppingItemsCompanion(isPurchased: Value(purchased)));
+        // Ticking and unticking over and over must not pile up changes: the newest replaces the unsent one.
+        await _outbox.deletePendingFor(itemId, ShoppingCommandType.setPurchased);
         await _outbox.enqueue(
           type: ShoppingCommandType.setPurchased,
           listId: listId,
