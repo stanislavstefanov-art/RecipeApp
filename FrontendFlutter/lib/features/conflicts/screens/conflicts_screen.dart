@@ -27,7 +27,7 @@ class ConflictsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.conflictsTitle),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/recipes')),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
       body: parked.isEmpty
           ? Center(child: Text(l10n.conflictsEmpty, key: const Key('conflicts-empty')))

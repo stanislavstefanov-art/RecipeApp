@@ -621,5 +621,54 @@
         "type": "String"
       }
     }
+  },
+  "homeToday": "Today",
+  "homeCook": "Cook",
+  "homeShopping": "Shopping",
+  "homeCooked": "Cooked",
+  "homeRecipesCount": "{n, plural, =0{No recipes yet} =1{1 recipe} other{{n} recipes}}",
+  "homePlansCount": "{n, plural, =0{No plans yet} =1{1 plan} other{{n} plans}}",
+  "homeToBuy": "{n, plural, =1{1 item to buy} other{{n} items to buy}}",
+  "homeAllBought": "Nothing left to buy",
+  "homeMostCooked": "Most: {name}",
+  "homeNothingCooked": "Nothing cooked yet",
+  "homeMonthSpend": "This month: {amount}",
+  "homeNoSpend": "Nothing spent this month",
+  "homePeopleHint": "Who eats, diets and health notes",
+  "homeUnitsHint": "Your own units (needs internet)",
+  "@homeRecipesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homePlansCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeToBuy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeMostCooked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMonthSpend": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

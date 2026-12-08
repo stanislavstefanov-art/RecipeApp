@@ -40,7 +40,7 @@ class ShoppingListsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.shoppingTitle),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/recipes')),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('new-list-fab'),

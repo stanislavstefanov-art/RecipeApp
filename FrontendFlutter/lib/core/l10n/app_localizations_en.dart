@@ -1312,4 +1312,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cookTimerLeaveAction => 'Leave';
+
+  @override
+  String get homeToday => 'Today';
+
+  @override
+  String get homeCook => 'Cook';
+
+  @override
+  String get homeShopping => 'Shopping';
+
+  @override
+  String get homeCooked => 'Cooked';
+
+  @override
+  String homeRecipesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recipes',
+      one: '1 recipe',
+      zero: 'No recipes yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlansCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n plans',
+      one: '1 plan',
+      zero: 'No plans yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeToBuy(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items to buy',
+      one: '1 item to buy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAllBought => 'Nothing left to buy';
+
+  @override
+  String homeMostCooked(String name) {
+    return 'Most: $name';
+  }
+
+  @override
+  String get homeNothingCooked => 'Nothing cooked yet';
+
+  @override
+  String homeMonthSpend(String amount) {
+    return 'This month: $amount';
+  }
+
+  @override
+  String get homeNoSpend => 'Nothing spent this month';
+
+  @override
+  String get homePeopleHint => 'Who eats, diets and health notes';
+
+  @override
+  String get homeUnitsHint => 'Your own units (needs internet)';
 }

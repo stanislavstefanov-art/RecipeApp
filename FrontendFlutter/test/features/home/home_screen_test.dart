@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:recipes_flutter/core/db/app_database.dart';
+import 'package:recipes_flutter/features/home/logic/home_summary.dart';
+import 'package:recipes_flutter/features/home/providers/home_providers.dart';
+import 'package:recipes_flutter/features/home/screens/home_screen.dart';
+import 'package:recipes_flutter/features/meal_plans/data/meal_plan_outbox.dart';
+import 'package:recipes_flutter/features/meal_plans/data/meal_plan_repository.dart';
+
+import '../../support/edit_harness.dart';
+import '../../support/recipe_fixtures.dart';
+
+ExpenseRow _expense(String date, int cents, [String currency = 'BGN']) => ExpenseRow(
+      id: '$date-$cents-$currency',
+      amountCents: cents,
+      currency: currency,
+      expenseDate: date,
+      category: 1,
+      description: '',
+      sourceType: 1,
+      createdAt: DateTime.utc(2026),
+    );
+
+MealPlanEntryRow _entry(String id, String recipeId, String name, int mealType) => MealPlanEntryRow(
+      id: id,
+      planId: 'p1',
+      recipeId: recipeId,
+      recipeName: name,
+      plannedDate: '2026-12-08',
+      mealType: mealType,
+      scope: 1,
+      people: '',
+      personIds: '',
+      assignments: '[]',
+    );
+
+void main() {
+  group('monthSpend', () {
+    final now = DateTime(2026, 12, 8);
+
+    test('adds up only this month', () {
+      final total = monthSpend([_expense('2026-12-01', 1050), _expense('2026-12-08', 200), _expense('2026-11-30', 999)], now);
+      expect(total!.cents, 1250);
+      expect(total.currency, 'BGN');
+    });
+
+    test('nothing this month gives null', () {
+      expect(monthSpend([_expense('2026-11-30', 999)], now), isNull);
+      expect(monthSpend(const [], now), isNull);
+    });
+
+    test('with several currencies it shows the one used most, never a mix', () {
+      final total = monthSpend(
+          [_expense('2026-12-01', 100, 'EUR'), _expense('2026-12-02', 300, 'EUR'), _expense('2026-12-03', 5000)], now);
+      expect(total!.currency, 'EUR');
+      expect(total.cents, 400);
+    });
+  });
+
+  group('meals on a day', () {
+    late EditHarness h;
+    late MealPlanRepository plans;
+
+    setUp(() async {
+      h = EditHarness.create();
+      plans = MealPlanRepository(h.db, MealPlanOutbox(h.db));
+      await h.repo.applyPull(upserts: [recipeDto(id: 'r1', name: 'Soup')], removeIds: {});
+      await h.db.into(h.db.mealPlans).insert(MealPlansCompanion.insert(id: 'p1', name: 'Week', updatedAt: DateTime.utc(2026)));
+      Future<void> add(String id, String recipeId, String date, int mealType) =>
+          h.db.into(h.db.mealPlanEntries).insert(MealPlanEntriesCompanion.insert(
+                id: id,
+                planId: 'p1',
+                recipeId: recipeId,
+                recipeName: 'Name $id',
+                plannedDate: date,
+                mealType: mealType,
+                scope: 1,
+              ));
+      await add('dinner', 'r1', '2026-12-08', 3);
+      await add('breakfast', 'r-missing', '2026-12-08', 1);
+      await add('tomorrow', 'r1', '2026-12-09', 2);
+    });
+    tearDown(() => h.dispose());
+
+    test('only that day, breakfast first, and says whether the recipe is on the phone', () async {
+      final meals = await plans.watchOn('2026-12-08').first;
+
+      expect([for (final m in meals) m.entry.id], ['breakfast', 'dinner']);
+      expect([for (final m in meals) m.recipeHere], [false, true]);
+    });
+  });
+
+  group('screen', () {
+    late EditHarness h;
+
+    setUp(() => h = EditHarness.create());
+    tearDown(() => h.dispose());
+
+    final routes = [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const HomeScreen(),
+        routes: [
+          for (final p in ['recipes', 'recipes/new', 'recipes/import', 'recipes/:id', 'recipes/:id/cook', 'plans',
+            'plans/suggest', 'shopping', 'cooking-stats', 'expenses', 'people', 'units', 'settings'])
+            GoRoute(path: p, builder: (_, s) => Scaffold(body: Text('at ${s.uri.path}'))),
+        ],
+      ),
+    ];
+
+    Future<void> open(WidgetTester tester, {HomeSummary summary = const HomeSummary(), List<PlannedMeal> today = const []}) async {
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpRouted(tester, routes, '/', [
+        ...h.overrides,
+        homeSummaryProvider.overrideWithValue(summary),
+        todayMealsProvider.overrideWith((ref) => Stream.value(today)),
+      ]);
+    }
+
+    String text(Key key) => [
+          for (final t in find.descendant(of: find.byKey(key), matching: find.byType(Text)).evaluate())
+            (t.widget as Text).data ?? '',
+        ].join(' | ');
+
+    testWidgets('the four daily cards and the rows show what is on the phone', (tester) async {
+      await open(tester,
+          summary: const HomeSummary(
+            recipes: 42,
+            plans: 1,
+            toBuy: 7,
+            timesCooked: 18,
+            mostCooked: 'Banitsa',
+            people: 5,
+            monthSpend: MoneyTotal(31250, 'BGN'),
+          ));
+
+      expect(text(const Key('home-recipes')), 'Recipes | 42 recipes');
+      expect(text(const Key('home-plans')), 'Meal plans | 1 plan');
+      expect(text(const Key('home-shopping')), 'Shopping | 7 items to buy');
+      expect(text(const Key('home-cooked')), 'Cooked | Most: Banitsa');
+      expect(text(const Key('home-expenses')), contains('This month: 312.50 BGN'));
+      expect(text(const Key('home-people')), contains('5'));
+      expect(find.byKey(const Key('today-card')), findsNothing);
+      await unmountAll(tester);
+    });
+
+    testWidgets('an empty phone reads plainly, not as zeros', (tester) async {
+      await open(tester);
+
+      expect(text(const Key('home-recipes')), contains('No recipes yet'));
+      expect(text(const Key('home-plans')), contains('No plans yet'));
+      expect(text(const Key('home-shopping')), contains('Nothing left to buy'));
+      expect(text(const Key('home-cooked')), contains('Nothing cooked yet'));
+      expect(text(const Key('home-expenses')), contains('Nothing spent this month'));
+      await unmountAll(tester);
+    });
+
+    testWidgets('today: each planned meal has Cook, which opens cooking mode; missing recipes cannot be cooked',
+        (tester) async {
+      await open(tester, summary: const HomeSummary(toBuy: 3), today: [
+        PlannedMeal(entry: _entry('e1', 'r-missing', 'Oats', 1), recipeHere: false),
+        PlannedMeal(entry: _entry('e2', 'r1', 'Bean soup', 3), recipeHere: true),
+      ]);
+
+      expect(find.byKey(const Key('today-card')), findsOneWidget);
+      expect(find.text('Bean soup'), findsOneWidget);
+      expect(find.text('Dinner'), findsOneWidget);
+      expect(tester.widget<ButtonStyleButton>(find.byKey(const Key('today-cook-e1'))).onPressed, isNull);
+      expect(find.byKey(const Key('today-to-buy')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('today-cook-e2')));
+      await tester.pumpAndSettle();
+      expect(find.text('at /recipes/r1/cook'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
+    for (final (key, path) in [
+      ('home-recipes', '/recipes'),
+      ('home-plans', '/plans'),
+      ('home-shopping', '/shopping'),
+      ('home-cooked', '/cooking-stats'),
+      ('home-expenses', '/expenses'),
+      ('home-people', '/people'),
+      ('home-units', '/units'),
+      ('quick-new-recipe', '/recipes/new'),
+      ('quick-import', '/recipes/import'),
+      ('quick-suggest', '/plans/suggest'),
+      ('open-settings', '/settings'),
+    ]) {
+      testWidgets('$key opens $path, and back returns home', (tester) async {
+        await open(tester);
+
+        await tester.tap(find.byKey(Key(key)));
+        await tester.pumpAndSettle();
+        expect(find.text('at $path'), findsOneWidget);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.byType(HomeScreen), findsOneWidget);
+        await unmountAll(tester);
+      });
+    }
+
+    testWidgets('fits a 360 dp phone without overflow', (tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpRouted(tester, routes, '/', [
+        ...h.overrides,
+        homeSummaryProvider.overrideWithValue(
+            const HomeSummary(recipes: 120, toBuy: 23, mostCooked: 'A very long recipe name that keeps going')),
+        todayMealsProvider.overrideWith(
+            (ref) => Stream.value([PlannedMeal(entry: _entry('e1', 'r1', 'A long dinner name that goes on', 3), recipeHere: true)])),
+      ], locale: 'bg');
+
+      expect(tester.takeException(), isNull);
+      await unmountAll(tester);
+    });
+  });
+}
