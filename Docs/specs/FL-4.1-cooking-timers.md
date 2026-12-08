@@ -17,4 +17,4 @@ A follow-up to FL-4 (cooking mode). Phone-only: neither web app has timers.
 ## Tests
 `test/features/cooking/cooking_timers_test.dart`: time detection (English and Bulgarian, ranges, hours, seconds, non-times), the timer logic with a fake clock, and the screen (hint chip, preset and custom, finishing, leave confirm).
 
-**Status:** the tests are written and compile (`flutter analyze` is clean) but have NOT been run: on 2026-12-08 `flutter_tester.exe` started being removed from the Flutter cache as soon as it is written (security software on the dev PC), so no Flutter test can run until that is allowed.
+**Status:** verified 2026-12-08: the 11 timer tests and the full suite (499) pass, `flutter analyze` clean. One test fix: the timer chip's delete icon is now set explicitly (`Icons.close`) and the test taps that.

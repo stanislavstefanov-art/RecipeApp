@@ -109,6 +109,7 @@ class TimerChips extends StatelessWidget {
                 label: Text('${t.label} · ${clockText(timers.remaining(t))}'),
                 backgroundColor: t.done ? scheme.error : null,
                 labelStyle: t.done ? TextStyle(color: scheme.onError) : null,
+                deleteIcon: const Icon(Icons.close, size: 18),
                 deleteIconColor: t.done ? scheme.onError : null,
                 onDeleted: () => timers.cancel(t.id),
               ),

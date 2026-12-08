@@ -181,7 +181,7 @@ void main() {
 
       expect(find.text('Timer finished: 1 min'), findsOneWidget);
       expect(find.textContaining('00:00'), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(Key('timer-$id')), matching: find.byIcon(Icons.cancel)));
+      await tester.tap(find.descendant(of: find.byKey(Key('timer-$id')), matching: find.byIcon(Icons.close)));
       await tester.pumpAndSettle();
       expect(timers.timers, isEmpty);
       await unmountAll(tester);
