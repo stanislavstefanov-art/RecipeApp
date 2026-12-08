@@ -544,5 +544,14 @@
         "type": "String"
       }
     }
+  },
+  "settingsTheme": "Colour theme",
+  "settingsThemeName": "{id, select, warm{Warm & Earthy} fresh{Fresh & Green} indigo{Indigo Modern} other{{id}}}",
+  "@settingsThemeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

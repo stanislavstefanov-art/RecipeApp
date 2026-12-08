@@ -363,5 +363,14 @@
         "type": "String"
       }
     }
+  },
+  "settingsTheme": "Цветова тема",
+  "settingsThemeName": "{id, select, warm{Топла и земна} fresh{Свежа и зелена} indigo{Модерно индиго} other{{id}}}",
+  "@settingsThemeName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

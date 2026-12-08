@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
 
-const _seed = Color(0xFF2E7D32);
+/// The colour themes of the web app (Settings, Appearance): `warm` (amber), `fresh` (emerald) and `indigo`.
+/// The phone started out green, so `fresh` is the default.
+const appThemeIds = ['warm', 'fresh', 'indigo'];
+const defaultThemeId = 'fresh';
 
-ThemeData buildLightTheme() => ThemeData(colorSchemeSeed: _seed, useMaterial3: true);
+/// The brand colour of each theme (the web's `--brand-600`).
+Color themeSeed(String id) => switch (id) {
+      'warm' => const Color(0xFFD97706),
+      'indigo' => const Color(0xFF4F46E5),
+      _ => const Color(0xFF059669),
+    };
 
-ThemeData buildDarkTheme() => ThemeData(colorSchemeSeed: _seed, brightness: Brightness.dark, useMaterial3: true);
+ThemeData buildLightTheme([String id = defaultThemeId]) => ThemeData(colorSchemeSeed: themeSeed(id), useMaterial3: true);
+
+ThemeData buildDarkTheme([String id = defaultThemeId]) =>
+    ThemeData(colorSchemeSeed: themeSeed(id), brightness: Brightness.dark, useMaterial3: true);

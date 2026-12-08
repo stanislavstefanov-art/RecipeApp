@@ -32,4 +32,17 @@ void main() {
     expect(prefs.getString('settings.language'), 'en');
     expect(prefs.getInt('settings.pullIntervalHours'), 12);
   });
+
+  test('the colour theme defaults to fresh, is persisted, and an unknown saved one falls back', () async {
+    final c = await _container({'settings.theme': 'nonsense'});
+    addTearDown(c.dispose);
+    expect(c.read(settingsProvider).theme, 'fresh');
+
+    await c.read(settingsProvider.notifier).setTheme('indigo');
+    await c.read(settingsProvider.notifier).setTheme('purple'); // not a theme: ignored
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(c.read(settingsProvider).theme, 'indigo');
+    expect(prefs.getString('settings.theme'), 'indigo');
+  });
 }

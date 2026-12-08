@@ -1206,4 +1206,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String unitsConfirmDelete(String name) {
     return 'Delete the unit \"$name\"?';
   }
+
+  @override
+  String get settingsTheme => 'Colour theme';
+
+  @override
+  String settingsThemeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'warm': 'Warm & Earthy',
+      'fresh': 'Fresh & Green',
+      'indigo': 'Indigo Modern',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
 }

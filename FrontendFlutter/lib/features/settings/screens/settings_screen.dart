@@ -10,6 +10,7 @@ import '../../cooking_log/providers/cooking_log_providers.dart';
 import '../../../core/settings/settings_providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
+import '../../../core/theme/app_theme.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -51,6 +52,21 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(children: [
               RadioListTile<String>(value: 'bg', title: Text(l10n.settingsLanguageBg)),
               RadioListTile<String>(value: 'en', title: Text(l10n.settingsLanguageEn)),
+            ]),
+          ),
+          const Divider(),
+          ListTile(title: Text(l10n.settingsTheme)),
+          RadioGroup<String>(
+            groupValue: settings.theme,
+            onChanged: (v) => controller.setTheme(v!),
+            child: Column(children: [
+              for (final id in appThemeIds)
+                RadioListTile<String>(
+                  key: Key('theme-$id'),
+                  value: id,
+                  title: Text(l10n.settingsThemeName(id)),
+                  secondary: CircleAvatar(radius: 10, backgroundColor: themeSeed(id)),
+                ),
             ]),
           ),
           const Divider(),

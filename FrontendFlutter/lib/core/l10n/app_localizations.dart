@@ -1987,6 +1987,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete the unit \"{name}\"?'**
   String unitsConfirmDelete(String name);
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, warm{Warm & Earthy} fresh{Fresh & Green} indigo{Indigo Modern} other{{id}}}'**
+  String settingsThemeName(String id);
 }
 
 class _AppLocalizationsDelegate

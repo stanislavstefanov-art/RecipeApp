@@ -1211,4 +1211,18 @@ class AppLocalizationsBg extends AppLocalizations {
   String unitsConfirmDelete(String name) {
     return 'Да се изтрие ли единицата „$name“?';
   }
+
+  @override
+  String get settingsTheme => 'Цветова тема';
+
+  @override
+  String settingsThemeName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'warm': 'Топла и земна',
+      'fresh': 'Свежа и зелена',
+      'indigo': 'Модерно индиго',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
 }
