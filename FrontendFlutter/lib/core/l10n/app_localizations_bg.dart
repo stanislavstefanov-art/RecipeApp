@@ -1281,4 +1281,40 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get filterClear => 'Изчисти филтрите';
+
+  @override
+  String get cookTimer => 'Таймер';
+
+  @override
+  String get cookTimerStart => 'Старт';
+
+  @override
+  String get cookTimerCustom => 'Минути';
+
+  @override
+  String cookTimerMinutes(int n) {
+    return '$n мин';
+  }
+
+  @override
+  String cookTimerSeconds(int n) {
+    return '$n сек';
+  }
+
+  @override
+  String cookTimerHint(String label) {
+    return 'Таймер $label';
+  }
+
+  @override
+  String cookTimerDone(String label) {
+    return 'Таймерът приключи: $label';
+  }
+
+  @override
+  String get cookTimerLeave =>
+      'Таймер още върви. Ако излезете сега, той спира.';
+
+  @override
+  String get cookTimerLeaveAction => 'Излез';
 }

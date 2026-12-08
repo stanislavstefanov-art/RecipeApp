@@ -1276,4 +1276,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterClear => 'Clear filters';
+
+  @override
+  String get cookTimer => 'Timer';
+
+  @override
+  String get cookTimerStart => 'Start';
+
+  @override
+  String get cookTimerCustom => 'Minutes';
+
+  @override
+  String cookTimerMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String cookTimerSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String cookTimerHint(String label) {
+    return 'Start $label timer';
+  }
+
+  @override
+  String cookTimerDone(String label) {
+    return 'Timer finished: $label';
+  }
+
+  @override
+  String get cookTimerLeave =>
+      'A timer is still running. If you leave now it stops.';
+
+  @override
+  String get cookTimerLeaveAction => 'Leave';
 }

@@ -584,5 +584,42 @@
         "type": "int"
       }
     }
+  },
+  "cookTimer": "Timer",
+  "cookTimerStart": "Start",
+  "cookTimerCustom": "Minutes",
+  "cookTimerMinutes": "{n} min",
+  "cookTimerSeconds": "{n} s",
+  "cookTimerHint": "Start {label} timer",
+  "cookTimerDone": "Timer finished: {label}",
+  "cookTimerLeave": "A timer is still running. If you leave now it stops.",
+  "cookTimerLeaveAction": "Leave",
+  "@cookTimerMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@cookTimerSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@cookTimerHint": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookTimerDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }

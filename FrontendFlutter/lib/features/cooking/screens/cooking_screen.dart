@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/db/app_database.dart';
@@ -14,13 +15,18 @@ import '../../../core/voice/voice_providers.dart';
 import '../../cooking_log/widgets/cooking_history.dart';
 import '../../recipes/data/recipes_repository.dart';
 import '../../recipes/providers/recipes_providers.dart';
+import '../logic/cooking_timers.dart';
+import '../widgets/timer_widgets.dart';
 
 /// Hands-busy cooking: one big step at a time, optional read-aloud, voice commands, screen kept on.
 /// Works offline (the recipe is already on the phone). See Docs/specs/FL-4-cooking-mode-and-voice.md.
 class CookingScreen extends ConsumerStatefulWidget {
-  const CookingScreen({super.key, required this.recipeId});
+  const CookingScreen({super.key, required this.recipeId, this.timers});
 
   final String recipeId;
+
+  /// Tests pass their own; otherwise the screen makes and disposes one. Timers last as long as this screen does.
+  final CookingTimers? timers;
 
   @override
   ConsumerState<CookingScreen> createState() => _CookingScreenState();
@@ -32,6 +38,7 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
   late final SpeechOutput _output;
   late final SpeechInput _input;
   late final ScreenAwake _awake;
+  late final CookingTimers _timers = widget.timers ?? CookingTimers();
 
   int _index = 0;
   bool _announcedFirstStep = false;
@@ -44,6 +51,7 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
     _awake = ref.read(screenAwakeProvider);
     WidgetsBinding.instance.addObserver(this);
     _awake.enable();
+    _timers.onFinished = _timerFinished;
   }
 
   @override
@@ -52,6 +60,8 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
     _input.cancel();
     _output.stop();
     _awake.disable();
+    _timers.onFinished = null;
+    if (widget.timers == null) _timers.dispose();
     super.dispose();
   }
 
@@ -76,6 +86,45 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 112),
       ));
+  }
+
+  /// A timer ran out: it buzzes, says so on screen (and aloud only when "read aloud" is on: quiet by default).
+  Future<void> _timerFinished(CookingTimer timer) async {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final line = l10n.cookTimerDone(timer.label);
+    final speakIt = ref.read(settingsProvider).cookingReadAloud;
+    final language = _language;
+    for (var i = 0; i < 3; i++) {
+      HapticFeedback.vibrate();
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+    }
+    if (!mounted) return;
+    if (speakIt) _output.speak(line, language);
+    _notify(line);
+  }
+
+  Future<void> _addTimer() async {
+    final l10n = AppLocalizations.of(context);
+    final d = await askTimer(context);
+    if (d != null) _timers.start(durationLabel(l10n, d), d);
+  }
+
+  /// Leaving with a timer still running would lose it: ask first.
+  Future<void> _confirmLeave() async {
+    final l10n = AppLocalizations.of(context);
+    final navigator = Navigator.of(context);
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.cookTimerLeave),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.commonCancel)),
+          FilledButton(key: const Key('timer-leave'), onPressed: () => Navigator.pop(context, true), child: Text(l10n.cookTimerLeaveAction)),
+        ],
+      ),
+    );
+    if (leave == true) navigator.pop();
   }
 
   Future<void> _speakCurrent(List<StepRow> steps) async {
@@ -201,6 +250,20 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
     final steps = loaded?.steps ?? const <StepRow>[];
     final i = _clamped(steps.length);
 
+    return ListenableBuilder(
+      listenable: _timers,
+      builder: (context, _) => PopScope(
+        canPop: !_timers.hasRunning,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _confirmLeave();
+        },
+        child: _scaffold(context, l10n, theme, detail, loaded, steps, i),
+      ),
+    );
+  }
+
+  Widget _scaffold(BuildContext context, AppLocalizations l10n, ThemeData theme, AsyncValue<RecipeDetail?> detail,
+      RecipeDetail? loaded, List<StepRow> steps, int i) {
     return Scaffold(
       appBar: AppBar(
         title: Text(loaded?.recipe.name ?? l10n.recipesTitle),
@@ -251,6 +314,16 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
                       ),
                     ),
                   ),
+                  Wrap(spacing: 8, children: [
+                    for (final t in durationsIn(steps[i].instruction))
+                      ActionChip(
+                        key: Key('cook-hint-${t.inSeconds}'),
+                        avatar: const Icon(Icons.timer_outlined, size: 18),
+                        label: Text(l10n.cookTimerHint(durationLabel(l10n, t))),
+                        onPressed: () => _timers.start(durationLabel(l10n, t), t),
+                      ),
+                  ]),
+                  TimerChips(timers: _timers),
                   ValueListenableBuilder<bool>(
                     valueListenable: _output.speaking,
                     builder: (context, speaking, _) => Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -260,6 +333,14 @@ class _CookingScreenState extends ConsumerState<CookingScreen> with WidgetsBindi
                         icon: Icon(speaking ? Icons.stop : Icons.volume_up),
                         tooltip: speaking ? l10n.cookStopReading : l10n.cookReadAloud,
                         onPressed: () => _toggleSpeaking(steps),
+                      ),
+                      const SizedBox(width: 24),
+                      IconButton.filledTonal(
+                        key: const Key('cook-timer'),
+                        iconSize: 36,
+                        icon: const Icon(Icons.timer_outlined),
+                        tooltip: l10n.cookTimer,
+                        onPressed: _addTimer,
                       ),
                       const SizedBox(width: 24),
                       IconButton.filledTonal(
