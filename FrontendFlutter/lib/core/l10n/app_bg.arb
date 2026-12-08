@@ -403,5 +403,42 @@
         "type": "int"
       }
     }
+  },
+  "cookTimer": "Таймер",
+  "cookTimerStart": "Старт",
+  "cookTimerCustom": "Минути",
+  "cookTimerMinutes": "{n} мин",
+  "cookTimerSeconds": "{n} сек",
+  "cookTimerHint": "Таймер {label}",
+  "cookTimerDone": "Таймерът приключи: {label}",
+  "cookTimerLeave": "Таймер още върви. Ако излезете сега, той спира.",
+  "cookTimerLeaveAction": "Излез",
+  "@cookTimerMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@cookTimerSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@cookTimerHint": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookTimerDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }

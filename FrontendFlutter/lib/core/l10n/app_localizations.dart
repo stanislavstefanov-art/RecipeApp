@@ -2101,6 +2101,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear filters'**
   String get filterClear;
+
+  /// No description provided for @cookTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get cookTimer;
+
+  /// No description provided for @cookTimerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get cookTimerStart;
+
+  /// No description provided for @cookTimerCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get cookTimerCustom;
+
+  /// No description provided for @cookTimerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String cookTimerMinutes(int n);
+
+  /// No description provided for @cookTimerSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String cookTimerSeconds(int n);
+
+  /// No description provided for @cookTimerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {label} timer'**
+  String cookTimerHint(String label);
+
+  /// No description provided for @cookTimerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer finished: {label}'**
+  String cookTimerDone(String label);
+
+  /// No description provided for @cookTimerLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'A timer is still running. If you leave now it stops.'**
+  String get cookTimerLeave;
+
+  /// No description provided for @cookTimerLeaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get cookTimerLeaveAction;
 }
 
 class _AppLocalizationsDelegate
