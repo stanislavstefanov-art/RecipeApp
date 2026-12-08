@@ -1185,4 +1185,30 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get unitsTitle => 'Мерни единици';
+
+  @override
+  String get unitsAdd => 'Добавяне на единица';
+
+  @override
+  String get unitsName => 'Име, напр. грам';
+
+  @override
+  String get unitsAbbreviation => 'Кратко, напр. г';
+
+  @override
+  String get unitsAddAction => 'Добави';
+
+  @override
+  String get unitsDelete => 'Изтрий';
+
+  @override
+  String get unitsEmpty => 'Още няма единици.';
+
+  @override
+  String unitsConfirmDelete(String name) {
+    return 'Да се изтрие ли единицата „$name“?';
+  }
 }

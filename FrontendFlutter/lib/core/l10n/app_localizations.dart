@@ -1939,6 +1939,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 time} other{{count} times}}'**
   String statsTimes(int count);
+
+  /// No description provided for @unitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement units'**
+  String get unitsTitle;
+
+  /// No description provided for @unitsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a unit'**
+  String get unitsAdd;
+
+  /// No description provided for @unitsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, e.g. gram'**
+  String get unitsName;
+
+  /// No description provided for @unitsAbbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Short, e.g. g'**
+  String get unitsAbbreviation;
+
+  /// No description provided for @unitsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get unitsAddAction;
+
+  /// No description provided for @unitsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get unitsDelete;
+
+  /// No description provided for @unitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No units yet.'**
+  String get unitsEmpty;
+
+  /// No description provided for @unitsConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the unit \"{name}\"?'**
+  String unitsConfirmDelete(String name);
 }
 
 class _AppLocalizationsDelegate

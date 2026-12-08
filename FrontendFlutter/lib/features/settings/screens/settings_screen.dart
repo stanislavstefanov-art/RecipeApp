@@ -99,6 +99,12 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.go('/expenses'),
           ),
           ListTile(
+            key: const Key('open-units'),
+            leading: const Icon(Icons.straighten),
+            title: Text(l10n.unitsTitle),
+            onTap: () => context.go('/units'),
+          ),
+          ListTile(
             key: const Key('open-cooking-stats'),
             leading: const Icon(Icons.bar_chart),
             title: Text(l10n.statsTitle),

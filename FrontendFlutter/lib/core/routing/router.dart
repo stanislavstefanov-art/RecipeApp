@@ -19,6 +19,7 @@ import '../../features/recipes/screens/recipe_list_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../../features/shopping/screens/shopping_list_screen.dart';
 import '../../features/shopping/screens/shopping_lists_screen.dart';
+import '../../features/units/screens/units_screen.dart';
 import '../auth/auth_providers.dart';
 import '../sync/sync_lifecycle_trigger.dart';
 
@@ -74,6 +75,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/expenses', builder: (_, _) => const ExpensesScreen()),
           GoRoute(path: '/people', builder: (_, _) => const PeopleScreen()),
           GoRoute(path: '/cooking-stats', builder: (_, _) => const CookingStatsScreen()),
+          GoRoute(path: '/units', builder: (_, _) => const UnitsScreen()),
           GoRoute(path: '/conflicts', builder: (_, _) => const ConflictsScreen()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
         ],

@@ -348,5 +348,20 @@
         "type": "int"
       }
     }
+  },
+  "unitsTitle": "Мерни единици",
+  "unitsAdd": "Добавяне на единица",
+  "unitsName": "Име, напр. грам",
+  "unitsAbbreviation": "Кратко, напр. г",
+  "unitsAddAction": "Добави",
+  "unitsDelete": "Изтрий",
+  "unitsEmpty": "Още няма единици.",
+  "unitsConfirmDelete": "Да се изтрие ли единицата „{name}“?",
+  "@unitsConfirmDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

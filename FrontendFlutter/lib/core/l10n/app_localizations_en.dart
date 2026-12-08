@@ -1180,4 +1180,30 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get unitsTitle => 'Measurement units';
+
+  @override
+  String get unitsAdd => 'Add a unit';
+
+  @override
+  String get unitsName => 'Name, e.g. gram';
+
+  @override
+  String get unitsAbbreviation => 'Short, e.g. g';
+
+  @override
+  String get unitsAddAction => 'Add';
+
+  @override
+  String get unitsDelete => 'Delete';
+
+  @override
+  String get unitsEmpty => 'No units yet.';
+
+  @override
+  String unitsConfirmDelete(String name) {
+    return 'Delete the unit \"$name\"?';
+  }
 }

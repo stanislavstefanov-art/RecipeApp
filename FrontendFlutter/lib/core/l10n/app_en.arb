@@ -529,5 +529,20 @@
         "type": "int"
       }
     }
+  },
+  "unitsTitle": "Measurement units",
+  "unitsAdd": "Add a unit",
+  "unitsName": "Name, e.g. gram",
+  "unitsAbbreviation": "Short, e.g. g",
+  "unitsAddAction": "Add",
+  "unitsDelete": "Delete",
+  "unitsEmpty": "No units yet.",
+  "unitsConfirmDelete": "Delete the unit \"{name}\"?",
+  "@unitsConfirmDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }
