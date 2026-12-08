@@ -1161,4 +1161,28 @@ class AppLocalizationsBg extends AppLocalizations {
   String suggestWho(String meal) {
     return 'Кой яде: $meal';
   }
+
+  @override
+  String get statsTitle => 'Статистика на готвенето';
+
+  @override
+  String get statsDescription => 'Колко пъти сте готвили всяка рецепта.';
+
+  @override
+  String get statsEmpty =>
+      'Още нищо не е сготвено. Натиснете „Сготвих го“ на рецепта.';
+
+  @override
+  String get statsLastCooked => 'Последно сготвено';
+
+  @override
+  String statsTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пъти',
+      one: '1 път',
+    );
+    return '$_temp0';
+  }
 }

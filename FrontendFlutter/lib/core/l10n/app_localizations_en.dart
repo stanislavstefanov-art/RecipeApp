@@ -1156,4 +1156,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String suggestWho(String meal) {
     return 'Who eats: $meal';
   }
+
+  @override
+  String get statsTitle => 'Cooking stats';
+
+  @override
+  String get statsDescription => 'How often you cooked each recipe.';
+
+  @override
+  String get statsEmpty =>
+      'Nothing cooked yet. Tap \"I cooked this\" on a recipe.';
+
+  @override
+  String get statsLastCooked => 'Last cooked';
+
+  @override
+  String statsTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
 }

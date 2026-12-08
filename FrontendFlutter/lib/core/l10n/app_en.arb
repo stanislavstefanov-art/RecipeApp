@@ -517,5 +517,17 @@
         "type": "String"
       }
     }
+  },
+  "statsTitle": "Cooking stats",
+  "statsDescription": "How often you cooked each recipe.",
+  "statsEmpty": "Nothing cooked yet. Tap \"I cooked this\" on a recipe.",
+  "statsLastCooked": "Last cooked",
+  "statsTimes": "{count, plural, =1{1 time} other{{count} times}}",
+  "@statsTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

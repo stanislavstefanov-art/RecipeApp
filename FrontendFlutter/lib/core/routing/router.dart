@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/cooking_log/screens/cooking_stats_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/conflicts/screens/conflicts_screen.dart';
@@ -72,6 +73,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(path: '/expenses', builder: (_, _) => const ExpensesScreen()),
           GoRoute(path: '/people', builder: (_, _) => const PeopleScreen()),
+          GoRoute(path: '/cooking-stats', builder: (_, _) => const CookingStatsScreen()),
           GoRoute(path: '/conflicts', builder: (_, _) => const ConflictsScreen()),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
         ],

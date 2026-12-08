@@ -17,6 +17,21 @@ class HistoryItem {
   final CookingLogCommand? command;
 }
 
+/// How often a recipe was cooked and when last (a `yyyy-MM-dd` date).
+class CookingStat {
+  const CookingStat({
+    required this.recipeId,
+    required this.recipeName,
+    required this.timesCooked,
+    required this.lastCookedOn,
+  });
+
+  final String recipeId;
+  final String recipeName;
+  final int timesCooked;
+  final String lastCookedOn;
+}
+
 /// Local cooking log. Every edit changes the database and queues its command in one transaction.
 class CookingLogRepository {
   CookingLogRepository(this._db, this._outbox, {Uuid? uuid, DateTime Function()? clock})
@@ -64,6 +79,30 @@ class CookingLogRepository {
               );
             }(),
         ];
+      });
+
+  /// Per recipe still on the phone: times cooked and the last day, most cooked first, then the latest. Worked out
+  /// from the local log, so it works offline and matches the server's report.
+  Stream<List<CookingStat>> watchStats() =>
+      _db.customSelect("SELECT 'cooking_stats'", readsFrom: {_db.cookingLogEntries, _db.recipes}).watch().asyncMap((_) async {
+        final names = {for (final r in await _db.select(_db.recipes).get()) r.id: r.name};
+        final byRecipe = <String, List<String>>{};
+        for (final e in await _db.select(_db.cookingLogEntries).get()) {
+          if (names.containsKey(e.recipeId)) (byRecipe[e.recipeId] ??= []).add(e.cookedOn);
+        }
+        final stats = [
+          for (final g in byRecipe.entries)
+            CookingStat(
+              recipeId: g.key,
+              recipeName: names[g.key]!,
+              timesCooked: g.value.length,
+              lastCookedOn: g.value.reduce((a, b) => a.compareTo(b) >= 0 ? a : b),
+            ),
+        ]..sort((a, b) {
+            final byCount = b.timesCooked.compareTo(a.timesCooked);
+            return byCount != 0 ? byCount : b.lastCookedOn.compareTo(a.lastCookedOn);
+          });
+        return stats;
       });
 
   Future<Set<String>> allIds() async => {for (final e in await _db.select(_db.cookingLogEntries).get()) e.id};

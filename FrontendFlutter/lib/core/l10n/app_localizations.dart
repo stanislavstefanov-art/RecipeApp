@@ -1909,6 +1909,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who eats: {meal}'**
   String suggestWho(String meal);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking stats'**
+  String get statsTitle;
+
+  /// No description provided for @statsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How often you cooked each recipe.'**
+  String get statsDescription;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing cooked yet. Tap \"I cooked this\" on a recipe.'**
+  String get statsEmpty;
+
+  /// No description provided for @statsLastCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last cooked'**
+  String get statsLastCooked;
+
+  /// No description provided for @statsTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}}'**
+  String statsTimes(int count);
 }
 
 class _AppLocalizationsDelegate

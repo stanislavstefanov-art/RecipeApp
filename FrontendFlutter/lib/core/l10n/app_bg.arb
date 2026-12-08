@@ -336,5 +336,17 @@
         "type": "String"
       }
     }
+  },
+  "statsTitle": "Статистика на готвенето",
+  "statsDescription": "Колко пъти сте готвили всяка рецепта.",
+  "statsEmpty": "Още нищо не е сготвено. Натиснете „Сготвих го“ на рецепта.",
+  "statsLastCooked": "Последно сготвено",
+  "statsTimes": "{count, plural, =1{1 път} other{{count} пъти}}",
+  "@statsTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
