@@ -4,6 +4,10 @@ import 'package:recipes_flutter/core/db/app_database.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 /// A database created by FL-1 (schema v1) must upgrade to v2 keeping its recipes.
+/// The sync watermarks still stored (sorted).
+Future<List<String>> marks(AppDatabase db) async =>
+    [for (final r in await db.select(db.syncStates).get()) r.key]..sort();
+
 void main() {
   test('upgrading from schema v1 keeps recipes and adds householdId and the outbox', () async {
     final executor = NativeDatabase.memory(setup: (Database raw) {
@@ -26,6 +30,8 @@ void main() {
         );
       ''');
       raw.execute("INSERT INTO recipes VALUES ('r1','Soup',NULL,0,NULL,NULL,1,1,1,'',0,NULL,1700000000,3);");
+      raw.execute('CREATE TABLE sync_states (key TEXT NOT NULL PRIMARY KEY, value TEXT NULL);');
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.referenceData','2026-12-01T00:00:00.000Z');");
       raw.execute('PRAGMA user_version = 1;');
     });
     final db = AppDatabase(executor);
@@ -153,6 +159,8 @@ void main() {
         );
       ''');
       raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
+      raw.execute('CREATE TABLE sync_states (key TEXT NOT NULL PRIMARY KEY, value TEXT NULL);');
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.referenceData','2026-12-01T00:00:00.000Z');");
       raw.execute('PRAGMA user_version = 5;');
     });
     final db = AppDatabase(executor);
@@ -194,6 +202,9 @@ void main() {
         );
       ''');
       raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
+      raw.execute('CREATE TABLE sync_states (key TEXT NOT NULL PRIMARY KEY, value TEXT NULL);');
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.mealPlans','2026-12-01T00:00:00.000Z');");
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.referenceData','2026-12-01T00:00:00.000Z');");
       raw.execute('PRAGMA user_version = 7;');
     });
     final db = AppDatabase(executor);
@@ -203,6 +214,7 @@ void main() {
 
     expect(meal.personIds, 'elena');
     expect(meal.assignments, '[]');
+    expect(await marks(db), ['watermark.referenceData'], reason: 'meal plans are pulled in full next time');
   });
 
   test('upgrading from schema v8 (cooking log without who cooked) adds the column with nobody recorded', () async {
@@ -220,6 +232,9 @@ void main() {
       ''');
       raw.execute("INSERT INTO cooking_log_entries VALUES ('c1','r1','Soup','2026-12-01',2,NULL,1764590400);");
       raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
+      raw.execute('CREATE TABLE sync_states (key TEXT NOT NULL PRIMARY KEY, value TEXT NULL);');
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.cookingLog','2026-12-01T00:00:00.000Z');");
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.referenceData','2026-12-01T00:00:00.000Z');");
       raw.execute('PRAGMA user_version = 8;');
     });
     final db = AppDatabase(executor);
@@ -229,12 +244,16 @@ void main() {
 
     expect(entry.recipeName, 'Soup');
     expect(entry.preparedBy, '');
+    expect(await marks(db), ['watermark.referenceData'], reason: 'the cooking log is pulled in full next time');
   });
 
   test('upgrading from schema v9 (recipes without the imported flag) adds the column as not imported', () async {
     final executor = NativeDatabase.memory(setup: (Database raw) {
       raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
       raw.execute("INSERT INTO recipes VALUES ('r1','Soup');");
+      raw.execute('CREATE TABLE sync_states (key TEXT NOT NULL PRIMARY KEY, value TEXT NULL);');
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.recipes','2026-12-01T00:00:00.000Z');");
+      raw.execute("INSERT INTO sync_states VALUES ('watermark.referenceData','2026-12-01T00:00:00.000Z');");
       raw.execute('PRAGMA user_version = 9;');
     });
     final db = AppDatabase(executor);
@@ -244,5 +263,6 @@ void main() {
 
     expect(rows.single.read<String>('name'), 'Soup');
     expect(rows.single.read<int>('is_imported'), 0);
+    expect(await marks(db), ['watermark.referenceData'], reason: 'recipes are pulled in full next time');
   });
 }

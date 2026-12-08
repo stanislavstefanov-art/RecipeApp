@@ -6,7 +6,7 @@
 `RecipeDto` (what `GET /api/recipes/sync` returns) gets a trailing `IsImported` (default false), filled by `RecipeDtoMapper`. One unit test. Older callers are unaffected.
 
 ## Phone
-- `recipes.is_imported` (bool, default false); schema v10, added by `from < 10` (recipes exist since v1). Recipes already on the phone show as "not imported" until the next full pull brings the flag; it is also refreshed whenever a recipe changes on the server.
+- `recipes.is_imported` (bool, default false); schema v10, added by `from < 10` (recipes exist since v1). The migration forgets the recipes sync watermark (`_forceFullPull('recipes')`), so the next sync pulls every recipe in full and existing ones get the flag. The same is done for the meal-plan watermark in the v8 step (assignments, FL-6.3) and the cooking-log watermark in the v9 step (who cooked, FL-14): a normal pull only brings rows changed since the last one, and those columns are filled by the server.
 - `RecipeFilter` (type, source, kind, minimum stars) in `recipe_search.dart`; `filterRecipes(items, query, filter:)` applies the filter and the text search together, with the web's rules: a minimum rating leaves out unrated recipes.
 - A filter button next to the search box opens a bottom sheet with four dropdowns and "Show" / "Clear filters". A badge on the button shows how many are set. When nothing matches, the empty state offers "Clear filters".
 - The filter is not remembered between visits (the web does not either).
