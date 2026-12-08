@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:recipes_flutter/core/db/app_database.dart';
+import 'package:recipes_flutter/core/l10n/app_localizations.dart';
+import 'package:recipes_flutter/core/settings/settings_providers.dart';
 import 'package:recipes_flutter/features/home/logic/home_summary.dart';
 import 'package:recipes_flutter/features/home/providers/home_providers.dart';
 import 'package:recipes_flutter/features/home/screens/home_screen.dart';
 import 'package:recipes_flutter/features/meal_plans/data/meal_plan_outbox.dart';
 import 'package:recipes_flutter/features/meal_plans/data/meal_plan_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/edit_harness.dart';
 import '../../support/recipe_fixtures.dart';
@@ -185,9 +189,6 @@ void main() {
       ('home-expenses', '/expenses'),
       ('home-people', '/people'),
       ('home-units', '/units'),
-      ('quick-new-recipe', '/recipes/new'),
-      ('quick-import', '/recipes/import'),
-      ('quick-suggest', '/plans/suggest'),
       ('open-settings', '/settings'),
     ]) {
       testWidgets('$key opens $path, and back returns home', (tester) async {
@@ -203,6 +204,55 @@ void main() {
         await unmountAll(tester);
       });
     }
+
+    testWidgets('new recipe, import and suggest a plan are not offered here (they live on their own screens)', (tester) async {
+      await open(tester);
+
+      expect(find.text('New recipe'), findsNothing);
+      expect(find.text('Import a recipe'), findsNothing);
+      expect(find.text('Suggest a plan'), findsNothing);
+      await unmountAll(tester);
+    });
+
+    testWidgets('the sun/moon button switches between light and dark and remembers it', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final container = ProviderContainer(overrides: [
+        ...h.overrides,
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        homeSummaryProvider.overrideWithValue(const HomeSummary()),
+        todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
+      ]);
+      addTearDown(container.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: Consumer(
+          builder: (context, ref, _) => MaterialApp(
+            themeMode: ref.watch(settingsProvider).themeMode,
+            theme: ThemeData.light(),
+            darkTheme: ThemeData.dark(),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            locale: const Locale('en'),
+            home: const HomeScreen(),
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('toggle-brightness')));
+      await tester.pumpAndSettle();
+      expect(container.read(settingsProvider).themeMode, ThemeMode.dark);
+      expect(prefs.getString('settings.themeMode'), 'dark');
+
+      await tester.tap(find.byKey(const Key('toggle-brightness')));
+      await tester.pumpAndSettle();
+      expect(container.read(settingsProvider).themeMode, ThemeMode.light);
+      await unmountAll(tester);
+    });
 
     testWidgets('fits a 360 dp phone without overflow', (tester) async {
       tester.view.physicalSize = const Size(360, 780);

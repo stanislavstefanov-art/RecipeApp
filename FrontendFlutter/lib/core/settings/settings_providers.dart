@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +16,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _intervalKey = 'settings.pullIntervalHours';
   static const _readAloudKey = 'settings.cookingReadAloud';
   static const _themeKey = 'settings.theme';
+  static const _themeModeKey = 'settings.themeMode';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -29,6 +31,7 @@ class SettingsController extends Notifier<AppSettings> {
       pullIntervalHours: validHours ? hours : 6,
       cookingReadAloud: _prefs.getBool(_readAloudKey) ?? false,
       theme: appThemeIds.contains(_prefs.getString(_themeKey)) ? _prefs.getString(_themeKey)! : defaultThemeId,
+      themeMode: ThemeMode.values.where((m) => m.name == _prefs.getString(_themeModeKey)).firstOrNull ?? ThemeMode.system,
     );
   }
 
@@ -41,6 +44,11 @@ class SettingsController extends Notifier<AppSettings> {
     if (!appThemeIds.contains(id)) return;
     await _prefs.setString(_themeKey, id);
     state = state.copyWith(theme: id);
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    await _prefs.setString(_themeModeKey, mode.name);
+    state = state.copyWith(themeMode: mode);
   }
 
   Future<void> setLanguage(String code) async {

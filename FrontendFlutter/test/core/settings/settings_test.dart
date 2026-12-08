@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recipes_flutter/core/settings/settings_providers.dart';
@@ -31,6 +32,18 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('settings.language'), 'en');
     expect(prefs.getInt('settings.pullIntervalHours'), 12);
+  });
+
+  test('light or dark follows the phone until chosen, is persisted, and an unknown saved value falls back', () async {
+    final c = await _container({'settings.themeMode': 'nonsense'});
+    addTearDown(c.dispose);
+    expect(c.read(settingsProvider).themeMode, ThemeMode.system);
+
+    await c.read(settingsProvider.notifier).setThemeMode(ThemeMode.dark);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(c.read(settingsProvider).themeMode, ThemeMode.dark);
+    expect(prefs.getString('settings.themeMode'), 'dark');
   });
 
   test('the colour theme defaults to fresh, is persisted, and an unknown saved one falls back', () async {

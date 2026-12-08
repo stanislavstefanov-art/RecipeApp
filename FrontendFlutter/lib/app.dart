@@ -13,6 +13,7 @@ class RecipesApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(settingsProvider.select((s) => s.languageCode));
     final theme = ref.watch(settingsProvider.select((s) => s.theme));
+    final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: Locale(language),
@@ -20,6 +21,7 @@ class RecipesApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: buildLightTheme(theme),
       darkTheme: buildDarkTheme(theme),
+      themeMode: themeMode,
       routerConfig: ref.watch(routerProvider),
     );
   }

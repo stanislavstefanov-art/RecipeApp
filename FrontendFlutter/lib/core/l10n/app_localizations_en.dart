@@ -1384,4 +1384,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeUnitsHint => 'Your own units (needs internet)';
+
+  @override
+  String get settingsBrightness => 'Light or dark';
+
+  @override
+  String get settingsBrightnessSystem => 'Phone';
+
+  @override
+  String get settingsBrightnessLight => 'Light';
+
+  @override
+  String get settingsBrightnessDark => 'Dark';
 }

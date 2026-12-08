@@ -670,5 +670,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsBrightness": "Light or dark",
+  "settingsBrightnessSystem": "Phone",
+  "settingsBrightnessLight": "Light",
+  "settingsBrightnessDark": "Dark"
 }

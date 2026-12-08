@@ -2239,6 +2239,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your own units (needs internet)'**
   String get homeUnitsHint;
+
+  /// No description provided for @settingsBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get settingsBrightness;
+
+  /// No description provided for @settingsBrightnessSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get settingsBrightnessSystem;
+
+  /// No description provided for @settingsBrightnessLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsBrightnessLight;
+
+  /// No description provided for @settingsBrightnessDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsBrightnessDark;
 }
 
 class _AppLocalizationsDelegate

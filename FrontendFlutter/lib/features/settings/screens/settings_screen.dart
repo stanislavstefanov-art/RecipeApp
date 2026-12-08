@@ -96,6 +96,21 @@ class SettingsScreen extends ConsumerWidget {
             ]),
           ),
           const Divider(),
+          ListTile(title: Text(l10n.settingsBrightness)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              key: const Key('theme-mode'),
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: ThemeMode.system, icon: const Icon(Icons.brightness_auto), label: Text(l10n.settingsBrightnessSystem)),
+                ButtonSegment(value: ThemeMode.light, icon: const Icon(Icons.light_mode), label: Text(l10n.settingsBrightnessLight)),
+                ButtonSegment(value: ThemeMode.dark, icon: const Icon(Icons.dark_mode), label: Text(l10n.settingsBrightnessDark)),
+              ],
+              selected: {settings.themeMode},
+              onSelectionChanged: (s) => controller.setThemeMode(s.first),
+            ),
+          ),
           ListTile(title: Text(l10n.settingsTheme)),
           RadioGroup<String>(
             groupValue: settings.theme,

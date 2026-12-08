@@ -489,5 +489,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsBrightness": "Светла или тъмна",
+  "settingsBrightnessSystem": "Телефон",
+  "settingsBrightnessLight": "Светла",
+  "settingsBrightnessDark": "Тъмна"
 }

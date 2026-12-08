@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/settings/settings_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
 import '../../../core/theme/area_style.dart';
 import '../../meal_plans/data/meal_plan_repository.dart';
@@ -25,6 +26,7 @@ class HomeScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final spend = summary.monthSpend;
     final money = NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 2);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     void open(String route) => context.go(route);
 
     Widget card(AppArea area, String key, String label, String line, String route) => Expanded(
@@ -35,6 +37,12 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          IconButton(
+            key: const Key('toggle-brightness'),
+            icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+            tooltip: dark ? l10n.settingsBrightnessLight : l10n.settingsBrightnessDark,
+            onPressed: () => ref.read(settingsProvider.notifier).setThemeMode(dark ? ThemeMode.light : ThemeMode.dark),
+          ),
           IconButton(
             key: const Key('open-settings'),
             icon: const Icon(Icons.settings_rounded),
@@ -78,27 +86,6 @@ class HomeScreen extends ConsumerWidget {
                       '/cooking-stats'),
                 ]),
               ),
-              const SizedBox(height: 16),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                ActionChip(
-                  key: const Key('quick-new-recipe'),
-                  avatar: const Icon(Icons.add),
-                  label: Text(l10n.newRecipeTitle),
-                  onPressed: () => open('/recipes/new'),
-                ),
-                ActionChip(
-                  key: const Key('quick-import'),
-                  avatar: const Icon(Icons.auto_awesome_outlined),
-                  label: Text(l10n.importAction),
-                  onPressed: () => open('/recipes/import'),
-                ),
-                ActionChip(
-                  key: const Key('quick-suggest'),
-                  avatar: const Icon(Icons.auto_awesome_outlined),
-                  label: Text(l10n.suggestTitle),
-                  onPressed: () => open('/plans/suggest'),
-                ),
-              ]),
               const SizedBox(height: 16),
               AreaRow(
                 key: const Key('home-expenses'),

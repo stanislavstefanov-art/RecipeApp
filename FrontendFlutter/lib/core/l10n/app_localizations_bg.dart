@@ -1389,4 +1389,16 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get homeUnitsHint => 'Ваши мерни единици (нужен е интернет)';
+
+  @override
+  String get settingsBrightness => 'Светла или тъмна';
+
+  @override
+  String get settingsBrightnessSystem => 'Телефон';
+
+  @override
+  String get settingsBrightnessLight => 'Светла';
+
+  @override
+  String get settingsBrightnessDark => 'Тъмна';
 }

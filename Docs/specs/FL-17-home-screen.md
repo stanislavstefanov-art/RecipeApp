@@ -9,9 +9,10 @@ Expenses, people, units and cooking stats were reachable only through Settings, 
 - `/` is the start screen. Every area is nested under it (`/recipes`, `/plans`, `/shopping`, `/expenses`, `/people`, `/cooking-stats`, `/units`, `/conflicts`, `/settings`), so the system back button returns home.
 - **Today card** (only when a meal is planned today): each meal with a Cook button into cooking mode (disabled when the recipe is not on the phone), and a link to the shopping lists with the number of items left to buy.
 - **Four cards:** Recipes, Meal plans, Shopping, Cooked (to cooking stats).
-- **Quick actions:** new recipe, import (AI), suggest a plan (AI).
 - **Rows:** Expenses (this month's total), People and households (count), Measurement units.
 - One fixed colour and icon per area (`core/theme/area_style.dart`), the same in light and dark and in every colour theme.
+- New recipe and import live only on the recipes screen, and suggest a plan only on the meal plans screen (owner's call, 2026-12-08): the home screen does not repeat them.
+- Light or dark: a sun/moon button on the home bar flips it, and Settings has Phone / Light / Dark (`settings.themeMode`, default follows the phone). It is separate from the colour theme.
 - Settings lost the four area tiles and the recipe list lost the plans, shopping and Settings buttons.
 
 ## Decisions
