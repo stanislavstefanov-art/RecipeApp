@@ -566,5 +566,23 @@
   "settingsClearData": "Clear all my data",
   "settingsClearDataAction": "Delete everything",
   "settingsClearDataWarning": "This will permanently delete all your recipes, people, households, meal plans, shopping lists and expenses. This cannot be undone. Are you sure?",
-  "settingsClearDataDone": "All your data was deleted."
+  "settingsClearDataDone": "All your data was deleted.",
+  "filterTitle": "Filters",
+  "filterType": "Type",
+  "filterAll": "All",
+  "filterSource": "Source",
+  "filterSourceManual": "Created by hand",
+  "filterSourceImported": "Imported",
+  "filterOrigin": "Kind",
+  "filterStars": "Rating",
+  "filterStarsUp": "{n} stars and up",
+  "filterApply": "Show",
+  "filterClear": "Clear filters",
+  "@filterStarsUp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -33,6 +33,7 @@ public static class RecipeDtoMapper
             (int)recipe.Seasonality,
             recipe.UpdatedAt,
             recipe.Version,
-            recipe.HouseholdId?.Value);
+            recipe.HouseholdId?.Value,
+            recipe.IsImported);
     }
 }

@@ -19,6 +19,7 @@ class RecipeDto {
     required this.updatedAt,
     required this.version,
     this.householdId,
+    this.isImported = false,
   });
 
   factory RecipeDto.fromJson(Map<String, dynamic> j) => RecipeDto(
@@ -42,6 +43,7 @@ class RecipeDto {
         updatedAt: DateTime.parse(j['updatedAt'] as String).toUtc(),
         version: j['version'] as int? ?? 0,
         householdId: j['householdId'] as String?,
+        isImported: j['isImported'] as bool? ?? false,
       );
 
   final String id;
@@ -55,6 +57,7 @@ class RecipeDto {
   final int mealsPerCook;
   final List<int> appropriateForMealTypes;
   final int seasonality;
+  final bool isImported;
   final List<IngredientDto> ingredients;
   final List<StepDto> steps;
   final List<RatingDto> ratings;

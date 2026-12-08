@@ -41,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.forUser(String userId) => AppDatabase(driftDatabase(name: 'recipes_$userId'));
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -89,6 +89,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 9) {
             // FL-14: who cooked an entry. A database older than v4 got the column with the table.
             if (from >= 4) await m.addColumn(cookingLogEntries, cookingLogEntries.preparedBy);
+          }
+          if (from < 10) {
+            // FL-16: recipes made by the import, for the list filter. Recipes have existed since v1.
+            await m.addColumn(recipes, recipes.isImported);
           }
         },
       );

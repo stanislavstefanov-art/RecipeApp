@@ -12,6 +12,9 @@ class Recipes extends Table {
   IntColumn get origin => integer()();
   IntColumn get mealsPerCook => integer()();
 
+  /// Made by the import (URL or text) rather than typed in.
+  BoolColumn get isImported => boolean().withDefault(const Constant(false))();
+
   /// Comma-separated MealType ints, e.g. "2,3".
   TextColumn get appropriateForMealTypes => text()();
   IntColumn get seasonality => integer()();

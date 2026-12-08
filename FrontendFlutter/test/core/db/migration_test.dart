@@ -152,6 +152,7 @@ void main() {
           created_at INTEGER NOT NULL
         );
       ''');
+      raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
       raw.execute('PRAGMA user_version = 5;');
     });
     final db = AppDatabase(executor);
@@ -192,6 +193,7 @@ void main() {
           created_at INTEGER NOT NULL
         );
       ''');
+      raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
       raw.execute('PRAGMA user_version = 7;');
     });
     final db = AppDatabase(executor);
@@ -217,6 +219,7 @@ void main() {
         );
       ''');
       raw.execute("INSERT INTO cooking_log_entries VALUES ('c1','r1','Soup','2026-12-01',2,NULL,1764590400);");
+      raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
       raw.execute('PRAGMA user_version = 8;');
     });
     final db = AppDatabase(executor);
@@ -226,5 +229,20 @@ void main() {
 
     expect(entry.recipeName, 'Soup');
     expect(entry.preparedBy, '');
+  });
+
+  test('upgrading from schema v9 (recipes without the imported flag) adds the column as not imported', () async {
+    final executor = NativeDatabase.memory(setup: (Database raw) {
+      raw.execute('CREATE TABLE recipes (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL);');
+      raw.execute("INSERT INTO recipes VALUES ('r1','Soup');");
+      raw.execute('PRAGMA user_version = 9;');
+    });
+    final db = AppDatabase(executor);
+    addTearDown(db.close);
+
+    final rows = await db.customSelect('SELECT name, is_imported FROM recipes').get();
+
+    expect(rows.single.read<String>('name'), 'Soup');
+    expect(rows.single.read<int>('is_imported'), 0);
   });
 }

@@ -1241,4 +1241,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsClearDataDone => 'All your data was deleted.';
+
+  @override
+  String get filterTitle => 'Filters';
+
+  @override
+  String get filterType => 'Type';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterSource => 'Source';
+
+  @override
+  String get filterSourceManual => 'Created by hand';
+
+  @override
+  String get filterSourceImported => 'Imported';
+
+  @override
+  String get filterOrigin => 'Kind';
+
+  @override
+  String get filterStars => 'Rating';
+
+  @override
+  String filterStarsUp(int n) {
+    return '$n stars and up';
+  }
+
+  @override
+  String get filterApply => 'Show';
+
+  @override
+  String get filterClear => 'Clear filters';
 }

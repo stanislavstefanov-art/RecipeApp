@@ -2035,6 +2035,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All your data was deleted.'**
   String get settingsClearDataDone;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filterTitle;
+
+  /// No description provided for @filterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get filterType;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get filterSource;
+
+  /// No description provided for @filterSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by hand'**
+  String get filterSourceManual;
+
+  /// No description provided for @filterSourceImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get filterSourceImported;
+
+  /// No description provided for @filterOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get filterOrigin;
+
+  /// No description provided for @filterStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get filterStars;
+
+  /// No description provided for @filterStarsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stars and up'**
+  String filterStarsUp(int n);
+
+  /// No description provided for @filterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get filterApply;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filterClear;
 }
 
 class _AppLocalizationsDelegate

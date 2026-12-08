@@ -385,5 +385,23 @@
   "settingsClearData": "Изчисти всички мои данни",
   "settingsClearDataAction": "Изтрий всичко",
   "settingsClearDataWarning": "Това ще изтрие завинаги всичките ви рецепти, хора, домакинства, планове за хранене, списъци за пазаруване и разходи. Действието е необратимо. Сигурни ли сте?",
-  "settingsClearDataDone": "Всичките ви данни бяха изтрити."
+  "settingsClearDataDone": "Всичките ви данни бяха изтрити.",
+  "filterTitle": "Филтри",
+  "filterType": "Вид",
+  "filterAll": "Всички",
+  "filterSource": "Източник",
+  "filterSourceManual": "Създадени ръчно",
+  "filterSourceImported": "Импортирани",
+  "filterOrigin": "Произход",
+  "filterStars": "Оценка",
+  "filterStarsUp": "{n} звезди и повече",
+  "filterApply": "Покажи",
+  "filterClear": "Изчисти филтрите",
+  "@filterStarsUp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

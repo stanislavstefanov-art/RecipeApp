@@ -1246,4 +1246,39 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settingsClearDataDone => 'Всичките ви данни бяха изтрити.';
+
+  @override
+  String get filterTitle => 'Филтри';
+
+  @override
+  String get filterType => 'Вид';
+
+  @override
+  String get filterAll => 'Всички';
+
+  @override
+  String get filterSource => 'Източник';
+
+  @override
+  String get filterSourceManual => 'Създадени ръчно';
+
+  @override
+  String get filterSourceImported => 'Импортирани';
+
+  @override
+  String get filterOrigin => 'Произход';
+
+  @override
+  String get filterStars => 'Оценка';
+
+  @override
+  String filterStarsUp(int n) {
+    return '$n звезди и повече';
+  }
+
+  @override
+  String get filterApply => 'Покажи';
+
+  @override
+  String get filterClear => 'Изчисти филтрите';
 }

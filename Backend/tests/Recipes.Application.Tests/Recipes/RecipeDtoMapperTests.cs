@@ -25,4 +25,14 @@ public sealed class RecipeDtoMapperTests
 
         dto.HouseholdId.Should().BeNull();
     }
+
+    [Fact]
+    public void ToDto_ExposesWhetherTheRecipeWasImported()
+    {
+        var imported = new Recipe("Soup");
+        imported.MarkAsImported();
+
+        RecipeDtoMapper.ToDto(imported, UserId.New()).IsImported.Should().BeTrue();
+        RecipeDtoMapper.ToDto(new Recipe("Pie"), UserId.New()).IsImported.Should().BeFalse();
+    }
 }
