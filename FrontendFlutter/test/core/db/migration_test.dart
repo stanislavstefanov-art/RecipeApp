@@ -141,6 +141,17 @@ void main() {
         );
       ''');
       raw.execute("INSERT INTO meal_plan_entries VALUES ('m1','p1','r1','Soup',NULL,'2026-12-07',3,1,'Elena');");
+      raw.execute('''
+        CREATE TABLE cooking_log_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          recipe_id TEXT NOT NULL,
+          recipe_name TEXT NOT NULL,
+          cooked_on TEXT NOT NULL,
+          servings INTEGER NOT NULL,
+          notes TEXT NULL,
+          created_at INTEGER NOT NULL
+        );
+      ''');
       raw.execute('PRAGMA user_version = 5;');
     });
     final db = AppDatabase(executor);
@@ -170,6 +181,17 @@ void main() {
         );
       ''');
       raw.execute("INSERT INTO meal_plan_entries VALUES ('m1','p1','r1','Soup',NULL,'2026-12-07',3,1,'Elena','elena');");
+      raw.execute('''
+        CREATE TABLE cooking_log_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          recipe_id TEXT NOT NULL,
+          recipe_name TEXT NOT NULL,
+          cooked_on TEXT NOT NULL,
+          servings INTEGER NOT NULL,
+          notes TEXT NULL,
+          created_at INTEGER NOT NULL
+        );
+      ''');
       raw.execute('PRAGMA user_version = 7;');
     });
     final db = AppDatabase(executor);
@@ -179,5 +201,30 @@ void main() {
 
     expect(meal.personIds, 'elena');
     expect(meal.assignments, '[]');
+  });
+
+  test('upgrading from schema v8 (cooking log without who cooked) adds the column with nobody recorded', () async {
+    final executor = NativeDatabase.memory(setup: (Database raw) {
+      raw.execute('''
+        CREATE TABLE cooking_log_entries (
+          id TEXT NOT NULL PRIMARY KEY,
+          recipe_id TEXT NOT NULL,
+          recipe_name TEXT NOT NULL,
+          cooked_on TEXT NOT NULL,
+          servings INTEGER NOT NULL,
+          notes TEXT NULL,
+          created_at INTEGER NOT NULL
+        );
+      ''');
+      raw.execute("INSERT INTO cooking_log_entries VALUES ('c1','r1','Soup','2026-12-01',2,NULL,1764590400);");
+      raw.execute('PRAGMA user_version = 8;');
+    });
+    final db = AppDatabase(executor);
+    addTearDown(db.close);
+
+    final entry = await db.select(db.cookingLogEntries).getSingle();
+
+    expect(entry.recipeName, 'Soup');
+    expect(entry.preparedBy, '');
   });
 }

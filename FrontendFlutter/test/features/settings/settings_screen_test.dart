@@ -38,7 +38,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.getString('settings.language'), 'en');
 
-    await tester.tap(find.byKey(const Key('sync-now')));
+    final syncNow = find.byKey(const Key('sync-now'));
+    await tester.scrollUntilVisible(syncNow, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(syncNow);
     await tester.pumpAndSettle();
     expect(_FakeSyncController.manualRuns, 1);
   });

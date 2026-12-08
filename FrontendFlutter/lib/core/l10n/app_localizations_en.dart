@@ -1220,4 +1220,12 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get cookedBy => 'Cooked by';
+
+  @override
+  String historyBy(String names) {
+    return 'By $names';
+  }
 }

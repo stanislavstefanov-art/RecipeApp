@@ -1999,6 +1999,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{id, select, warm{Warm & Earthy} fresh{Fresh & Green} indigo{Indigo Modern} other{{id}}}'**
   String settingsThemeName(String id);
+
+  /// No description provided for @cookedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked by'**
+  String get cookedBy;
+
+  /// No description provided for @historyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {names}'**
+  String historyBy(String names);
 }
 
 class _AppLocalizationsDelegate

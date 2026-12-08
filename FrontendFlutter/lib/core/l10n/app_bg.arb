@@ -372,5 +372,14 @@
         "type": "String"
       }
     }
+  },
+  "cookedBy": "Кой готви",
+  "historyBy": "Готвил(и): {names}",
+  "@historyBy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

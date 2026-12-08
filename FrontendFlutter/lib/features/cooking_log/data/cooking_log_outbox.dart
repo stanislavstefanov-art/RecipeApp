@@ -131,6 +131,7 @@ class HttpCookingLogSender implements CookingLogSender {
           'cookedOn': p['cookedOn'],
           'servings': p['servings'],
           'notes': p['notes'],
+          'preparedByPersonIds': p['preparedByPersonIds'],
         }, headers: {'Idempotency-Key': c.idempotencyKey});
       case CookingLogCommandType.deleteEntry:
         await _client.deleteJson('/api/cooking-log/${c.entryId}');

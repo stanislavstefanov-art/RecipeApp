@@ -8,6 +8,7 @@ class CookingLogEntryDto {
     required this.servings,
     required this.createdAt,
     this.notes,
+    this.preparedByPersonIds = const [],
   });
 
   factory CookingLogEntryDto.fromJson(Map<String, dynamic> j) => CookingLogEntryDto(
@@ -18,6 +19,7 @@ class CookingLogEntryDto {
         servings: j['servings'] as int,
         notes: j['notes'] as String?,
         createdAt: DateTime.parse(j['createdAt'] as String).toUtc(),
+        preparedByPersonIds: [for (final p in (j['preparedByPersonIds'] as List?) ?? const []) p as String],
       );
 
   final String id;
@@ -27,6 +29,9 @@ class CookingLogEntryDto {
   final int servings;
   final String? notes;
   final DateTime createdAt;
+
+  /// People recorded as having cooked it.
+  final List<String> preparedByPersonIds;
 }
 
 class CookingLogSyncPage {

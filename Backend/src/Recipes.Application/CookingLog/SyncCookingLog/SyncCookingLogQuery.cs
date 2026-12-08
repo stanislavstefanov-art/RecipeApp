@@ -23,4 +23,5 @@ public sealed record CookingLogSyncEntryDto(
     DateOnly CookedOn,
     int Servings,
     string? Notes,
-    DateTimeOffset CreatedAt);
+    DateTimeOffset CreatedAt,
+    IReadOnlyList<Guid>? PreparedByPersonIds = null);

@@ -553,5 +553,14 @@
         "type": "String"
       }
     }
+  },
+  "cookedBy": "Cooked by",
+  "historyBy": "By {names}",
+  "@historyBy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

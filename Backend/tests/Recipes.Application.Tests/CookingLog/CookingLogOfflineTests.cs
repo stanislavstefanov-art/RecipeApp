@@ -102,6 +102,20 @@ public sealed class CookingLogOfflineTests
     }
 
     [Fact]
+    public async Task Sync_ReturnsWhoPreparedEachEntry()
+    {
+        var elena = PersonId.New();
+        var milo = PersonId.New();
+        _log.Entries.Add(new CookingLogEntry(_soup.Id, _me, _household, new DateOnly(2026, 12, 1), 2, null, Now, [elena, milo]));
+        _log.Entries.Add(Entry());
+
+        var result = await SyncHandler().Handle(new SyncCookingLogQuery(null, null), CancellationToken.None);
+
+        result.Value.Items[0].PreparedByPersonIds.Should().Equal(elena.Value, milo.Value);
+        result.Value.Items[1].PreparedByPersonIds.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task Sync_ChangedSince_ReturnsOnlyNewerEntries_AndIdsAddAMissedOne()
     {
         var old = Entry(at: Now.AddDays(-5));

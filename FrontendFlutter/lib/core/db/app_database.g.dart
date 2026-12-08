@@ -4380,6 +4380,18 @@ class $CookingLogEntriesTable extends CookingLogEntries
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _preparedByMeta = const VerificationMeta(
+    'preparedBy',
+  );
+  @override
+  late final GeneratedColumn<String> preparedBy = GeneratedColumn<String>(
+    'prepared_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -4399,6 +4411,7 @@ class $CookingLogEntriesTable extends CookingLogEntries
     cookedOn,
     servings,
     notes,
+    preparedBy,
     createdAt,
   ];
   @override
@@ -4456,6 +4469,12 @@ class $CookingLogEntriesTable extends CookingLogEntries
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
+    if (data.containsKey('prepared_by')) {
+      context.handle(
+        _preparedByMeta,
+        preparedBy.isAcceptableOrUnknown(data['prepared_by']!, _preparedByMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -4497,6 +4516,10 @@ class $CookingLogEntriesTable extends CookingLogEntries
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       ),
+      preparedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prepared_by'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -4517,6 +4540,9 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
   final String cookedOn;
   final int servings;
   final String? notes;
+
+  /// Comma-separated ids of the people who cooked it (empty when not recorded).
+  final String preparedBy;
   final DateTime createdAt;
   const CookingLogRow({
     required this.id,
@@ -4525,6 +4551,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
     required this.cookedOn,
     required this.servings,
     this.notes,
+    required this.preparedBy,
     required this.createdAt,
   });
   @override
@@ -4538,6 +4565,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
     if (!nullToAbsent || notes != null) {
       map['notes'] = Variable<String>(notes);
     }
+    map['prepared_by'] = Variable<String>(preparedBy);
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
   }
@@ -4552,6 +4580,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
       notes: notes == null && nullToAbsent
           ? const Value.absent()
           : Value(notes),
+      preparedBy: Value(preparedBy),
       createdAt: Value(createdAt),
     );
   }
@@ -4568,6 +4597,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
       cookedOn: serializer.fromJson<String>(json['cookedOn']),
       servings: serializer.fromJson<int>(json['servings']),
       notes: serializer.fromJson<String?>(json['notes']),
+      preparedBy: serializer.fromJson<String>(json['preparedBy']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -4581,6 +4611,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
       'cookedOn': serializer.toJson<String>(cookedOn),
       'servings': serializer.toJson<int>(servings),
       'notes': serializer.toJson<String?>(notes),
+      'preparedBy': serializer.toJson<String>(preparedBy),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -4592,6 +4623,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
     String? cookedOn,
     int? servings,
     Value<String?> notes = const Value.absent(),
+    String? preparedBy,
     DateTime? createdAt,
   }) => CookingLogRow(
     id: id ?? this.id,
@@ -4600,6 +4632,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
     cookedOn: cookedOn ?? this.cookedOn,
     servings: servings ?? this.servings,
     notes: notes.present ? notes.value : this.notes,
+    preparedBy: preparedBy ?? this.preparedBy,
     createdAt: createdAt ?? this.createdAt,
   );
   CookingLogRow copyWithCompanion(CookingLogEntriesCompanion data) {
@@ -4612,6 +4645,9 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
       cookedOn: data.cookedOn.present ? data.cookedOn.value : this.cookedOn,
       servings: data.servings.present ? data.servings.value : this.servings,
       notes: data.notes.present ? data.notes.value : this.notes,
+      preparedBy: data.preparedBy.present
+          ? data.preparedBy.value
+          : this.preparedBy,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -4625,6 +4661,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
           ..write('cookedOn: $cookedOn, ')
           ..write('servings: $servings, ')
           ..write('notes: $notes, ')
+          ..write('preparedBy: $preparedBy, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -4638,6 +4675,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
     cookedOn,
     servings,
     notes,
+    preparedBy,
     createdAt,
   );
   @override
@@ -4650,6 +4688,7 @@ class CookingLogRow extends DataClass implements Insertable<CookingLogRow> {
           other.cookedOn == this.cookedOn &&
           other.servings == this.servings &&
           other.notes == this.notes &&
+          other.preparedBy == this.preparedBy &&
           other.createdAt == this.createdAt);
 }
 
@@ -4660,6 +4699,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
   final Value<String> cookedOn;
   final Value<int> servings;
   final Value<String?> notes;
+  final Value<String> preparedBy;
   final Value<DateTime> createdAt;
   final Value<int> rowid;
   const CookingLogEntriesCompanion({
@@ -4669,6 +4709,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
     this.cookedOn = const Value.absent(),
     this.servings = const Value.absent(),
     this.notes = const Value.absent(),
+    this.preparedBy = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4679,6 +4720,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
     required String cookedOn,
     required int servings,
     this.notes = const Value.absent(),
+    this.preparedBy = const Value.absent(),
     required DateTime createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4694,6 +4736,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
     Expression<String>? cookedOn,
     Expression<int>? servings,
     Expression<String>? notes,
+    Expression<String>? preparedBy,
     Expression<DateTime>? createdAt,
     Expression<int>? rowid,
   }) {
@@ -4704,6 +4747,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
       if (cookedOn != null) 'cooked_on': cookedOn,
       if (servings != null) 'servings': servings,
       if (notes != null) 'notes': notes,
+      if (preparedBy != null) 'prepared_by': preparedBy,
       if (createdAt != null) 'created_at': createdAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4716,6 +4760,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
     Value<String>? cookedOn,
     Value<int>? servings,
     Value<String?>? notes,
+    Value<String>? preparedBy,
     Value<DateTime>? createdAt,
     Value<int>? rowid,
   }) {
@@ -4726,6 +4771,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
       cookedOn: cookedOn ?? this.cookedOn,
       servings: servings ?? this.servings,
       notes: notes ?? this.notes,
+      preparedBy: preparedBy ?? this.preparedBy,
       createdAt: createdAt ?? this.createdAt,
       rowid: rowid ?? this.rowid,
     );
@@ -4752,6 +4798,9 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (preparedBy.present) {
+      map['prepared_by'] = Variable<String>(preparedBy.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -4770,6 +4819,7 @@ class CookingLogEntriesCompanion extends UpdateCompanion<CookingLogRow> {
           ..write('cookedOn: $cookedOn, ')
           ..write('servings: $servings, ')
           ..write('notes: $notes, ')
+          ..write('preparedBy: $preparedBy, ')
           ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -11415,6 +11465,7 @@ typedef $$CookingLogEntriesTableCreateCompanionBuilder =
       required String cookedOn,
       required int servings,
       Value<String?> notes,
+      Value<String> preparedBy,
       required DateTime createdAt,
       Value<int> rowid,
     });
@@ -11426,6 +11477,7 @@ typedef $$CookingLogEntriesTableUpdateCompanionBuilder =
       Value<String> cookedOn,
       Value<int> servings,
       Value<String?> notes,
+      Value<String> preparedBy,
       Value<DateTime> createdAt,
       Value<int> rowid,
     });
@@ -11466,6 +11518,11 @@ class $$CookingLogEntriesTableFilterComposer
 
   ColumnFilters<String> get notes => $composableBuilder(
     column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get preparedBy => $composableBuilder(
+    column: $table.preparedBy,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11514,6 +11571,11 @@ class $$CookingLogEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get preparedBy => $composableBuilder(
+    column: $table.preparedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -11548,6 +11610,11 @@ class $$CookingLogEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get preparedBy => $composableBuilder(
+    column: $table.preparedBy,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -11599,6 +11666,7 @@ class $$CookingLogEntriesTableTableManager
                 Value<String> cookedOn = const Value.absent(),
                 Value<int> servings = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
+                Value<String> preparedBy = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CookingLogEntriesCompanion(
@@ -11608,6 +11676,7 @@ class $$CookingLogEntriesTableTableManager
                 cookedOn: cookedOn,
                 servings: servings,
                 notes: notes,
+                preparedBy: preparedBy,
                 createdAt: createdAt,
                 rowid: rowid,
               ),
@@ -11619,6 +11688,7 @@ class $$CookingLogEntriesTableTableManager
                 required String cookedOn,
                 required int servings,
                 Value<String?> notes = const Value.absent(),
+                Value<String> preparedBy = const Value.absent(),
                 required DateTime createdAt,
                 Value<int> rowid = const Value.absent(),
               }) => CookingLogEntriesCompanion.insert(
@@ -11628,6 +11698,7 @@ class $$CookingLogEntriesTableTableManager
                 cookedOn: cookedOn,
                 servings: servings,
                 notes: notes,
+                preparedBy: preparedBy,
                 createdAt: createdAt,
                 rowid: rowid,
               ),

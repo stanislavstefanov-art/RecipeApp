@@ -63,6 +63,16 @@ class ReferenceRepository {
     ];
   }
 
+  /// Everybody on the phone, by name: who can be recorded as having cooked.
+  Future<List<PersonRow>> allPeople() async =>
+      (await _db.select(_db.refPersons).get())..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+  /// Person id -> name, kept up to date.
+  Stream<Map<String, String>> watchPeopleNames() => _db
+      .customSelect("SELECT 'reference_people'", readsFrom: {_db.refPersons})
+      .watch()
+      .asyncMap((_) async => {for (final p in await allPeople()) p.id: p.name});
+
   Future<Set<String>> allIds() async => {
         for (final h in await _db.select(_db.refHouseholds).get()) h.id,
         for (final p in await _db.select(_db.refPersons).get()) p.id,

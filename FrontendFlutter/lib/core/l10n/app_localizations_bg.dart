@@ -1225,4 +1225,12 @@ class AppLocalizationsBg extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get cookedBy => 'Кой готви';
+
+  @override
+  String historyBy(String names) {
+    return 'Готвил(и): $names';
+  }
 }

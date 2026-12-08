@@ -3,20 +3,30 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 
-typedef CookedInput = ({int servings, DateTime cookedOn, String? notes});
+typedef CookedInput = ({int servings, DateTime cookedOn, String? notes, List<String> preparedBy});
 
-/// "I cooked this": servings, the date (today unless changed, never in the future) and an optional note.
-/// Returns null when the user backs out.
-Future<CookedInput?> askCooked(BuildContext context, {int servings = 2, DateTime? today}) => showDialog<CookedInput>(
+/// "I cooked this": servings, the date (today unless changed, never in the future), who cooked it (any of [people],
+/// as (id, name); [preselected] are ticked at first) and an optional note. Returns null when the user backs out.
+Future<CookedInput?> askCooked(
+  BuildContext context, {
+  int servings = 2,
+  DateTime? today,
+  List<(String, String)> people = const [],
+  Set<String> preselected = const {},
+}) =>
+    showDialog<CookedInput>(
       context: context,
-      builder: (context) => _CookedDialog(servings: servings, today: today ?? DateTime.now()),
+      builder: (context) =>
+          _CookedDialog(servings: servings, today: today ?? DateTime.now(), people: people, preselected: preselected),
     );
 
 class _CookedDialog extends StatefulWidget {
-  const _CookedDialog({required this.servings, required this.today});
+  const _CookedDialog({required this.servings, required this.today, required this.people, required this.preselected});
 
   final int servings;
   final DateTime today;
+  final List<(String, String)> people;
+  final Set<String> preselected;
 
   @override
   State<_CookedDialog> createState() => _CookedDialogState();
@@ -26,6 +36,7 @@ class _CookedDialogState extends State<_CookedDialog> {
   late int _servings = widget.servings.clamp(1, 100);
   late DateTime _date = DateTime(widget.today.year, widget.today.month, widget.today.day);
   final _notes = TextEditingController();
+  late final Set<String> _by = {for (final p in widget.people) if (widget.preselected.contains(p.$1)) p.$1};
 
   @override
   void dispose() {
@@ -74,6 +85,19 @@ class _CookedDialogState extends State<_CookedDialog> {
             icon: const Icon(Icons.event),
             label: Text(DateFormat.yMMMd(locale).format(_date)),
           ),
+          if (widget.people.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(l10n.cookedBy, style: Theme.of(context).textTheme.titleSmall),
+            Wrap(spacing: 8, children: [
+              for (final p in widget.people)
+                FilterChip(
+                  key: Key('cooked-by-${p.$1}'),
+                  label: Text(p.$2),
+                  selected: _by.contains(p.$1),
+                  onSelected: (on) => setState(() => on ? _by.add(p.$1) : _by.remove(p.$1)),
+                ),
+            ]),
+          ],
           const SizedBox(height: 12),
           TextField(
             key: const Key('cooked-notes'),
@@ -93,7 +117,12 @@ class _CookedDialogState extends State<_CookedDialog> {
         ),
         FilledButton(
           key: const Key('cooked-log'),
-          onPressed: () => Navigator.pop(context, (servings: _servings, cookedOn: _date, notes: _notes.text)),
+          onPressed: () => Navigator.pop(context, (
+            servings: _servings,
+            cookedOn: _date,
+            notes: _notes.text,
+            preparedBy: [for (final p in widget.people) if (_by.contains(p.$1)) p.$1],
+          )),
           child: Text(l10n.cookedLog),
         ),
       ],

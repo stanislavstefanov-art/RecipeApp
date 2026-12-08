@@ -45,6 +45,9 @@ class CookingLogRepository {
 
   static const historyLimit = 20;
 
+  /// The ids of the people recorded as having cooked [entry].
+  static List<String> preparers(CookingLogRow entry) => [for (final id in entry.preparedBy.split(',')) if (id.isNotEmpty) id];
+
   /// `yyyy-MM-dd`, the server's `DateOnly`.
   static String dateOnly(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -116,6 +119,7 @@ class CookingLogRepository {
     required DateTime cookedOn,
     required int servings,
     String? notes,
+    List<String> preparedBy = const [],
   }) =>
       _db.transaction(() async {
         final id = _uuid.v4();
@@ -128,12 +132,19 @@ class CookingLogRepository {
               cookedOn: date,
               servings: servings,
               notes: Value(cleanNotes),
+              preparedBy: Value(preparedBy.join(',')),
               createdAt: _clock(),
             ));
         await _outbox.enqueue(
           type: CookingLogCommandType.logEntry,
           entryId: id,
-          payload: {'recipeId': recipeId, 'cookedOn': date, 'servings': servings, 'notes': cleanNotes},
+          payload: {
+            'recipeId': recipeId,
+            'cookedOn': date,
+            'servings': servings,
+            'notes': cleanNotes,
+            'preparedByPersonIds': preparedBy.isEmpty ? null : preparedBy,
+          },
         );
         return id;
       });
@@ -175,6 +186,7 @@ class CookingLogRepository {
                 cookedOn: e.cookedOn,
                 servings: e.servings,
                 notes: Value(e.notes),
+                preparedBy: Value(e.preparedByPersonIds.join(',')),
                 createdAt: e.createdAt,
               ));
         }
