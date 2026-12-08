@@ -1317,4 +1317,88 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get cookTimerLeaveAction => 'Излез';
+
+  @override
+  String get homeToday => 'Днес';
+
+  @override
+  String get homeCook => 'Готви';
+
+  @override
+  String get homeShopping => 'Пазаруване';
+
+  @override
+  String get homeCooked => 'Сготвено';
+
+  @override
+  String homeRecipesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n рецепти',
+      one: '1 рецепта',
+      zero: 'Още няма рецепти',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePlansCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n менюта',
+      one: '1 меню',
+      zero: 'Още няма менюта',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeToBuy(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n продукта за купуване',
+      one: '1 продукт за купуване',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeAllBought => 'Всичко е купено';
+
+  @override
+  String homeMostCooked(String name) {
+    return 'Най-често: $name';
+  }
+
+  @override
+  String get homeNothingCooked => 'Още нищо не е сготвено';
+
+  @override
+  String homeMonthSpend(String amount) {
+    return 'Този месец: $amount';
+  }
+
+  @override
+  String get homeNoSpend => 'Нищо похарчено този месец';
+
+  @override
+  String get homePeopleHint => 'Кой яде, диети и здравни бележки';
+
+  @override
+  String get homeUnitsHint => 'Ваши мерни единици (нужен е интернет)';
+
+  @override
+  String get settingsBrightness => 'Светла или тъмна';
+
+  @override
+  String get settingsBrightnessSystem => 'Телефон';
+
+  @override
+  String get settingsBrightnessLight => 'Светла';
+
+  @override
+  String get settingsBrightnessDark => 'Тъмна';
 }

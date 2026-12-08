@@ -2155,6 +2155,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave'**
   String get cookTimerLeaveAction;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeToday;
+
+  /// No description provided for @homeCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Cook'**
+  String get homeCook;
+
+  /// No description provided for @homeShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get homeShopping;
+
+  /// No description provided for @homeCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked'**
+  String get homeCooked;
+
+  /// No description provided for @homeRecipesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No recipes yet} =1{1 recipe} other{{n} recipes}}'**
+  String homeRecipesCount(int n);
+
+  /// No description provided for @homePlansCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No plans yet} =1{1 plan} other{{n} plans}}'**
+  String homePlansCount(int n);
+
+  /// No description provided for @homeToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item to buy} other{{n} items to buy}}'**
+  String homeToBuy(int n);
+
+  /// No description provided for @homeAllBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to buy'**
+  String get homeAllBought;
+
+  /// No description provided for @homeMostCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Most: {name}'**
+  String homeMostCooked(String name);
+
+  /// No description provided for @homeNothingCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing cooked yet'**
+  String get homeNothingCooked;
+
+  /// No description provided for @homeMonthSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {amount}'**
+  String homeMonthSpend(String amount);
+
+  /// No description provided for @homeNoSpend.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing spent this month'**
+  String get homeNoSpend;
+
+  /// No description provided for @homePeopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Who eats, diets and health notes'**
+  String get homePeopleHint;
+
+  /// No description provided for @homeUnitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own units (needs internet)'**
+  String get homeUnitsHint;
+
+  /// No description provided for @settingsBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Light or dark'**
+  String get settingsBrightness;
+
+  /// No description provided for @settingsBrightnessSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get settingsBrightnessSystem;
+
+  /// No description provided for @settingsBrightnessLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsBrightnessLight;
+
+  /// No description provided for @settingsBrightnessDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsBrightnessDark;
 }
 
 class _AppLocalizationsDelegate

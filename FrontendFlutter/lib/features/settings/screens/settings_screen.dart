@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/auth/auth_providers.dart';
@@ -97,6 +96,21 @@ class SettingsScreen extends ConsumerWidget {
             ]),
           ),
           const Divider(),
+          ListTile(title: Text(l10n.settingsBrightness)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              key: const Key('theme-mode'),
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(value: ThemeMode.system, icon: const Icon(Icons.brightness_auto), label: Text(l10n.settingsBrightnessSystem)),
+                ButtonSegment(value: ThemeMode.light, icon: const Icon(Icons.light_mode), label: Text(l10n.settingsBrightnessLight)),
+                ButtonSegment(value: ThemeMode.dark, icon: const Icon(Icons.dark_mode), label: Text(l10n.settingsBrightnessDark)),
+              ],
+              selected: {settings.themeMode},
+              onSelectionChanged: (s) => controller.setThemeMode(s.first),
+            ),
+          ),
           ListTile(title: Text(l10n.settingsTheme)),
           RadioGroup<String>(
             groupValue: settings.theme,
@@ -144,30 +158,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           ListTile(title: Text(l10n.settingsData)),
-          ListTile(
-            key: const Key('open-people'),
-            leading: const Icon(Icons.groups_outlined),
-            title: Text(l10n.peopleTitle),
-            onTap: () => context.go('/people'),
-          ),
-          ListTile(
-            key: const Key('open-expenses'),
-            leading: const Icon(Icons.receipt_long_outlined),
-            title: Text(l10n.expensesTitle),
-            onTap: () => context.go('/expenses'),
-          ),
-          ListTile(
-            key: const Key('open-units'),
-            leading: const Icon(Icons.straighten),
-            title: Text(l10n.unitsTitle),
-            onTap: () => context.go('/units'),
-          ),
-          ListTile(
-            key: const Key('open-cooking-stats'),
-            leading: const Icon(Icons.bar_chart),
-            title: Text(l10n.statsTitle),
-            onTap: () => context.go('/cooking-stats'),
-          ),
           ListTile(
             key: const Key('export-lifestylebuddy'),
             leading: const Icon(Icons.ios_share),

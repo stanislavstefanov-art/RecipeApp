@@ -104,7 +104,7 @@ class PeopleScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.peopleTitle),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/settings')),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('new-household-fab'),

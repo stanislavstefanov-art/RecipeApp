@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:recipes_flutter/core/settings/settings_providers.dart';
 import 'package:recipes_flutter/features/cooking_log/screens/cooking_stats_screen.dart';
-import 'package:recipes_flutter/features/settings/screens/settings_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/edit_harness.dart';
 import '../../support/recipe_fixtures.dart';
@@ -55,7 +52,6 @@ void main() {
 
   group('screen', () {
     final routes = [
-      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/cooking-stats', builder: (_, _) => const CookingStatsScreen()),
       GoRoute(path: '/recipes/:id', builder: (_, s) => Scaffold(body: Text('recipe ${s.pathParameters['id']}'))),
     ];
@@ -84,22 +80,5 @@ void main() {
       await unmountAll(tester);
     });
 
-    testWidgets('settings opens it', (tester) async {
-      tester.view.physicalSize = const Size(800, 2400);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
-      await pumpRouted(tester, routes, '/settings', [...h.overrides, sharedPreferencesProvider.overrideWithValue(prefs)]);
-
-      final tile = find.byKey(const Key('open-cooking-stats'));
-      await tester.ensureVisible(tile);
-      await tester.pumpAndSettle();
-      await tester.tap(tile);
-      await tester.pumpAndSettle();
-
-      expect(find.byType(CookingStatsScreen), findsOneWidget);
-      await unmountAll(tester);
-    });
   });
 }

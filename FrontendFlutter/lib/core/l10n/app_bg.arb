@@ -440,5 +440,58 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeToday": "Днес",
+  "homeCook": "Готви",
+  "homeShopping": "Пазаруване",
+  "homeCooked": "Сготвено",
+  "homeRecipesCount": "{n, plural, =0{Още няма рецепти} =1{1 рецепта} other{{n} рецепти}}",
+  "homePlansCount": "{n, plural, =0{Още няма менюта} =1{1 меню} other{{n} менюта}}",
+  "homeToBuy": "{n, plural, =1{1 продукт за купуване} other{{n} продукта за купуване}}",
+  "homeAllBought": "Всичко е купено",
+  "homeMostCooked": "Най-често: {name}",
+  "homeNothingCooked": "Още нищо не е сготвено",
+  "homeMonthSpend": "Този месец: {amount}",
+  "homeNoSpend": "Нищо похарчено този месец",
+  "homePeopleHint": "Кой яде, диети и здравни бележки",
+  "homeUnitsHint": "Ваши мерни единици (нужен е интернет)",
+  "@homeRecipesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homePlansCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeToBuy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@homeMostCooked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMonthSpend": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBrightness": "Светла или тъмна",
+  "settingsBrightnessSystem": "Телефон",
+  "settingsBrightnessLight": "Светла",
+  "settingsBrightnessDark": "Тъмна"
 }

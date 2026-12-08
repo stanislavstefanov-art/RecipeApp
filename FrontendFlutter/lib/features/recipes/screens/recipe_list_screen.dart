@@ -43,27 +43,10 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
         title: Text(l10n.recipesTitle),
         actions: [
           IconButton(
-            key: const Key('open-plans'),
-            icon: const Icon(Icons.calendar_month_outlined),
-            tooltip: l10n.plansTitle,
-            onPressed: () => context.go('/plans'),
-          ),
-          IconButton(
-            key: const Key('open-shopping'),
-            icon: const Icon(Icons.shopping_cart_outlined),
-            tooltip: l10n.shoppingTitle,
-            onPressed: () => context.go('/shopping'),
-          ),
-          IconButton(
             key: const Key('import-recipe'),
             icon: const Icon(Icons.auto_awesome_outlined),
             tooltip: l10n.importAction,
             onPressed: () => context.go('/recipes/import'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            tooltip: l10n.navSettings,
-            onPressed: () => context.go('/settings'),
           ),
         ],
       ),

@@ -27,6 +27,14 @@ class MealPlanDetail {
   final List<MealPlanEntryRow> entries;
 }
 
+/// A meal planned for a day, and whether its recipe is on the phone (only then can cooking mode open).
+class PlannedMeal {
+  const PlannedMeal({required this.entry, required this.recipeHere});
+
+  final MealPlanEntryRow entry;
+  final bool recipeHere;
+}
+
 /// Local meal plans. Every edit changes the database and queues its command in one transaction, so what the user sees
 /// and what will be sent can never disagree. Plans can be created on the phone, filled with meals, and have meals removed or
 /// swapped, or be deleted.
@@ -58,6 +66,20 @@ class MealPlanRepository {
               );
             }(),
         ];
+      });
+
+  /// Every plan's meals on [date] (`yyyy-MM-dd`), breakfast first.
+  Stream<List<PlannedMeal>> watchOn(String date) => _db
+      .customSelect("SELECT 'meals_on_day'", readsFrom: {_db.mealPlanEntries, _db.recipes})
+      .watch()
+      .asyncMap((_) async {
+        final entries = await (_db.select(_db.mealPlanEntries)..where((e) => e.plannedDate.equals(date))).get();
+        entries.sort((a, b) => a.mealType.compareTo(b.mealType));
+        final ids = {for (final e in entries) e.recipeId};
+        final here = ids.isEmpty
+            ? const <String>{}
+            : {for (final r in await (_db.select(_db.recipes)..where((r) => r.id.isIn(ids))).get()) r.id};
+        return [for (final e in entries) PlannedMeal(entry: e, recipeHere: here.contains(e.recipeId))];
       });
 
   Stream<MealPlanDetail?> watchDetail(String planId) => _changes().asyncMap((_) async {

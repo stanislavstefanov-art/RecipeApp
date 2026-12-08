@@ -67,6 +67,32 @@ void main() {
     expect(queued.payload, {'purchased': true});
   });
 
+  test('ticking and unticking again and again keeps one queued change per item: the last one', () async {
+    const eggs = ShoppingItemDto(id: 'i2', productName: 'Eggs', quantity: 6, unit: '', isPurchased: false);
+    await repo.applyPull(upserts: [serverList(items: [milk, eggs])], removeIds: {});
+
+    await repo.setPurchased('l1', 'i1', true);
+    await repo.setPurchased('l1', 'i2', true);
+    await repo.setPurchased('l1', 'i1', false);
+    await repo.setPurchased('l1', 'i1', true);
+
+    final queued = await outbox.all();
+    expect(queued, hasLength(2));
+    expect({for (final c in queued) c.itemId!: c.payload['purchased']}, {'i1': true, 'i2': true});
+    expect((await detail('l1'))!.items.every((i) => i.isPurchased), isTrue);
+  });
+
+  test('a refused change stays parked when the same item is ticked again', () async {
+    await repo.applyPull(upserts: [serverList(items: [milk])], removeIds: {});
+    await repo.setPurchased('l1', 'i1', true);
+    await outbox.reject((await outbox.all()).single.id, 'nope');
+
+    await repo.setPurchased('l1', 'i1', false);
+
+    final queued = await outbox.all();
+    expect(queued.map((c) => c.status), [ShoppingCommandStatus.rejected, ShoppingCommandStatus.pending]);
+  });
+
   test('items still to buy sort before bought ones, alphabetically', () async {
     await repo.applyPull(upserts: [
       serverList(items: [
