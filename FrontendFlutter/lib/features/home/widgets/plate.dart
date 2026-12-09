@@ -261,7 +261,7 @@ class PlateCorner extends StatelessWidget {
     required this.cutRadius,
     required this.style,
     required this.label,
-    required this.hint,
+    this.hint,
     required this.onTap,
     this.labelKey,
   });
@@ -274,7 +274,8 @@ class PlateCorner extends StatelessWidget {
   final double cutRadius;
   final AreaStyle style;
   final String label;
-  final String hint;
+  /// A second line under the name; none for an area that has nothing to say (Measurement units).
+  final String? hint;
   final VoidCallback onTap;
 
   /// On the words, so tests and screen readers find the area by what it says.
@@ -303,12 +304,14 @@ class PlateCorner extends StatelessWidget {
                 textAlign: right ? TextAlign.right : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleSmall?.copyWith(fontSize: 15, fontWeight: FontWeight.w700, height: 1.25)),
-            const SizedBox(height: 2),
-            Text(hint,
-                maxLines: 2,
-                textAlign: right ? TextAlign.right : TextAlign.left,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            if (hint != null) ...[
+              const SizedBox(height: 2),
+              Text(hint!,
+                  maxLines: 2,
+                  textAlign: right ? TextAlign.right : TextAlign.left,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            ],
           ],
         ),
       ),

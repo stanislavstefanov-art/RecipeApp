@@ -1366,11 +1366,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homeAllBought => 'Всичко е купено';
 
   @override
-  String homeMostCooked(String name) {
-    return 'Топ: $name';
-  }
-
-  @override
   String get homeNothingCooked => 'Още нищо не е сготвено';
 
   @override
@@ -1380,9 +1375,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get homeNoSpend => 'Нищо похарчено този месец';
-
-  @override
-  String get homeUnitsHint => 'Нужен е интернет';
 
   @override
   String get settingsBrightness => 'Светла или тъмна';
@@ -1420,5 +1412,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String homeToBuyShort(int n) {
     return '$n за купуване';
+  }
+
+  @override
+  String homeTimesCooked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n пъти',
+      one: '1 път',
+    );
+    return '$_temp0';
   }
 }

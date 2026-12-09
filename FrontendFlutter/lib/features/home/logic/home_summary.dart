@@ -7,7 +7,6 @@ class HomeSummary {
     this.plans = 0,
     this.toBuy = 0,
     this.timesCooked = 0,
-    this.mostCooked,
     this.people = 0,
     this.monthSpend,
   });
@@ -18,7 +17,6 @@ class HomeSummary {
   /// Items not yet bought, over all lists.
   final int toBuy;
   final int timesCooked;
-  final String? mostCooked;
   final int people;
 
   /// This month's spending in the currency used most this month; null when nothing was spent.

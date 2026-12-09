@@ -629,11 +629,9 @@
   "homePlansCount": "{n, plural, =0{No plans yet} =1{1 plan} other{{n} plans}}",
   "homeToBuy": "{n, plural, =1{1 item to buy} other{{n} items to buy}}",
   "homeAllBought": "Nothing left to buy",
-  "homeMostCooked": "Top: {name}",
   "homeNothingCooked": "Nothing cooked yet",
   "homeMonthSpend": "This month: {amount}",
   "homeNoSpend": "Nothing spent this month",
-  "homeUnitsHint": "Needs internet",
   "@homeRecipesCount": {
     "placeholders": {
       "n": {
@@ -652,13 +650,6 @@
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "@homeMostCooked": {
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -686,6 +677,14 @@
   "homeStats": "Statistics",
   "homeToBuyShort": "{n} to buy",
   "@homeToBuyShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTimesCooked": "{n, plural, =1{1 time} other{{n} times}}",
+  "@homeTimesCooked": {
     "placeholders": {
       "n": {
         "type": "int"

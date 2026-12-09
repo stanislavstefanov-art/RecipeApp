@@ -448,11 +448,9 @@
   "homePlansCount": "{n, plural, =0{Още няма менюта} =1{1 меню} other{{n} менюта}}",
   "homeToBuy": "{n, plural, =1{1 продукт за купуване} other{{n} продукта за купуване}}",
   "homeAllBought": "Всичко е купено",
-  "homeMostCooked": "Топ: {name}",
   "homeNothingCooked": "Още нищо не е сготвено",
   "homeMonthSpend": "Този месец: {amount}",
   "homeNoSpend": "Нищо похарчено този месец",
-  "homeUnitsHint": "Нужен е интернет",
   "@homeRecipesCount": {
     "placeholders": {
       "n": {
@@ -474,13 +472,6 @@
       }
     }
   },
-  "@homeMostCooked": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "@homeMonthSpend": {
     "placeholders": {
       "amount": {
@@ -496,5 +487,6 @@
   "homePeopleCount": "{n, plural, =0{Още никой} =1{1 човек} other{{n} души}}",
   "homeNothingPlanned": "Нищо планирано",
   "homeStats": "Статистика",
-  "homeToBuyShort": "{n} за купуване"
+  "homeToBuyShort": "{n} за купуване",
+  "homeTimesCooked": "{n, plural, =1{1 път} other{{n} пъти}}"
 }

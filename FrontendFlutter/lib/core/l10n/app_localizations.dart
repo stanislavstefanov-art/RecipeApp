@@ -2198,12 +2198,6 @@ abstract class AppLocalizations {
   /// **'Nothing left to buy'**
   String get homeAllBought;
 
-  /// No description provided for @homeMostCooked.
-  ///
-  /// In en, this message translates to:
-  /// **'Top: {name}'**
-  String homeMostCooked(String name);
-
   /// No description provided for @homeNothingCooked.
   ///
   /// In en, this message translates to:
@@ -2221,12 +2215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing spent this month'**
   String get homeNoSpend;
-
-  /// No description provided for @homeUnitsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs internet'**
-  String get homeUnitsHint;
 
   /// No description provided for @settingsBrightness.
   ///
@@ -2281,6 +2269,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} to buy'**
   String homeToBuyShort(int n);
+
+  /// No description provided for @homeTimesCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 time} other{{n} times}}'**
+  String homeTimesCooked(int n);
 }
 
 class _AppLocalizationsDelegate

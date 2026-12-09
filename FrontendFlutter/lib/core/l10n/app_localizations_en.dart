@@ -1361,11 +1361,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAllBought => 'Nothing left to buy';
 
   @override
-  String homeMostCooked(String name) {
-    return 'Top: $name';
-  }
-
-  @override
   String get homeNothingCooked => 'Nothing cooked yet';
 
   @override
@@ -1375,9 +1370,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNoSpend => 'Nothing spent this month';
-
-  @override
-  String get homeUnitsHint => 'Needs internet';
 
   @override
   String get settingsBrightness => 'Light or dark';
@@ -1415,5 +1407,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String homeToBuyShort(int n) {
     return '$n to buy';
+  }
+
+  @override
+  String homeTimesCooked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$_temp0';
   }
 }

@@ -87,11 +87,11 @@ class HomeScreen extends ConsumerWidget {
               key: const Key('home-cooked'),
               style: areaStyles[AppArea.cooked]!,
               label: l10n.homeStats,
-              line: summary.mostCooked == null ? l10n.homeNothingCooked : l10n.homeMostCooked(summary.mostCooked!),
+              line: summary.timesCooked == 0 ? l10n.homeNothingCooked : l10n.homeTimesCooked(summary.timesCooked),
               onTap: () => open('/cooking-stats'),
             ),
           ];
-          PlateCorner corner(CornerSide side, Rect area, AppArea a, String key, String label, String hint, String route) =>
+          PlateCorner corner(CornerSide side, Rect area, AppArea a, String key, String label, String? hint, String route) =>
               PlateCorner(
                 side: side,
                 area: area,
@@ -117,7 +117,7 @@ class HomeScreen extends ConsumerWidget {
                 corner(CornerSide.bottomLeft, Rect.fromLTRB(0, centre.dy + 10, width / 2 - 10, height), AppArea.people,
                     'home-people', l10n.homePeople, l10n.homePeopleCount(summary.people), '/people'),
                 corner(CornerSide.bottomRight, Rect.fromLTRB(width / 2 + 10, centre.dy + 10, width, height),
-                    AppArea.units, 'home-units', l10n.unitsTitle, l10n.homeUnitsHint, '/units'),
+                    AppArea.units, 'home-units', l10n.unitsTitle, null, '/units'),
                 Positioned(
                   left: 0,
                   top: 8,

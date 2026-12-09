@@ -30,7 +30,6 @@ final homeSummaryProvider = Provider.autoDispose<HomeSummary>((ref) {
     plans: ref.watch(mealPlansProvider).value?.length ?? 0,
     toBuy: lists.fold(0, (sum, l) => sum + l.openCount),
     timesCooked: stats.fold(0, (sum, s) => sum + s.timesCooked),
-    mostCooked: stats.isEmpty ? null : stats.first.recipeName,
     people: ref.watch(peopleNamesProvider).value?.length ?? 0,
     monthSpend: monthSpend(
       [for (final e in expenses) if (e.state != ExpenseState.refused) e.expense],

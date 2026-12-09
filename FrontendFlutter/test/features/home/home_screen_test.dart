@@ -139,7 +139,6 @@ void main() {
             plans: 1,
             toBuy: 7,
             timesCooked: 18,
-            mostCooked: 'Banitsa',
             people: 5,
             monthSpend: MoneyTotal(31250, 'BGN'),
           ));
@@ -148,10 +147,10 @@ void main() {
       expect(text(const Key('home-recipes')), 'Recipes | 42 recipes');
       expect(text(const Key('home-plans')), 'Meal plans | 1 plan');
       expect(text(const Key('home-shopping')), 'Shopping | 7 to buy');
-      expect(text(const Key('home-cooked')), 'Statistics | Top: Banitsa');
+      expect(text(const Key('home-cooked')), 'Statistics | 18 times');
       expect(text(const Key('home-expenses')), contains('This month: 312.50 BGN'));
       expect(text(const Key('home-people')), 'People | 5 people');
-      expect(text(const Key('home-units')), 'Measurement units | Needs internet');
+      expect(text(const Key('home-units')), 'Measurement units');
       await unmountAll(tester);
     });
 
@@ -296,7 +295,7 @@ void main() {
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
         homeSummaryProvider.overrideWithValue(const HomeSummary(
-            recipes: 120, plans: 12, toBuy: 123, mostCooked: 'Пиле с ориз и зеленчуци на фурна')),
+            recipes: 120, plans: 12, toBuy: 123, timesCooked: 1234)),
         todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
         homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
       ], locale: 'bg');
@@ -320,7 +319,7 @@ void main() {
         await pumpRouted(tester, routes, '/', [
           ...h.overrides,
           homeSummaryProvider.overrideWithValue(const HomeSummary(
-              recipes: 128, plans: 12, toBuy: 123, mostCooked: 'Бъркани яйца със сирен и домати')),
+              recipes: 128, plans: 12, toBuy: 123, timesCooked: 1234)),
           todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
           homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
         ], locale: 'bg');
@@ -354,7 +353,7 @@ void main() {
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
         homeSummaryProvider.overrideWithValue(
-            const HomeSummary(recipes: 120, toBuy: 23, mostCooked: 'A very long recipe name that keeps going')),
+            const HomeSummary(recipes: 120, toBuy: 23, timesCooked: 1234)),
         todayMealsProvider.overrideWith(
             (ref) => Stream.value([PlannedMeal(entry: _entry('e1', 'r1', 'A long dinner name that goes on', 3), recipeHere: true)])),
       ], locale: 'bg');
