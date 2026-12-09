@@ -2227,6 +2227,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a recipe'**
   String get homePickRecipe;
+
+  /// No description provided for @statsTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get statsTabOverview;
+
+  /// No description provided for @statsTabRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get statsTabRanking;
+
+  /// No description provided for @statsTabCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get statsTabCalendar;
+
+  /// No description provided for @statsTabBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown'**
+  String get statsTabBreakdown;
+
+  /// No description provided for @statsPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get statsPeriodWeek;
+
+  /// No description provided for @statsPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get statsPeriodMonth;
+
+  /// No description provided for @statsPeriodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get statsPeriodYear;
+
+  /// No description provided for @statsPeriodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get statsPeriodAll;
+
+  /// No description provided for @statsPeriodPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get statsPeriodPrevious;
+
+  /// No description provided for @statsPeriodNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get statsPeriodNext;
+
+  /// No description provided for @statsKpiTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'times cooked'**
+  String get statsKpiTimes;
+
+  /// No description provided for @statsKpiRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'different recipes'**
+  String get statsKpiRecipes;
+
+  /// No description provided for @statsKpiServings.
+  ///
+  /// In en, this message translates to:
+  /// **'servings'**
+  String get statsKpiServings;
+
+  /// No description provided for @statsKpiStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'longest streak'**
+  String get statsKpiStreak;
+
+  /// No description provided for @statsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String statsDays(int count);
+
+  /// No description provided for @statsStreakNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now: {days}'**
+  String statsStreakNow(String days);
+
+  /// No description provided for @statsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more than before'**
+  String statsMore(int count);
+
+  /// No description provided for @statsLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} fewer than before'**
+  String statsLess(int count);
+
+  /// No description provided for @statsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'same as before'**
+  String get statsSame;
+
+  /// No description provided for @statsByDay.
+  ///
+  /// In en, this message translates to:
+  /// **'BY DAY'**
+  String get statsByDay;
+
+  /// No description provided for @statsByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'BY WEEK'**
+  String get statsByWeek;
+
+  /// No description provided for @statsByMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'BY MONTH'**
+  String get statsByMonth;
+
+  /// No description provided for @statsByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'BY YEAR'**
+  String get statsByYear;
+
+  /// No description provided for @statsMostCooked.
+  ///
+  /// In en, this message translates to:
+  /// **'MOST COOKED'**
+  String get statsMostCooked;
+
+  /// No description provided for @statsForgottenNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not been cooked for {days}.'**
+  String statsForgottenNudge(String name, String days);
+
+  /// No description provided for @statsOpenRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Open recipe'**
+  String get statsOpenRecipe;
+
+  /// No description provided for @statsSortMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Most cooked'**
+  String get statsSortMost;
+
+  /// No description provided for @statsSortForgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgotten'**
+  String get statsSortForgotten;
+
+  /// No description provided for @statsSortNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get statsSortNew;
+
+  /// No description provided for @statsSortBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best rated'**
+  String get statsSortBest;
+
+  /// No description provided for @statsFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get statsFilterType;
+
+  /// No description provided for @statsFilterOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine'**
+  String get statsFilterOrigin;
+
+  /// No description provided for @statsFilterCook.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get statsFilterCook;
+
+  /// No description provided for @statsFilterAny.
+  ///
+  /// In en, this message translates to:
+  /// **'all'**
+  String get statsFilterAny;
+
+  /// No description provided for @statsFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get statsFilterClear;
+
+  /// No description provided for @statsLastOn.
+  ///
+  /// In en, this message translates to:
+  /// **'last {date}'**
+  String statsLastOn(String date);
+
+  /// No description provided for @statsFirstOn.
+  ///
+  /// In en, this message translates to:
+  /// **'first {date}'**
+  String statsFirstOn(String date);
+
+  /// No description provided for @statsNothingInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing cooked in this period.'**
+  String get statsNothingInPeriod;
+
+  /// No description provided for @statsNothingMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches these filters.'**
+  String get statsNothingMatches;
+
+  /// No description provided for @statsDaysWithCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'{cooked} of {total} days with cooking'**
+  String statsDaysWithCooking(int cooked, int total);
+
+  /// No description provided for @statsStreakChip.
+  ///
+  /// In en, this message translates to:
+  /// **'streak: {days}'**
+  String statsStreakChip(String days);
+
+  /// No description provided for @statsPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see what was cooked.'**
+  String get statsPickDay;
+
+  /// No description provided for @statsServings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 serving} other{{count} servings}}'**
+  String statsServings(int count);
+
+  /// No description provided for @statsCookedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'cooked by {names}'**
+  String statsCookedBy(String names);
+
+  /// No description provided for @statsByType.
+  ///
+  /// In en, this message translates to:
+  /// **'BY DISH TYPE'**
+  String get statsByType;
+
+  /// No description provided for @statsByCook.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO COOKS'**
+  String get statsByCook;
+
+  /// No description provided for @statsByWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'BY WEEKDAY'**
+  String get statsByWeekday;
+
+  /// No description provided for @statsByOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'CUISINE'**
+  String get statsByOrigin;
+
+  /// No description provided for @statsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get statsUnknown;
+
+  /// No description provided for @statsTimesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get statsTimesShort;
 }
 
 class _AppLocalizationsDelegate

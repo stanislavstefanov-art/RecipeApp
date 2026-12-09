@@ -21,6 +21,8 @@ class AreaAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.subtitle,
     this.progress,
     this.search,
+    this.below,
+    this.belowHeight = 0,
     this.leading,
     this.actions,
   });
@@ -37,11 +39,15 @@ class AreaAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// A field shown on a white pill inside the header (the recipe search).
   final Widget? search;
+
+  /// Anything else under the title (the statistics tabs and period picker), [belowHeight] tall.
+  final Widget? below;
+  final double belowHeight;
   final Widget? leading;
   final List<Widget>? actions;
 
   double get _bottomHeight =>
-      (subtitle == null ? 0 : 22) + (progress == null ? 0 : 20) + (search == null ? 0 : 56) + 16;
+      (subtitle == null ? 0 : 22) + (progress == null ? 0 : 20) + (search == null ? 0 : 56) + (below == null ? 0 : belowHeight) + 16;
 
   @override
   Size get preferredSize => Size.fromHeight(kToolbarHeight + _bottomHeight);
@@ -108,6 +114,7 @@ class AreaAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
             if (search != null) SizedBox(height: 56, child: Align(alignment: Alignment.bottomCenter, child: search)),
+            if (below != null) SizedBox(width: double.infinity, height: belowHeight, child: below),
           ]),
         ),
       ),
@@ -153,16 +160,22 @@ class AreaPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(color: color.withValues(alpha: dark ? 0.28 : 0.15), borderRadius: BorderRadius.circular(14)),
       // A Row, not `alignment:`, so the pill is as wide as its text instead of filling the space it is given.
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: dark ? Color.lerp(color, Colors.white, 0.6) : Color.lerp(color, Colors.black, 0.25),
-          ),
-        ),
-      ]),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final label = Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: dark ? Color.lerp(color, Colors.white, 0.6) : Color.lerp(color, Colors.black, 0.25),
+            ),
+          );
+          // With a bounded width the text may shrink to an ellipsis; with none (inside a Row) it is as long as it is.
+          return Row(mainAxisSize: MainAxisSize.min, children: [constraints.hasBoundedWidth ? Flexible(child: label) : label]);
+        },
+      ),
     );
   }
 }

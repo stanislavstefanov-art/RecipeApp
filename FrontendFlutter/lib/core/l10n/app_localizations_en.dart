@@ -1348,4 +1348,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homePickRecipe => 'Pick a recipe';
+
+  @override
+  String get statsTabOverview => 'Overview';
+
+  @override
+  String get statsTabRanking => 'Ranking';
+
+  @override
+  String get statsTabCalendar => 'Calendar';
+
+  @override
+  String get statsTabBreakdown => 'Breakdown';
+
+  @override
+  String get statsPeriodWeek => 'Week';
+
+  @override
+  String get statsPeriodMonth => 'Month';
+
+  @override
+  String get statsPeriodYear => 'Year';
+
+  @override
+  String get statsPeriodAll => 'All time';
+
+  @override
+  String get statsPeriodPrevious => 'Earlier';
+
+  @override
+  String get statsPeriodNext => 'Later';
+
+  @override
+  String get statsKpiTimes => 'times cooked';
+
+  @override
+  String get statsKpiRecipes => 'different recipes';
+
+  @override
+  String get statsKpiServings => 'servings';
+
+  @override
+  String get statsKpiStreak => 'longest streak';
+
+  @override
+  String statsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsStreakNow(String days) {
+    return 'now: $days';
+  }
+
+  @override
+  String statsMore(int count) {
+    return '$count more than before';
+  }
+
+  @override
+  String statsLess(int count) {
+    return '$count fewer than before';
+  }
+
+  @override
+  String get statsSame => 'same as before';
+
+  @override
+  String get statsByDay => 'BY DAY';
+
+  @override
+  String get statsByWeek => 'BY WEEK';
+
+  @override
+  String get statsByMonth => 'BY MONTH';
+
+  @override
+  String get statsByYear => 'BY YEAR';
+
+  @override
+  String get statsMostCooked => 'MOST COOKED';
+
+  @override
+  String statsForgottenNudge(String name, String days) {
+    return '$name has not been cooked for $days.';
+  }
+
+  @override
+  String get statsOpenRecipe => 'Open recipe';
+
+  @override
+  String get statsSortMost => 'Most cooked';
+
+  @override
+  String get statsSortForgotten => 'Forgotten';
+
+  @override
+  String get statsSortNew => 'New';
+
+  @override
+  String get statsSortBest => 'Best rated';
+
+  @override
+  String get statsFilterType => 'Type';
+
+  @override
+  String get statsFilterOrigin => 'Cuisine';
+
+  @override
+  String get statsFilterCook => 'Who';
+
+  @override
+  String get statsFilterAny => 'all';
+
+  @override
+  String get statsFilterClear => 'Clear filters';
+
+  @override
+  String statsLastOn(String date) {
+    return 'last $date';
+  }
+
+  @override
+  String statsFirstOn(String date) {
+    return 'first $date';
+  }
+
+  @override
+  String get statsNothingInPeriod => 'Nothing cooked in this period.';
+
+  @override
+  String get statsNothingMatches => 'Nothing matches these filters.';
+
+  @override
+  String statsDaysWithCooking(int cooked, int total) {
+    return '$cooked of $total days with cooking';
+  }
+
+  @override
+  String statsStreakChip(String days) {
+    return 'streak: $days';
+  }
+
+  @override
+  String get statsPickDay => 'Tap a day to see what was cooked.';
+
+  @override
+  String statsServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servings',
+      one: '1 serving',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsCookedBy(String names) {
+    return 'cooked by $names';
+  }
+
+  @override
+  String get statsByType => 'BY DISH TYPE';
+
+  @override
+  String get statsByCook => 'WHO COOKS';
+
+  @override
+  String get statsByWeekday => 'BY WEEKDAY';
+
+  @override
+  String get statsByOrigin => 'CUISINE';
+
+  @override
+  String get statsUnknown => 'Not recorded';
+
+  @override
+  String get statsTimesShort => 'times';
 }

@@ -1353,4 +1353,188 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get homePickRecipe => 'Избери рецепта';
+
+  @override
+  String get statsTabOverview => 'Обзор';
+
+  @override
+  String get statsTabRanking => 'Класация';
+
+  @override
+  String get statsTabCalendar => 'Календар';
+
+  @override
+  String get statsTabBreakdown => 'Разбивка';
+
+  @override
+  String get statsPeriodWeek => 'Седмица';
+
+  @override
+  String get statsPeriodMonth => 'Месец';
+
+  @override
+  String get statsPeriodYear => 'Година';
+
+  @override
+  String get statsPeriodAll => 'Всичко';
+
+  @override
+  String get statsPeriodPrevious => 'По-рано';
+
+  @override
+  String get statsPeriodNext => 'По-късно';
+
+  @override
+  String get statsKpiTimes => 'пъти готвено';
+
+  @override
+  String get statsKpiRecipes => 'различни рецепти';
+
+  @override
+  String get statsKpiServings => 'порции';
+
+  @override
+  String get statsKpiStreak => 'най-дълга серия';
+
+  @override
+  String statsDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дни',
+      one: '1 ден',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsStreakNow(String days) {
+    return 'сега: $days';
+  }
+
+  @override
+  String statsMore(int count) {
+    return '$count повече от преди';
+  }
+
+  @override
+  String statsLess(int count) {
+    return '$count по-малко от преди';
+  }
+
+  @override
+  String get statsSame => 'колкото преди';
+
+  @override
+  String get statsByDay => 'ПО ДНИ';
+
+  @override
+  String get statsByWeek => 'ПО СЕДМИЦИ';
+
+  @override
+  String get statsByMonth => 'ПО МЕСЕЦИ';
+
+  @override
+  String get statsByYear => 'ПО ГОДИНИ';
+
+  @override
+  String get statsMostCooked => 'НАЙ-ГОТВЕНИ';
+
+  @override
+  String statsForgottenNudge(String name, String days) {
+    return '$name не е готвено от $days.';
+  }
+
+  @override
+  String get statsOpenRecipe => 'Отвори рецептата';
+
+  @override
+  String get statsSortMost => 'Най-често';
+
+  @override
+  String get statsSortForgotten => 'Забравени';
+
+  @override
+  String get statsSortNew => 'Нови';
+
+  @override
+  String get statsSortBest => 'Най-високо оценени';
+
+  @override
+  String get statsFilterType => 'Тип';
+
+  @override
+  String get statsFilterOrigin => 'Кухня';
+
+  @override
+  String get statsFilterCook => 'Кой';
+
+  @override
+  String get statsFilterAny => 'всички';
+
+  @override
+  String get statsFilterClear => 'Изчисти филтрите';
+
+  @override
+  String statsLastOn(String date) {
+    return 'последно $date';
+  }
+
+  @override
+  String statsFirstOn(String date) {
+    return 'за първи път $date';
+  }
+
+  @override
+  String get statsNothingInPeriod => 'Нищо не е готвено в този период.';
+
+  @override
+  String get statsNothingMatches => 'Нищо не отговаря на филтрите.';
+
+  @override
+  String statsDaysWithCooking(int cooked, int total) {
+    return '$cooked от $total дни с готвене';
+  }
+
+  @override
+  String statsStreakChip(String days) {
+    return 'серия: $days';
+  }
+
+  @override
+  String get statsPickDay => 'Докоснете ден, за да видите какво е готвено.';
+
+  @override
+  String statsServings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count порции',
+      one: '1 порция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsCookedBy(String names) {
+    return 'готвили: $names';
+  }
+
+  @override
+  String get statsByType => 'ПО ТИП ЯСТИЕ';
+
+  @override
+  String get statsByCook => 'КОЙ ГОТВИ';
+
+  @override
+  String get statsByWeekday => 'ПО ДНИ ОТ СЕДМИЦАТА';
+
+  @override
+  String get statsByOrigin => 'КУХНЯ';
+
+  @override
+  String get statsUnknown => 'Не е отбелязано';
+
+  @override
+  String get statsTimesShort => 'пъти';
 }

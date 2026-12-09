@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/db/app_database.dart';
 import '../api/cooking_log_dto.dart';
+import '../logic/stats_logic.dart';
 import 'cooking_log_outbox.dart';
 
 enum HistoryState { synced, waiting, refused }
@@ -106,6 +107,27 @@ class CookingLogRepository {
             return byCount != 0 ? byCount : b.lastCookedOn.compareTo(a.lastCookedOn);
           });
         return stats;
+      });
+
+  /// Every entry with what the phone knows about its recipe, for the statistics tabs. Entries whose recipe is no
+  /// longer on the phone stay (under the name they were logged with) but have no type, cuisine or rating.
+  Stream<List<StatEntry>> watchEntries() =>
+      _db.customSelect("SELECT 'cooking_entries'", readsFrom: {_db.cookingLogEntries, _db.recipes}).watch().asyncMap((_) async {
+        final recipes = {for (final r in await _db.select(_db.recipes).get()) r.id: r};
+        return [
+          for (final e in await _db.select(_db.cookingLogEntries).get())
+            StatEntry(
+              id: e.id,
+              recipeId: e.recipeId,
+              name: recipes[e.recipeId]?.name ?? e.recipeName,
+              date: DateTime.parse(e.cookedOn),
+              servings: e.servings,
+              cooks: preparers(e),
+              type: recipes[e.recipeId]?.recipeType,
+              origin: recipes[e.recipeId]?.origin,
+              stars: recipes[e.recipeId]?.myRatingStars?.toDouble() ?? recipes[e.recipeId]?.averageStars,
+            ),
+        ];
       });
 
   Future<Set<String>> allIds() async => {for (final e in await _db.select(_db.cookingLogEntries).get()) e.id};
