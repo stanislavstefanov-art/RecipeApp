@@ -53,12 +53,6 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
         ),
         actions: [
           IconButton(
-            key: const Key('import-recipe'),
-            icon: const Icon(Icons.auto_awesome_outlined),
-            tooltip: l10n.importAction,
-            onPressed: () => context.go('/recipes/import'),
-          ),
-          IconButton(
             key: const Key('recipe-filter'),
             tooltip: l10n.filterTitle,
             onPressed: _askFilter,
@@ -70,11 +64,24 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
           ),
         ],
       ),
-      floatingActionButton: AreaFab(
-        key: const Key('new-recipe-fab'),
+      floatingActionButton: AreaSpeedDial(
+        key: const Key('recipes-fab'),
         area: AppArea.recipes,
-        label: l10n.newRecipeTitle,
-        onPressed: () => context.go('/recipes/new'),
+        tooltip: l10n.newRecipeTitle,
+        actions: [
+          DialAction(
+            key: const Key('new-recipe-fab'),
+            icon: Icons.edit_outlined,
+            label: l10n.newRecipeTitle,
+            onTap: () => context.go('/recipes/new'),
+          ),
+          DialAction(
+            key: const Key('import-recipe'),
+            icon: Icons.auto_awesome_outlined,
+            label: l10n.importAction,
+            onTap: () => context.go('/recipes/import'),
+          ),
+        ],
       ),
       body: Column(
         children: [

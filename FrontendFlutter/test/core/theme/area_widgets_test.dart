@@ -52,4 +52,38 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(AreaPill)).width, lessThan(80));
   });
+
+  testWidgets('the speed dial opens its actions over the screen, runs one and closes', (tester) async {
+    var ran = 0;
+    await tester.pumpWidget(host(Scaffold(
+      floatingActionButton: AreaSpeedDial(
+        key: const Key('fab'),
+        area: AppArea.recipes,
+        tooltip: 'Add',
+        actions: [
+          DialAction(key: const Key('first'), icon: Icons.edit, label: 'New', onTap: () => ran++),
+          DialAction(key: const Key('second'), icon: Icons.auto_awesome, label: 'Import', onTap: () {}),
+        ],
+      ),
+    )));
+
+    expect(find.text('New'), findsNothing);
+    await tester.tap(find.byKey(const Key('fab')));
+    await tester.pumpAndSettle();
+    expect(find.text('New'), findsOneWidget);
+    expect(find.text('Import'), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('first'))).dy, greaterThan(tester.getTopLeft(find.byKey(const Key('second'))).dy),
+        reason: 'the first action is nearest the button');
+
+    await tester.tap(find.byKey(const Key('first')));
+    await tester.pumpAndSettle();
+    expect(ran, 1);
+    expect(find.text('New'), findsNothing, reason: 'closed after the choice');
+
+    await tester.tap(find.byKey(const Key('fab')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('dial-close')));
+    await tester.pumpAndSettle();
+    expect(find.text('Import'), findsNothing);
+  });
 }

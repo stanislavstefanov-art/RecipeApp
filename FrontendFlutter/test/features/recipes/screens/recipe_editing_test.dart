@@ -45,6 +45,8 @@ void main() {
   group('new recipe', () {
     testWidgets('creates locally, queues it, and opens the new recipe', (tester) async {
       await pumpRouted(tester, routes, '/recipes', h.overrides);
+      await tester.tap(find.byKey(const Key('recipes-fab')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('new-recipe-fab')));
       await tester.pumpAndSettle();
 
@@ -306,7 +308,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect((await h.outbox.all()).single.type, OutboxType.deleteRecipe);
-      expect(find.byKey(const Key('new-recipe-fab')), findsOneWidget, reason: 'back on the list');
+      expect(find.byKey(const Key('recipes-fab')), findsOneWidget, reason: 'back on the list');
       expect(find.text('Soup'), findsNothing);
       expect(h.scheduler.edits, 1);
 

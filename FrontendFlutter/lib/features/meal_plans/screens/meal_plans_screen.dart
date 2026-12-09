@@ -48,20 +48,25 @@ class MealPlansScreen extends ConsumerWidget {
         title: l10n.plansTitle,
         count: plans.value?.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
+      ),
+      floatingActionButton: AreaSpeedDial(
+        key: const Key('plans-fab'),
+        area: AppArea.plans,
+        tooltip: l10n.planNew,
         actions: [
-          IconButton(
+          DialAction(
+            key: const Key('new-plan-fab'),
+            icon: Icons.edit_calendar_outlined,
+            label: l10n.planNew,
+            onTap: () => _create(context, ref),
+          ),
+          DialAction(
             key: const Key('suggest-plan'),
-            icon: const Icon(Icons.auto_awesome_outlined),
-            tooltip: l10n.suggestTitle,
-            onPressed: () => context.go('/plans/suggest'),
+            icon: Icons.auto_awesome_outlined,
+            label: l10n.suggestTitle,
+            onTap: () => context.go('/plans/suggest'),
           ),
         ],
-      ),
-      floatingActionButton: AreaFab(
-        key: const Key('new-plan-fab'),
-        area: AppArea.plans,
-        label: l10n.planNew,
-        onPressed: () => _create(context, ref),
       ),
       body: Column(
         children: [

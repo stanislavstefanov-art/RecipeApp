@@ -26,7 +26,7 @@ Every list screen shares one look (`core/theme/area_widgets.dart`), in the area'
 - `AreaAppBar`: coloured header with rounded bottom corners, a bold 24 sp title, a count pill, an optional subtitle, progress bar and search pill.
 - Odd rows are tinted with the area colour (`zebraColor`, via `tileColor` so the touch ripple still shows); the name is bold, the second line lighter.
 - `AreaPill` for ratings, quantities, amounts and counts; `AreaSectionLabel` for groups (shopping "To buy" / "Bought", households).
-- `AreaFab`: the add button in the area colour with the action named on it.
+- `AreaFab`: the add button in the area colour with the action named on it. Recipes and meal plans use `AreaSpeedDial` instead: a round + that opens "New recipe" / "Import a recipe" (or "New plan" / "Suggest a plan") over a dimmed screen, replacing the small top-right icons.
 - Applied to recipes, meal plans, shopping lists, one shopping list, expenses, people, units, cooking statistics and conflicts. Not applied to detail/editor screens, Settings or sign-in.
 - Shopping list: the header shows "n of m left" and a progress bar; items split into "To buy" and "Bought"; round checkboxes; the quantity is a pill. The expense and remove buttons stay on each row (swipe still removes).
 

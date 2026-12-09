@@ -220,3 +220,101 @@ class AreaFab extends StatelessWidget {
         onPressed: onPressed,
       );
 }
+
+/// One entry of an [AreaSpeedDial].
+class DialAction {
+  const DialAction({required this.key, required this.icon, required this.label, required this.onTap});
+
+  final Key key;
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+}
+
+/// A round + button that opens a menu of labelled actions over a dimmed screen (first action nearest the button).
+/// The menu is a dialog route, so Back and a tap outside close it.
+class AreaSpeedDial extends StatelessWidget {
+  const AreaSpeedDial({super.key, required this.area, required this.tooltip, required this.actions});
+
+  final AppArea area;
+  final String tooltip;
+  final List<DialAction> actions;
+
+  @override
+  Widget build(BuildContext context) => FloatingActionButton(
+        backgroundColor: areaStyles[area]!.color,
+        foregroundColor: Colors.white,
+        tooltip: tooltip,
+        onPressed: () => showGeneralDialog<void>(
+          context: context,
+          barrierDismissible: true,
+          barrierLabel: tooltip,
+          barrierColor: Colors.black54,
+          transitionDuration: const Duration(milliseconds: 150),
+          pageBuilder: (dialogContext, _, _) => _DialMenu(area: area, actions: actions),
+        ),
+        child: const Icon(Icons.add),
+      );
+}
+
+class _DialMenu extends StatelessWidget {
+  const _DialMenu({required this.area, required this.actions});
+
+  final AppArea area;
+  final List<DialAction> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = areaStyles[area]!.color;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.bottomRight,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+            for (final a in actions.reversed) ...[
+              Material(
+                color: dark ? Color.lerp(color, Colors.black, 0.2) : Color.lerp(color, Colors.white, 0.82),
+                elevation: 6,
+                borderRadius: BorderRadius.circular(26),
+                child: InkWell(
+                  key: a.key,
+                  borderRadius: BorderRadius.circular(26),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    a.onTap();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 22, 14),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(a.icon, color: dark ? Colors.white : Color.lerp(color, Colors.black, 0.4)),
+                      const SizedBox(width: 10),
+                      Text(
+                        a.label,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: dark ? Colors.white : Color.lerp(color, Colors.black, 0.4),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            FloatingActionButton(
+              key: const Key('dial-close'),
+              backgroundColor: color,
+              foregroundColor: Colors.white,
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Icon(Icons.close),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}

@@ -125,6 +125,8 @@ void main() {
     testWidgets('the + button asks for a name, creates the plan offline and opens it', (tester) async {
       await open(tester);
 
+      await tester.tap(find.byKey(const Key('plans-fab')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('new-plan-fab')));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('dialog-text')), 'Christmas week');
@@ -142,6 +144,8 @@ void main() {
       await reference.replaceAll(ReferenceData(serverTime: DateTime.utc(2026), households: const [], persons: const [], products: const []));
       await open(tester);
 
+      await tester.tap(find.byKey(const Key('plans-fab')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('new-plan-fab')));
       await tester.pumpAndSettle();
 
