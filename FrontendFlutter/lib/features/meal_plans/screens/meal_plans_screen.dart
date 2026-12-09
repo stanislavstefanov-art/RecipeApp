@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
@@ -41,8 +43,10 @@ class MealPlansScreen extends ConsumerWidget {
     final short = DateFormat.MMMd(locale);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.plansTitle),
+      appBar: AreaAppBar(
+        area: AppArea.plans,
+        title: l10n.plansTitle,
+        count: plans.value?.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
         actions: [
           IconButton(
@@ -53,11 +57,11 @@ class MealPlansScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AreaFab(
         key: const Key('new-plan-fab'),
-        tooltip: l10n.planNew,
+        area: AppArea.plans,
+        label: l10n.planNew,
         onPressed: () => _create(context, ref),
-        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
@@ -83,7 +87,7 @@ class MealPlansScreen extends ConsumerWidget {
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
                         itemCount: items.length,
-                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        separatorBuilder: (_, _) => const SizedBox.shrink(),
                         itemBuilder: (context, i) {
                           final s = items[i];
                           final range = s.firstDate == null
@@ -92,8 +96,10 @@ class MealPlansScreen extends ConsumerWidget {
                                   ' · ${l10n.plansMeals(s.entryCount)}';
                           return ListTile(
                             key: Key('plan-${s.plan.id}'),
-                            leading: const Icon(Icons.calendar_month_outlined),
-                            title: Text(s.plan.name),
+                            tileColor: zebraColor(context, AppArea.plans, i),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            leading: Icon(Icons.calendar_month_outlined, color: areaStyles[AppArea.plans]!.color),
+                            title: Text(s.plan.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                             subtitle: Text(range),
                             onTap: () => context.go('/plans/${s.plan.id}'),
                           );

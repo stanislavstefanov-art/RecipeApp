@@ -7,6 +7,8 @@ import '../../../core/sync/outbox/outbox_command.dart';
 import '../../../core/sync/sync_ports.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../data/recipes_repository.dart';
 import '../logic/recipe_search.dart';
 import '../providers/recipes_providers.dart';
@@ -39,8 +41,16 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     final states = ref.watch(recipeOutboxStatesProvider).value ?? const <String, RecipeOutboxState>{};
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.recipesTitle),
+      appBar: AreaAppBar(
+        area: AppArea.recipes,
+        title: l10n.recipesTitle,
+        count: recipes.value?.length,
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
+        search: TextField(
+          key: const Key('recipe-search'),
+          decoration: areaSearchDecoration(context, AppArea.recipes, l10n.recipesSearchHint),
+          onChanged: (v) => setState(() => _query = v),
+        ),
         actions: [
           IconButton(
             key: const Key('import-recipe'),
@@ -48,45 +58,27 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
             tooltip: l10n.importAction,
             onPressed: () => context.go('/recipes/import'),
           ),
+          IconButton(
+            key: const Key('recipe-filter'),
+            tooltip: l10n.filterTitle,
+            onPressed: _askFilter,
+            icon: Badge(
+              isLabelVisible: _filter.isActive,
+              label: Text('${_filter.activeCount}'),
+              child: const Icon(Icons.filter_list),
+            ),
+          ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AreaFab(
         key: const Key('new-recipe-fab'),
-        tooltip: l10n.newRecipeTitle,
+        area: AppArea.recipes,
+        label: l10n.newRecipeTitle,
         onPressed: () => context.go('/recipes/new'),
-        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
           const SyncStatusLine(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Row(children: [
-              Expanded(
-                child: TextField(
-                  key: const Key('recipe-search'),
-                  decoration: InputDecoration(
-                    hintText: l10n.recipesSearchHint,
-                    prefixIcon: const Icon(Icons.search),
-                    border: const OutlineInputBorder(),
-                    isDense: true,
-                  ),
-                  onChanged: (v) => setState(() => _query = v),
-                ),
-              ),
-              const SizedBox(width: 4),
-              IconButton(
-                key: const Key('recipe-filter'),
-                tooltip: l10n.filterTitle,
-                onPressed: _askFilter,
-                icon: Badge(
-                  isLabelVisible: _filter.isActive,
-                  label: Text('${_filter.activeCount}'),
-                  child: const Icon(Icons.filter_list),
-                ),
-              ),
-            ]),
-          ),
           Expanded(
             child: RefreshIndicator(
               onRefresh: _refresh,
@@ -149,31 +141,43 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: visible.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
+      separatorBuilder: (_, _) => const SizedBox.shrink(),
       itemBuilder: (context, i) {
         final r = visible[i].recipe;
+        final badge = switch (states[r.id]) {
+          RecipeOutboxState.waiting => Tooltip(
+              message: l10n.recipeWaiting,
+              child: const Icon(Icons.cloud_upload_outlined, key: Key('badge-waiting')),
+            ),
+          RecipeOutboxState.needsAttention => Tooltip(
+              message: l10n.recipeNeedsAttention,
+              child: Icon(Icons.warning_amber, key: const Key('badge-attention'), color: Theme.of(context).colorScheme.error),
+            ),
+          null => null,
+        };
         return ListTile(
+          tileColor: zebraColor(context, AppArea.recipes, i),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           leading: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
             child: RecipeImage(url: r.imageUrl, size: 56),
           ),
-          title: Text(r.name),
+          title: Text(r.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
           subtitle: Text([
             l10n.enumsRecipeType('v${r.recipeType}'),
             l10n.enumsRecipeOrigin('v${r.origin}'),
-            if (r.averageStars != null) '★ ${r.averageStars!.toStringAsFixed(1)} (${r.ratingCount})',
           ].join(' · ')),
-          trailing: switch (states[r.id]) {
-            RecipeOutboxState.waiting => Tooltip(
-                message: l10n.recipeWaiting,
-                child: const Icon(Icons.cloud_upload_outlined, key: Key('badge-waiting')),
-              ),
-            RecipeOutboxState.needsAttention => Tooltip(
-                message: l10n.recipeNeedsAttention,
-                child: Icon(Icons.warning_amber, key: const Key('badge-attention'), color: Theme.of(context).colorScheme.error),
-              ),
-            null => null,
-          },
+          trailing: (r.averageStars == null && badge == null)
+              ? null
+              : Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (r.averageStars != null)
+                    AreaPill(
+                      key: Key('rating-${r.id}'),
+                      area: AppArea.recipes,
+                      text: '★ ${r.averageStars!.toStringAsFixed(1)} (${r.ratingCount})',
+                    ),
+                  if (badge != null) ...[const SizedBox(width: 6), badge],
+                ]),
           onTap: () => context.go('/recipes/${r.id}'),
         );
       },

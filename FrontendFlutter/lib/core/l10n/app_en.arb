@@ -381,6 +381,8 @@
     }
   },
   "shoppingAddItem": "Add item",
+  "shoppingToBuyHeader": "To buy",
+  "shoppingBoughtHeader": "Bought",
   "shoppingNoItems": "Nothing on this list yet.",
   "shoppingRemoveItem": "Remove",
   "shoppingDeleteList": "Delete list",

@@ -138,8 +138,18 @@ void main() {
 
       final labels = tester.widgetList<CheckboxListTile>(find.byType(CheckboxListTile)).map((t) => (t.title as Text).data).toList();
       expect(labels, ['Milk', 'Eggs']);
-      expect(find.textContaining('2 l'), findsOneWidget);
+      expect(find.text('2 l'), findsOneWidget);
       expect(tester.widget<Text>(find.text('Eggs')).style?.decoration, TextDecoration.lineThrough);
+      await unmountAll(tester);
+    });
+
+    testWidgets('groups to buy and bought under labels and shows progress in the header', (tester) async {
+      await open(tester, '/shopping/l1');
+
+      expect(find.text('TO BUY · 1'), findsOneWidget);
+      expect(find.text('BOUGHT · 1'), findsOneWidget);
+      expect(find.text('1 of 2 left'), findsOneWidget);
+      expect(tester.widget<LinearProgressIndicator>(find.byKey(const Key('area-progress'))).value, 0.5);
       await unmountAll(tester);
     });
 

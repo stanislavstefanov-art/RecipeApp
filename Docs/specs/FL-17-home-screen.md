@@ -21,5 +21,14 @@ Expenses, people, units and cooking stats were reachable only through Settings, 
 - No drag-to-reorder (Sport has it; four cards do not need it) and no bottom bar.
 - Today's date comes from `homeClockProvider` so tests can pin it.
 
+## List screens
+Every list screen shares one look (`core/theme/area_widgets.dart`), in the area's fixed colour from `area_style.dart`:
+- `AreaAppBar`: coloured header with rounded bottom corners, a bold 24 sp title, a count pill, an optional subtitle, progress bar and search pill.
+- Odd rows are tinted with the area colour (`zebraColor`, via `tileColor` so the touch ripple still shows); the name is bold, the second line lighter.
+- `AreaPill` for ratings, quantities, amounts and counts; `AreaSectionLabel` for groups (shopping "To buy" / "Bought", households).
+- `AreaFab`: the add button in the area colour with the action named on it.
+- Applied to recipes, meal plans, shopping lists, one shopping list, expenses, people, units, cooking statistics and conflicts. Not applied to detail/editor screens, Settings or sign-in.
+- Shopping list: the header shows "n of m left" and a progress bar; items split into "To buy" and "Bought"; round checkboxes; the quantity is a pill. The expense and remove buttons stay on each row (swipe still removes).
+
 ## Tests
-`test/features/home/home_screen_test.dart`: month total (one month, none, mixed currencies), meals on a day (only that day, breakfast first, recipe present or not), the quarters and corners, a tap on a corner's cut-away part reaching the plate, the date, empty phone wording, the Cook button with no, one and several meals, every entry opens its route and back returns home, no overflow at 360 dp in Bulgarian with 1.3x text. The cooking-stats entry test moved off Settings.
+`test/features/home/home_screen_test.dart`: month total (one month, none, mixed currencies), meals on a day (only that day, breakfast first, recipe present or not), the quarters and corners, a tap on a corner's cut-away part reaching the plate, the date, empty phone wording, the Cook button with no, one and several meals, every entry opens its route and back returns home, no overflow at 360 dp in Bulgarian with 1.3x text. The cooking-stats entry test moved off Settings. `test/core/theme/area_widgets_test.dart` covers the header, progress, zebra tint (light and dark) and pill width; the shopping list test covers the grouping and progress.

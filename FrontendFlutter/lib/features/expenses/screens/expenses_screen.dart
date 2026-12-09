@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
@@ -169,8 +171,9 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
     final prefix = '${_month.year.toString().padLeft(4, '0')}-${_month.month.toString().padLeft(2, '0')}-';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.expensesTitle),
+      appBar: AreaAppBar(
+        area: AppArea.expenses,
+        title: l10n.expensesTitle,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
         actions: [
           if (_busy)
@@ -193,11 +196,11 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AreaFab(
         key: const Key('add-expense-fab'),
-        tooltip: l10n.expenseAdd,
+        area: AppArea.expenses,
+        label: l10n.expenseAdd,
         onPressed: _add,
-        child: const Icon(Icons.add),
       ),
       body: Column(children: [
         const SyncStatusLine(),
@@ -283,24 +286,30 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                         ]),
                       ),
                     ),
-                  for (final i in month)
+                  for (final (n, i) in month.indexed)
                     ListTile(
                       key: Key('expense-${i.expense.id}'),
+                      tileColor: zebraColor(context, AppArea.expenses, n),
                       leading: Icon(switch (i.state) {
                         ExpenseState.synced => Icons.receipt_long_outlined,
                         ExpenseState.waiting => Icons.schedule,
                         ExpenseState.refused => Icons.error_outline,
                       }, color: i.state == ExpenseState.refused ? theme.colorScheme.error : null),
-                      title: Text(i.expense.description.isEmpty
-                          ? l10n.enumsExpenseCategory('v${i.expense.category}')
-                          : i.expense.description),
+                      title: Text(
+                        i.expense.description.isEmpty
+                            ? l10n.enumsExpenseCategory('v${i.expense.category}')
+                            : i.expense.description,
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                      ),
                       subtitle: Text([
                         DateFormat.MMMd(locale).format(DateTime.parse(i.expense.expenseDate)),
                         l10n.enumsExpenseCategory('v${i.expense.category}'),
                         if (i.state == ExpenseState.waiting) l10n.historyWaiting,
                       ].join(' · ')),
                       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                        Text('${money.format(i.expense.amountCents / 100)} ${i.expense.currency}'),
+                        AreaPill(
+                            area: AppArea.expenses,
+                            text: '${money.format(i.expense.amountCents / 100)} ${i.expense.currency}'),
                         if (i.state == ExpenseState.refused)
                           TextButton(
                             key: Key('expense-dismiss-${i.expense.id}'),

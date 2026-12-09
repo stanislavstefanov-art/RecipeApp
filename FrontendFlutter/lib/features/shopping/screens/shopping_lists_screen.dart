@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/sync/sync_status_line.dart';
 import '../../recipes/providers/recipe_edit_providers.dart';
@@ -38,15 +40,17 @@ class ShoppingListsScreen extends ConsumerWidget {
     final rejected = ref.watch(shoppingRejectedProvider).value ?? const <ShoppingCommand>[];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.shoppingTitle),
+      appBar: AreaAppBar(
+        area: AppArea.shopping,
+        title: l10n.shoppingTitle,
+        count: lists.value?.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AreaFab(
         key: const Key('new-list-fab'),
-        tooltip: l10n.shoppingNewList,
+        area: AppArea.shopping,
+        label: l10n.shoppingNewList,
         onPressed: () => _newList(context, ref),
-        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
@@ -72,14 +76,17 @@ class ShoppingListsScreen extends ConsumerWidget {
                     : ListView.separated(
                         physics: const AlwaysScrollableScrollPhysics(),
                         itemCount: items.length,
-                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        separatorBuilder: (_, _) => const SizedBox.shrink(),
                         itemBuilder: (context, i) {
                           final s = items[i];
                           return ListTile(
                             key: Key('list-${s.list.id}'),
-                            leading: const Icon(Icons.shopping_cart_outlined),
-                            title: Text(s.list.name),
+                            tileColor: zebraColor(context, AppArea.shopping, i),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            leading: Icon(Icons.shopping_cart_outlined, color: areaStyles[AppArea.shopping]!.color),
+                            title: Text(s.list.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                             subtitle: Text(l10n.shoppingItemsLeft(s.openCount, s.totalCount)),
+                            trailing: AreaPill(area: AppArea.shopping, text: '${s.openCount}'),
                             onTap: () => context.go('/shopping/${s.list.id}'),
                           );
                         },

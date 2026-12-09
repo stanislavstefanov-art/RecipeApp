@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/outbox/outbox_command.dart';
 import '../../../core/sync/outbox/outbox_descriptions.dart';
@@ -25,8 +27,10 @@ class ConflictsScreen extends ConsumerWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.conflictsTitle),
+      appBar: AreaAppBar(
+        area: AppArea.cooked,
+        title: l10n.conflictsTitle,
+        count: parked.isEmpty ? null : parked.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
       body: parked.isEmpty

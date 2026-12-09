@@ -1340,6 +1340,18 @@ abstract class AppLocalizations {
   /// **'Add item'**
   String get shoppingAddItem;
 
+  /// No description provided for @shoppingToBuyHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get shoppingToBuyHeader;
+
+  /// No description provided for @shoppingBoughtHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get shoppingBoughtHeader;
+
   /// No description provided for @shoppingNoItems.
   ///
   /// In en, this message translates to:

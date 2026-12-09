@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/db/app_database.dart';
@@ -111,8 +113,16 @@ class ShoppingListScreen extends ConsumerWidget {
     final quantity = NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag());
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(detail.value?.list.name ?? l10n.shoppingTitle),
+      appBar: AreaAppBar(
+        area: AppArea.shopping,
+        title: detail.value?.list.name ?? l10n.shoppingTitle,
+        subtitle: detail.value == null || detail.value!.items.isEmpty
+            ? null
+            : l10n.shoppingItemsLeft(
+                detail.value!.items.where((i) => !i.isPurchased).length, detail.value!.items.length),
+        progress: detail.value == null || detail.value!.items.isEmpty
+            ? null
+            : detail.value!.items.where((i) => i.isPurchased).length / detail.value!.items.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/shopping')),
         actions: [
           if (detail.value != null)
@@ -133,9 +143,10 @@ class ShoppingListScreen extends ConsumerWidget {
       ),
       floatingActionButton: detail.value == null
           ? null
-          : FloatingActionButton(
+          : AreaFab(
               key: const Key('add-item-fab'),
-              tooltip: l10n.shoppingAddItem,
+              area: AppArea.shopping,
+              label: l10n.shoppingAddItem,
               onPressed: () async {
                 final input = await askIngredient(context, title: l10n.shoppingAddItem);
                 if (input == null) return;
@@ -144,13 +155,14 @@ class ShoppingListScreen extends ConsumerWidget {
                   (repo) => repo.addItem(listId, name: input.name, quantity: input.quantity, unit: input.unit),
                 );
               },
-              child: const Icon(Icons.add),
             ),
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l10n.errorsUnknown)),
         data: (d) {
           if (d == null) return Center(child: Text(l10n.shoppingNotFound));
+          final open = [for (final i in d.items) if (!i.isPurchased) i];
+          final bought = [for (final i in d.items) if (i.isPurchased) i];
           return Column(children: [
             if (pending > 0)
               Padding(
@@ -164,8 +176,13 @@ class ShoppingListScreen extends ConsumerWidget {
             Expanded(
               child: d.items.isEmpty
                   ? Center(child: Text(l10n.shoppingNoItems))
-                  : ListView(children: [
-                      for (final item in d.items)
+                  : ListView(padding: const EdgeInsets.only(bottom: 88), children: [
+                      for (final (index, item) in [...open, ...bought].indexed) ...[
+                        if (index == 0 && open.isNotEmpty)
+                          AreaSectionLabel('${l10n.shoppingToBuyHeader} · ${open.length}', area: AppArea.shopping),
+                        if (index == open.length && bought.isNotEmpty)
+                          AreaSectionLabel('${l10n.shoppingBoughtHeader} · ${bought.length}',
+                              area: AppArea.shopping, muted: true),
                         Dismissible(
                           key: Key('dismiss-item-${item.id}'),
                           direction: DismissDirection.endToStart,
@@ -178,15 +195,28 @@ class ShoppingListScreen extends ConsumerWidget {
                           onDismissed: (_) => _edit(ref, (repo) => repo.removeItem(listId, item.id)),
                           child: CheckboxListTile(
                             key: Key('item-${item.id}'),
+                            tileColor: zebraColor(context, AppArea.shopping, index < open.length ? index : index - open.length),
+                            activeColor: areaStyles[AppArea.shopping]!.color,
+                            checkboxShape: const CircleBorder(),
                             value: item.isPurchased,
                             controlAffinity: ListTileControlAffinity.leading,
                             onChanged: (v) => _edit(ref, (repo) => repo.setPurchased(listId, item.id, v ?? false)),
                             title: Text(
                               item.productName,
-                              style: item.isPurchased ? const TextStyle(decoration: TextDecoration.lineThrough) : null,
+                              style: item.isPurchased
+                                  ? TextStyle(
+                                      fontSize: 17,
+                                      decoration: TextDecoration.lineThrough,
+                                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                    )
+                                  : const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
                             ),
-                            subtitle: Text('${quantity.format(item.quantity)} ${item.unit}'.trimRight()),
                             secondary: Row(mainAxisSize: MainAxisSize.min, children: [
+                              AreaPill(
+                                key: Key('quantity-${item.id}'),
+                                area: AppArea.shopping,
+                                text: '${quantity.format(item.quantity)} ${item.unit}'.trimRight(),
+                              ),
                               if (!item.isPurchased)
                                 IconButton(
                                   key: Key('purchase-expense-${item.id}'),
@@ -203,6 +233,7 @@ class ShoppingListScreen extends ConsumerWidget {
                             ]),
                           ),
                         ),
+                      ],
                     ]),
             ),
           ]);

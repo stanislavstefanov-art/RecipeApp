@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/l10n/error_messages.dart';
 import '../api/units_api.dart';
 import '../providers/units_providers.dart';
@@ -83,7 +86,12 @@ class _UnitsScreenState extends ConsumerState<UnitsScreen> {
     final units = ref.watch(unitsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.unitsTitle)),
+      appBar: AreaAppBar(
+        area: AppArea.units,
+        title: l10n.unitsTitle,
+        count: units.value?.length,
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -130,10 +138,11 @@ class _UnitsScreenState extends ConsumerState<UnitsScreen> {
             data: (items) => items.isEmpty
                 ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l10n.unitsEmpty)))
                 : Column(children: [
-                    for (final u in items)
+                    for (final (n, u) in items.indexed)
                       ListTile(
                         key: Key('unit-${u.id}'),
-                        title: Text(u.name),
+                        tileColor: zebraColor(context, AppArea.units, n),
+                        title: Text(u.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                         subtitle: Text(u.abbreviation),
                         trailing: IconButton(
                           key: Key('unit-delete-${u.id}'),

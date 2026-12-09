@@ -838,6 +838,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shoppingAddItem => 'Add item';
 
   @override
+  String get shoppingToBuyHeader => 'To buy';
+
+  @override
+  String get shoppingBoughtHeader => 'Bought';
+
+  @override
   String get shoppingNoItems => 'Nothing on this list yet.';
 
   @override

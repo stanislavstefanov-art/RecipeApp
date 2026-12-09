@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../core/api/api_exceptions.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/theme/area_style.dart';
+import '../../../core/theme/area_widgets.dart';
 import '../../../core/l10n/error_messages.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../recipes/widgets/edit_dialogs.dart';
@@ -102,15 +104,17 @@ class PeopleScreen extends ConsumerWidget {
     final households = ref.watch(householdsWithPeopleProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.peopleTitle),
+      appBar: AreaAppBar(
+        area: AppArea.people,
+        title: l10n.peopleTitle,
+        count: households.value?.length,
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.go('/')),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: AreaFab(
         key: const Key('new-household-fab'),
-        tooltip: l10n.peopleNewHousehold,
+        area: AppArea.people,
+        label: l10n.peopleNewHousehold,
         onPressed: () => _newHousehold(context, ref),
-        child: const Icon(Icons.add),
       ),
       body: RefreshIndicator(
         onRefresh: () => ref.read(syncControllerProvider.notifier).sync(manual: true),
@@ -129,14 +133,11 @@ class PeopleScreen extends ConsumerWidget {
                 )
               : ListView(physics: const AlwaysScrollableScrollPhysics(), children: [
                   for (final h in items) ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 4, 0),
-                      child: Row(children: [
-                        Expanded(
-                          child: Text(h.household.name,
-                              key: Key('household-${h.household.id}'), style: Theme.of(context).textTheme.titleMedium),
-                        ),
-                        PopupMenuButton<String>(
+                    AreaSectionLabel(
+                        h.household.name,
+                        key: Key('household-${h.household.id}'),
+                        area: AppArea.people,
+                        trailing: PopupMenuButton<String>(
                           key: Key('household-menu-${h.household.id}'),
                           onSelected: (v) => switch (v) {
                             'person' => _addPerson(context, ref, h.household.id),
@@ -149,15 +150,15 @@ class PeopleScreen extends ConsumerWidget {
                             PopupMenuItem(value: 'delete', child: Text(l10n.peopleDeleteHousehold)),
                           ],
                         ),
-                      ]),
                     ),
                     if (h.people.isEmpty)
                       Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(l10n.peopleNoOne)),
-                    for (final p in h.people)
+                    for (final (n, p) in h.people.indexed)
                       ListTile(
                         key: Key('person-${p.id}'),
-                        leading: const Icon(Icons.person_outline),
-                        title: Text(p.name),
+                        tileColor: zebraColor(context, AppArea.people, n),
+                        leading: Icon(Icons.person_outline, color: areaStyles[AppArea.people]!.color),
+                        title: Text(p.name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                         subtitle: _labels(l10n, p).isEmpty ? null : Text(_labels(l10n, p)),
                         onTap: () => _details(context, ref, l10n, p),
                       ),

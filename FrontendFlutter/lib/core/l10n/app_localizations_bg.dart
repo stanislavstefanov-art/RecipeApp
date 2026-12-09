@@ -841,6 +841,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get shoppingAddItem => 'Добави продукт';
 
   @override
+  String get shoppingToBuyHeader => 'За купуване';
+
+  @override
+  String get shoppingBoughtHeader => 'Купено';
+
+  @override
   String get shoppingNoItems => 'В този списък още няма нищо.';
 
   @override

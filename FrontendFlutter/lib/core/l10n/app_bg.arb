@@ -207,6 +207,8 @@
   "shoppingListName": "Име на списъка",
   "shoppingItemsLeft": "{open} от {total} остават",
   "shoppingAddItem": "Добави продукт",
+  "shoppingToBuyHeader": "За купуване",
+  "shoppingBoughtHeader": "Купено",
   "shoppingNoItems": "В този списък още няма нищо.",
   "shoppingRemoveItem": "Премахни",
   "shoppingDeleteList": "Изтрий списъка",
