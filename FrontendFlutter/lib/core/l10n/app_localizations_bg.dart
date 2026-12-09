@@ -1385,10 +1385,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homeNoSpend => 'Нищо похарчено този месец';
 
   @override
-  String get homePeopleHint => 'Кой яде, диети и здравни бележки';
-
-  @override
-  String get homeUnitsHint => 'Ваши мерни единици (нужен е интернет)';
+  String get homeUnitsHint => 'Нужен е интернет';
 
   @override
   String get settingsBrightness => 'Светла или тъмна';
@@ -1401,4 +1398,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settingsBrightnessDark => 'Тъмна';
+
+  @override
+  String get homePeople => 'Хора';
+
+  @override
+  String homePeopleCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n души',
+      one: '1 човек',
+      zero: 'Още никой',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeNothingPlanned => 'Нищо планирано';
 }

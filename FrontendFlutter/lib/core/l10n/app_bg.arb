@@ -453,8 +453,7 @@
   "homeNothingCooked": "Още нищо не е сготвено",
   "homeMonthSpend": "Този месец: {amount}",
   "homeNoSpend": "Нищо похарчено този месец",
-  "homePeopleHint": "Кой яде, диети и здравни бележки",
-  "homeUnitsHint": "Ваши мерни единици (нужен е интернет)",
+  "homeUnitsHint": "Нужен е интернет",
   "@homeRecipesCount": {
     "placeholders": {
       "n": {
@@ -493,5 +492,8 @@
   "settingsBrightness": "Светла или тъмна",
   "settingsBrightnessSystem": "Телефон",
   "settingsBrightnessLight": "Светла",
-  "settingsBrightnessDark": "Тъмна"
+  "settingsBrightnessDark": "Тъмна",
+  "homePeople": "Хора",
+  "homePeopleCount": "{n, plural, =0{Още никой} =1{1 човек} other{{n} души}}",
+  "homeNothingPlanned": "Нищо планирано"
 }

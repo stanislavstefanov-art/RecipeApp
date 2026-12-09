@@ -634,8 +634,7 @@
   "homeNothingCooked": "Nothing cooked yet",
   "homeMonthSpend": "This month: {amount}",
   "homeNoSpend": "Nothing spent this month",
-  "homePeopleHint": "Who eats, diets and health notes",
-  "homeUnitsHint": "Your own units (needs internet)",
+  "homeUnitsHint": "Needs internet",
   "@homeRecipesCount": {
     "placeholders": {
       "n": {
@@ -674,5 +673,15 @@
   "settingsBrightness": "Light or dark",
   "settingsBrightnessSystem": "Phone",
   "settingsBrightnessLight": "Light",
-  "settingsBrightnessDark": "Dark"
+  "settingsBrightnessDark": "Dark",
+  "homePeople": "People",
+  "homePeopleCount": "{n, plural, =0{No one yet} =1{1 person} other{{n} people}}",
+  "homeNothingPlanned": "Nothing planned",
+  "@homePeopleCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

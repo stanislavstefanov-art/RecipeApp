@@ -1380,10 +1380,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoSpend => 'Nothing spent this month';
 
   @override
-  String get homePeopleHint => 'Who eats, diets and health notes';
-
-  @override
-  String get homeUnitsHint => 'Your own units (needs internet)';
+  String get homeUnitsHint => 'Needs internet';
 
   @override
   String get settingsBrightness => 'Light or dark';
@@ -1396,4 +1393,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBrightnessDark => 'Dark';
+
+  @override
+  String get homePeople => 'People';
+
+  @override
+  String homePeopleCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+      zero: 'No one yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeNothingPlanned => 'Nothing planned';
 }

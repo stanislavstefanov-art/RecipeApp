@@ -2228,16 +2228,10 @@ abstract class AppLocalizations {
   /// **'Nothing spent this month'**
   String get homeNoSpend;
 
-  /// No description provided for @homePeopleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who eats, diets and health notes'**
-  String get homePeopleHint;
-
   /// No description provided for @homeUnitsHint.
   ///
   /// In en, this message translates to:
-  /// **'Your own units (needs internet)'**
+  /// **'Needs internet'**
   String get homeUnitsHint;
 
   /// No description provided for @settingsBrightness.
@@ -2263,6 +2257,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get settingsBrightnessDark;
+
+  /// No description provided for @homePeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get homePeople;
+
+  /// No description provided for @homePeopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No one yet} =1{1 person} other{{n} people}}'**
+  String homePeopleCount(int n);
+
+  /// No description provided for @homeNothingPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get homeNothingPlanned;
 }
 
 class _AppLocalizationsDelegate

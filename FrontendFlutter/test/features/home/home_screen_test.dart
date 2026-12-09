@@ -121,6 +121,7 @@ void main() {
         ...h.overrides,
         homeSummaryProvider.overrideWithValue(summary),
         todayMealsProvider.overrideWith((ref) => Stream.value(today)),
+        homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
       ]);
     }
 
@@ -129,7 +130,7 @@ void main() {
             (t.widget as Text).data ?? '',
         ].join(' | ');
 
-    testWidgets('the four daily cards and the rows show what is on the phone', (tester) async {
+    testWidgets('the plate quarters and the boxes under it show what is on the phone, with the date', (tester) async {
       await open(tester,
           summary: const HomeSummary(
             recipes: 42,
@@ -141,13 +142,14 @@ void main() {
             monthSpend: MoneyTotal(31250, 'BGN'),
           ));
 
+      expect(find.text('Tuesday, December 8'), findsOneWidget);
       expect(text(const Key('home-recipes')), 'Recipes | 42 recipes');
       expect(text(const Key('home-plans')), 'Meal plans | 1 plan');
       expect(text(const Key('home-shopping')), 'Shopping | 7 items to buy');
       expect(text(const Key('home-cooked')), 'Cooked | Most: Banitsa');
       expect(text(const Key('home-expenses')), contains('This month: 312.50 BGN'));
-      expect(text(const Key('home-people')), contains('5'));
-      expect(find.byKey(const Key('today-card')), findsNothing);
+      expect(text(const Key('home-people')), 'People | 5 people');
+      expect(text(const Key('home-units')), 'Measurement units | Needs internet');
       await unmountAll(tester);
     });
 
@@ -159,21 +161,41 @@ void main() {
       expect(text(const Key('home-shopping')), contains('Nothing left to buy'));
       expect(text(const Key('home-cooked')), contains('Nothing cooked yet'));
       expect(text(const Key('home-expenses')), contains('Nothing spent this month'));
+      expect(text(const Key('home-people')), contains('No one yet'));
       await unmountAll(tester);
     });
 
-    testWidgets('today: each planned meal has Cook, which opens cooking mode; missing recipes cannot be cooked',
-        (tester) async {
-      await open(tester, summary: const HomeSummary(toBuy: 3), today: [
+    testWidgets('nothing planned today: the middle of the plate says so and opens the meal plans', (tester) async {
+      await open(tester);
+
+      expect(find.text('Nothing planned'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('plate-cook')));
+      await tester.pumpAndSettle();
+      expect(find.text('at /plans'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
+    testWidgets('one meal today: Cook in the middle of the plate goes straight into cooking mode', (tester) async {
+      await open(tester, today: [PlannedMeal(entry: _entry('e2', 'r1', 'Bean soup', 3), recipeHere: true)]);
+
+      expect(find.text('Bean soup'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('plate-cook')));
+      await tester.pumpAndSettle();
+      expect(find.text('at /recipes/r1/cook'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
+    testWidgets('several meals today: Cook asks which; a recipe not on the phone cannot be cooked', (tester) async {
+      await open(tester, today: [
         PlannedMeal(entry: _entry('e1', 'r-missing', 'Oats', 1), recipeHere: false),
         PlannedMeal(entry: _entry('e2', 'r1', 'Bean soup', 3), recipeHere: true),
       ]);
 
-      expect(find.byKey(const Key('today-card')), findsOneWidget);
-      expect(find.text('Bean soup'), findsOneWidget);
+      expect(find.text('Bean soup +1'), findsOneWidget, reason: 'the plate names a meal that can be cooked');
+      await tester.tap(find.byKey(const Key('plate-cook')));
+      await tester.pumpAndSettle();
       expect(find.text('Dinner'), findsOneWidget);
       expect(tester.widget<ButtonStyleButton>(find.byKey(const Key('today-cook-e1'))).onPressed, isNull);
-      expect(find.byKey(const Key('today-to-buy')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('today-cook-e2')));
       await tester.pumpAndSettle();
@@ -254,10 +276,12 @@ void main() {
       await unmountAll(tester);
     });
 
-    testWidgets('fits a 360 dp phone without overflow', (tester) async {
+    testWidgets('fits a 360 dp phone without overflow, also with larger text', (tester) async {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
         homeSummaryProvider.overrideWithValue(

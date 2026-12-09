@@ -1,16 +1,16 @@
 # FL-17 Home screen
 
-Status: built and verified 2026-12-08 (517 Flutter tests, `flutter analyze` clean). Flutter only, no backend change.
+Status: built and verified 2026-12-09 (521 Flutter tests, `flutter analyze` clean). Flutter only, no backend change.
 
 ## Why
-Expenses, people, units and cooking stats were reachable only through Settings, and the recipe list carried icon buttons for plans, shopping and Settings. A home screen gives every area its own entry. The design combines SportActivityTracker (big tinted cards) and HealthJournal (rows with a live hint).
+Expenses, people, units and cooking stats were reachable only through Settings, and the recipe list carried icon buttons for plans, shopping and Settings. A home screen gives every area its own entry. The first version combined SportActivityTracker cards with HealthJournal rows; the owner then asked for something braver and picked the Plate.
 
 ## What
 - `/` is the start screen. Every area is nested under it (`/recipes`, `/plans`, `/shopping`, `/expenses`, `/people`, `/cooking-stats`, `/units`, `/conflicts`, `/settings`), so the system back button returns home.
-- **Today card** (only when a meal is planned today): each meal with a Cook button into cooking mode (disabled when the recipe is not on the phone), and a link to the shopping lists with the number of items left to buy.
-- **Four cards:** Recipes, Meal plans, Shopping, Cooked (to cooking stats).
-- **Rows:** Expenses (this month's total), People and households (count), Measurement units.
-- One fixed colour and icon per area (`core/theme/area_style.dart`), the same in light and dark and in every colour theme.
+- **Layout "Plate"** (owner's pick, 2026-12-09, from four concepts on a design canvas): today's date, then one round plate cut into four coloured quarters: Recipes, Meal plans, Shopping, Cooked (to cooking stats), each with a live line ("42 recipes", "7 items to buy", "Most: Banitsa").
+- **Cook in the middle of the plate:** one meal planned today opens cooking mode directly; several open a sheet to choose (a recipe not on the phone cannot be cooked); none says "Nothing planned" and opens the meal plans.
+- **Three boxes under the plate:** Expenses (this month's total), People (count), Measurement units (needs internet). The sync status line is at the bottom.
+- One fixed colour and icon per area (`core/theme/area_style.dart`), the same in light and dark and in every colour theme, deep enough for white text (4.5:1).
 - New recipe and import live only on the recipes screen, and suggest a plan only on the meal plans screen (owner's call, 2026-12-08): the home screen does not repeat them.
 - Light or dark: a sun/moon button on the home bar flips it, and Settings has Phone / Light / Dark (`settings.themeMode`, default follows the phone). It is separate from the colour theme.
 - Settings lost the four area tiles and the recipe list lost the plans, shopping and Settings buttons.
@@ -22,4 +22,4 @@ Expenses, people, units and cooking stats were reachable only through Settings, 
 - Today's date comes from `homeClockProvider` so tests can pin it.
 
 ## Tests
-`test/features/home/home_screen_test.dart`: month total (one month, none, mixed currencies), meals on a day (only that day, breakfast first, recipe present or not), the cards and rows, empty phone wording, the Today card and its Cook button, every entry opens its route and back returns home, no overflow at 360 dp in Bulgarian. The cooking-stats entry test moved off Settings.
+`test/features/home/home_screen_test.dart`: month total (one month, none, mixed currencies), meals on a day (only that day, breakfast first, recipe present or not), the quarters and boxes, the date, empty phone wording, the Cook button with no, one and several meals, every entry opens its route and back returns home, no overflow at 360 dp in Bulgarian with 1.3x text. The cooking-stats entry test moved off Settings.
