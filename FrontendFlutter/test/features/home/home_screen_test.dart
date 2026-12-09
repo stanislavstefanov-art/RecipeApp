@@ -165,6 +165,17 @@ void main() {
       await unmountAll(tester);
     });
 
+    testWidgets('a corner takes no taps on its cut-away part: the plate under it gets them', (tester) async {
+      await open(tester);
+
+      // 800 x 2400 view: the body is 800 wide and 2344 high under the 56 px bar, so the plate's centre is at (400, 1228)
+      // on screen. This point lies in the top-right corner's box but inside the plate's top-right quarter.
+      await tester.tapAt(const Offset(520, 1128));
+      await tester.pumpAndSettle();
+      expect(find.text('at /plans'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
     testWidgets('nothing planned today: the middle of the plate says so and opens the meal plans', (tester) async {
       await open(tester);
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,8 +13,9 @@ import '../../meal_plans/data/meal_plan_repository.dart';
 import '../providers/home_providers.dart';
 import '../widgets/plate.dart';
 
-/// The first screen (FL-17, "Plate"): today's date, the four daily areas as the quarters of one round plate with today's
-/// Cook button in the middle, then a box for each less frequent area. Settings and light/dark are in the title bar.
+/// The first screen (FL-17, "Plate"): the four daily areas as the quarters of one round plate in the middle of the
+/// screen, today's Cook button at its centre, and the less frequent areas filling three corners around it (the date and
+/// sync status take the fourth). Settings and light/dark are in the title bar.
 /// Everything here comes from the phone's database, so the screen never waits on the network.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -49,87 +52,99 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          Text(
-            '${date[0].toUpperCase()}${date.substring(1)}',
-            key: const Key('home-date'),
-            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 16),
-          HomePlate(
-            quarters: [
-              PlateQuarter(
-                key: const Key('home-recipes'),
-                style: areaStyles[AppArea.recipes]!,
-                label: l10n.recipesTitle,
-                line: l10n.homeRecipesCount(summary.recipes),
-                onTap: () => open('/recipes'),
-              ),
-              PlateQuarter(
-                key: const Key('home-plans'),
-                style: areaStyles[AppArea.plans]!,
-                label: l10n.plansTitle,
-                line: l10n.homePlansCount(summary.plans),
-                onTap: () => open('/plans'),
-              ),
-              PlateQuarter(
-                key: const Key('home-shopping'),
-                style: areaStyles[AppArea.shopping]!,
-                label: l10n.homeShopping,
-                line: summary.toBuy > 0 ? l10n.homeToBuy(summary.toBuy) : l10n.homeAllBought,
-                onTap: () => open('/shopping'),
-              ),
-              PlateQuarter(
-                key: const Key('home-cooked'),
-                style: areaStyles[AppArea.cooked]!,
-                label: l10n.homeCooked,
-                line: summary.mostCooked == null ? l10n.homeNothingCooked : l10n.homeMostCooked(summary.mostCooked!),
-                onTap: () => open('/cooking-stats'),
-              ),
-            ],
-            centre: PlateCookButton(meals: today),
-          ),
-          const SizedBox(height: 24),
-          IntrinsicHeight(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(
-                child: AreaBox(
-                  key: const Key('home-expenses'),
-                  style: areaStyles[AppArea.expenses]!,
-                  label: l10n.expensesTitle,
-                  hint: spend == null
-                      ? l10n.homeNoSpend
-                      : l10n.homeMonthSpend('${money.format(spend.cents / 100)} ${spend.currency}'),
-                  onTap: () => open('/expenses'),
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final plate = math.min(width - 32, 400.0);
+          final cut = plate / 2 + 12;
+          // Room for the corner words above and below the plate; a shorter screen scrolls a little instead.
+          final height = math.max(constraints.maxHeight, 2 * cut + 220);
+          final centre = Offset(width / 2, height / 2);
+          final quarters = [
+            PlateQuarter(
+              key: const Key('home-recipes'),
+              style: areaStyles[AppArea.recipes]!,
+              label: l10n.recipesTitle,
+              line: l10n.homeRecipesCount(summary.recipes),
+              onTap: () => open('/recipes'),
+            ),
+            PlateQuarter(
+              key: const Key('home-plans'),
+              style: areaStyles[AppArea.plans]!,
+              label: l10n.plansTitle,
+              line: l10n.homePlansCount(summary.plans),
+              onTap: () => open('/plans'),
+            ),
+            PlateQuarter(
+              key: const Key('home-shopping'),
+              style: areaStyles[AppArea.shopping]!,
+              label: l10n.homeShopping,
+              line: summary.toBuy > 0 ? l10n.homeToBuy(summary.toBuy) : l10n.homeAllBought,
+              onTap: () => open('/shopping'),
+            ),
+            PlateQuarter(
+              key: const Key('home-cooked'),
+              style: areaStyles[AppArea.cooked]!,
+              label: l10n.homeCooked,
+              line: summary.mostCooked == null ? l10n.homeNothingCooked : l10n.homeMostCooked(summary.mostCooked!),
+              onTap: () => open('/cooking-stats'),
+            ),
+          ];
+          PlateCorner corner(CornerSide side, Rect area, AppArea a, String key, String label, String hint, String route) =>
+              PlateCorner(
+                side: side,
+                area: area,
+                cutCentre: centre,
+                cutRadius: cut,
+                style: areaStyles[a]!,
+                label: label,
+                hint: hint,
+                labelKey: Key(key),
+                onTap: () => open(route),
+              );
+          return SingleChildScrollView(
+            child: SizedBox(
+              width: width,
+              height: height,
+              child: Stack(children: [
+                corner(CornerSide.topRight, Rect.fromLTRB(width / 2 + 10, 0, width, centre.dy - 10), AppArea.expenses,
+                    'home-expenses', l10n.expensesTitle,
+                    spend == null
+                        ? l10n.homeNoSpend
+                        : l10n.homeMonthSpend('${money.format(spend.cents / 100)} ${spend.currency}'),
+                    '/expenses'),
+                corner(CornerSide.bottomLeft, Rect.fromLTRB(0, centre.dy + 10, width / 2 - 10, height), AppArea.people,
+                    'home-people', l10n.homePeople, l10n.homePeopleCount(summary.people), '/people'),
+                corner(CornerSide.bottomRight, Rect.fromLTRB(width / 2 + 10, centre.dy + 10, width, height),
+                    AppArea.units, 'home-units', l10n.unitsTitle, l10n.homeUnitsHint, '/units'),
+                Positioned(
+                  left: 0,
+                  top: 8,
+                  width: width / 2,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        '${date[0].toUpperCase()}${date.substring(1)}',
+                        key: const Key('home-date'),
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                    ),
+                    const SyncStatusLine(),
+                  ]),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AreaBox(
-                  key: const Key('home-people'),
-                  style: areaStyles[AppArea.people]!,
-                  label: l10n.homePeople,
-                  hint: l10n.homePeopleCount(summary.people),
-                  onTap: () => open('/people'),
+                Positioned(
+                  left: centre.dx - plate / 2,
+                  top: centre.dy - plate / 2,
+                  width: plate,
+                  height: plate,
+                  child: HomePlate(quarters: quarters, centre: PlateCookButton(meals: today)),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AreaBox(
-                  key: const Key('home-units'),
-                  style: areaStyles[AppArea.units]!,
-                  label: l10n.unitsTitle,
-                  hint: l10n.homeUnitsHint,
-                  onTap: () => open('/units'),
-                ),
-              ),
-            ]),
-          ),
-          const SizedBox(height: 16),
-          const SyncStatusLine(),
-        ],
+              ]),
+            ),
+          );
+        }),
       ),
     );
   }

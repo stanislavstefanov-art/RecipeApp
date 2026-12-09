@@ -231,45 +231,111 @@ class _TodaySheet extends StatelessWidget {
   }
 }
 
-/// A less frequent area under the plate: a tinted box with the area's icon, name and one short line.
-class AreaBox extends StatelessWidget {
-  const AreaBox({super.key, required this.style, required this.label, required this.hint, required this.onTap});
+enum CornerSide { topRight, bottomLeft, bottomRight }
 
+/// A less frequent area filling one corner of the screen (FL-17, "Plate", corners hugging the plate): everything from
+/// the screen's edges up to a curve that runs around the plate with an even gap. The cut-away part is not drawn and
+/// takes no taps, so the plate under it keeps them. Its name and one short line sit in the screen's corner.
+///
+/// Builds a [Positioned], so it must be a direct child of the home screen's [Stack].
+class PlateCorner extends StatelessWidget {
+  const PlateCorner({
+    super.key,
+    required this.side,
+    required this.area,
+    required this.cutCentre,
+    required this.cutRadius,
+    required this.style,
+    required this.label,
+    required this.hint,
+    required this.onTap,
+    this.labelKey,
+  });
+
+  final CornerSide side;
+
+  /// The corner's box and the circle cut out of it, in the parent [Stack]'s coordinates.
+  final Rect area;
+  final Offset cutCentre;
+  final double cutRadius;
   final AreaStyle style;
   final String label;
   final String hint;
   final VoidCallback onTap;
+
+  /// On the words, so tests and screen readers find the area by what it says.
+  final Key? labelKey;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(20));
-    return Material(
-      color: Color.lerp(scheme.surface, style.color, dark ? 0.28 : 0.14),
-      shape: shape,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        customBorder: shape,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    final right = side != CornerSide.bottomLeft;
+    final words = Semantics(
+      button: true,
+      container: true,
+      child: ConstrainedBox(
+        key: labelKey,
+        constraints: BoxConstraints(maxWidth: math.min(area.width - 32, 160)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: right ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          children: [
             Icon(style.icon, size: 22, color: dark ? Color.lerp(style.color, Colors.white, 0.45) : style.color),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(label,
                 maxLines: 2,
+                textAlign: right ? TextAlign.right : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleSmall?.copyWith(fontSize: 15, fontWeight: FontWeight.w700, height: 1.25)),
-            const SizedBox(height: 4),
+            const SizedBox(height: 2),
             Text(hint,
                 maxLines: 2,
+                textAlign: right ? TextAlign.right : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-          ]),
+          ],
+        ),
+      ),
+    );
+    return Positioned.fromRect(
+      rect: area,
+      child: ClipPath(
+        clipper: _CornerClipper(cutCentre - area.topLeft, cutRadius),
+        child: Material(
+          color: Color.lerp(scheme.surface, style.color, dark ? 0.28 : 0.14),
+          child: InkWell(
+            onTap: onTap,
+            child: Stack(children: [
+              Positioned(
+                top: side == CornerSide.topRight ? 16 : null,
+                bottom: side == CornerSide.topRight ? null : 16,
+                left: right ? null : 16,
+                right: right ? 16 : null,
+                child: words,
+              ),
+            ]),
+          ),
         ),
       ),
     );
   }
+}
+
+class _CornerClipper extends CustomClipper<Path> {
+  const _CornerClipper(this.centre, this.radius);
+
+  final Offset centre;
+  final double radius;
+
+  @override
+  Path getClip(Size size) => Path.combine(
+        PathOperation.difference,
+        Path()..addRect(Offset.zero & size),
+        Path()..addOval(Rect.fromCircle(center: centre, radius: radius)),
+      );
+
+  @override
+  bool shouldReclip(_CornerClipper old) => old.centre != centre || old.radius != radius;
 }
