@@ -1328,55 +1328,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homeShopping => 'Пазаруване';
 
   @override
-  String homeRecipesCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n рецепти',
-      one: '1 рецепта',
-      zero: 'Още няма рецепти',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String homePlansCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n менюта',
-      one: '1 меню',
-      zero: 'Още няма менюта',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String homeToBuy(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n продукта за купуване',
-      one: '1 продукт за купуване',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get homeAllBought => 'Всичко е купено';
-
-  @override
-  String get homeNothingCooked => 'Още нищо не е сготвено';
-
-  @override
-  String homeMonthSpend(String amount) {
-    return 'Този месец: $amount';
-  }
-
-  @override
-  String get homeNoSpend => 'Нищо похарчено този месец';
-
-  @override
   String get settingsBrightness => 'Светла или тъмна';
 
   @override
@@ -1392,36 +1343,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homePeople => 'Хора';
 
   @override
-  String homePeopleCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n души',
-      one: '1 човек',
-      zero: 'Още никой',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homeNothingPlanned => 'Нищо планирано';
 
   @override
   String get homeStats => 'Статистика';
-
-  @override
-  String homeToBuyShort(int n) {
-    return '$n за купуване';
-  }
-
-  @override
-  String homeTimesCooked(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n пъти',
-      one: '1 път',
-    );
-    return '$_temp0';
-  }
 }

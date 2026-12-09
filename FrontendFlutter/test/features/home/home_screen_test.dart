@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:recipes_flutter/core/db/app_database.dart';
 import 'package:recipes_flutter/core/l10n/app_localizations.dart';
 import 'package:recipes_flutter/core/settings/settings_providers.dart';
-import 'package:recipes_flutter/features/home/logic/home_summary.dart';
 import 'package:recipes_flutter/features/home/providers/home_providers.dart';
 import 'package:recipes_flutter/features/home/screens/home_screen.dart';
 import 'package:recipes_flutter/features/home/widgets/plate.dart';
@@ -16,17 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/edit_harness.dart';
 import '../../support/recipe_fixtures.dart';
-
-ExpenseRow _expense(String date, int cents, [String currency = 'BGN']) => ExpenseRow(
-      id: '$date-$cents-$currency',
-      amountCents: cents,
-      currency: currency,
-      expenseDate: date,
-      category: 1,
-      description: '',
-      sourceType: 1,
-      createdAt: DateTime.utc(2026),
-    );
 
 MealPlanEntryRow _entry(String id, String recipeId, String name, int mealType) => MealPlanEntryRow(
       id: id,
@@ -42,28 +30,6 @@ MealPlanEntryRow _entry(String id, String recipeId, String name, int mealType) =
     );
 
 void main() {
-  group('monthSpend', () {
-    final now = DateTime(2026, 12, 8);
-
-    test('adds up only this month', () {
-      final total = monthSpend([_expense('2026-12-01', 1050), _expense('2026-12-08', 200), _expense('2026-11-30', 999)], now);
-      expect(total!.cents, 1250);
-      expect(total.currency, 'BGN');
-    });
-
-    test('nothing this month gives null', () {
-      expect(monthSpend([_expense('2026-11-30', 999)], now), isNull);
-      expect(monthSpend(const [], now), isNull);
-    });
-
-    test('with several currencies it shows the one used most, never a mix', () {
-      final total = monthSpend(
-          [_expense('2026-12-01', 100, 'EUR'), _expense('2026-12-02', 300, 'EUR'), _expense('2026-12-03', 5000)], now);
-      expect(total!.currency, 'EUR');
-      expect(total.cents, 400);
-    });
-  });
-
   group('meals on a day', () {
     late EditHarness h;
     late MealPlanRepository plans;
@@ -115,13 +81,12 @@ void main() {
       ),
     ];
 
-    Future<void> open(WidgetTester tester, {HomeSummary summary = const HomeSummary(), List<PlannedMeal> today = const []}) async {
+    Future<void> open(WidgetTester tester, {List<PlannedMeal> today = const []}) async {
       tester.view.physicalSize = const Size(800, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
-        homeSummaryProvider.overrideWithValue(summary),
         todayMealsProvider.overrideWith((ref) => Stream.value(today)),
         homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
       ]);
@@ -132,48 +97,17 @@ void main() {
             (t.widget as Text).data ?? '',
         ].join(' | ');
 
-    testWidgets('the plate quarters and the boxes under it show what is on the phone, with the date', (tester) async {
-      await open(tester,
-          summary: const HomeSummary(
-            recipes: 42,
-            plans: 1,
-            toBuy: 7,
-            timesCooked: 18,
-            people: 5,
-            monthSpend: MoneyTotal(31250, 'BGN'),
-          ));
+    testWidgets('each area is only its icon and name, and the date shows', (tester) async {
+      await open(tester);
 
       expect(find.text('Tuesday, December 8'), findsOneWidget);
-      expect(text(const Key('home-recipes')), 'Recipes | 42 recipes');
-      expect(text(const Key('home-plans')), 'Meal plans | 1 plan');
-      expect(text(const Key('home-shopping')), 'Shopping | 7 to buy');
-      expect(text(const Key('home-cooked')), 'Statistics | 18 times');
-      expect(text(const Key('home-expenses')), contains('This month: 312.50 BGN'));
-      expect(text(const Key('home-people')), 'People | 5 people');
+      expect(text(const Key('home-recipes')), 'Recipes');
+      expect(text(const Key('home-plans')), 'Meal plans');
+      expect(text(const Key('home-shopping')), 'Shopping');
+      expect(text(const Key('home-cooked')), 'Statistics');
+      expect(text(const Key('home-expenses')), 'Expenses');
+      expect(text(const Key('home-people')), 'People');
       expect(text(const Key('home-units')), 'Measurement units');
-      await unmountAll(tester);
-    });
-
-    testWidgets('an empty phone reads plainly, not as zeros', (tester) async {
-      await open(tester);
-
-      expect(text(const Key('home-recipes')), contains('No recipes yet'));
-      expect(text(const Key('home-plans')), contains('No plans yet'));
-      expect(text(const Key('home-shopping')), contains('Nothing left to buy'));
-      expect(text(const Key('home-cooked')), contains('Nothing cooked yet'));
-      expect(text(const Key('home-expenses')), contains('Nothing spent this month'));
-      expect(text(const Key('home-people')), contains('No one yet'));
-      await unmountAll(tester);
-    });
-
-    testWidgets('a corner takes no taps on its cut-away part: the plate under it gets them', (tester) async {
-      await open(tester);
-
-      // 800 x 2400 view: the body is 800 wide and 2344 high under the 56 px bar, so the plate's centre is at (400, 1228)
-      // on screen. This point lies in the top-right corner's box but inside the plate's top-right quarter.
-      await tester.tapAt(const Offset(520, 1128));
-      await tester.pumpAndSettle();
-      expect(find.text('at /plans'), findsOneWidget);
       await unmountAll(tester);
     });
 
@@ -257,7 +191,6 @@ void main() {
       final container = ProviderContainer(overrides: [
         ...h.overrides,
         sharedPreferencesProvider.overrideWithValue(prefs),
-        homeSummaryProvider.overrideWithValue(const HomeSummary()),
         todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
       ]);
       addTearDown(container.dispose);
@@ -294,8 +227,6 @@ void main() {
       addTearDown(tester.view.reset);
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
-        homeSummaryProvider.overrideWithValue(const HomeSummary(
-            recipes: 120, plans: 12, toBuy: 123, timesCooked: 1234)),
         todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
         homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
       ], locale: 'bg');
@@ -318,8 +249,6 @@ void main() {
         addTearDown(tester.view.reset);
         await pumpRouted(tester, routes, '/', [
           ...h.overrides,
-          homeSummaryProvider.overrideWithValue(const HomeSummary(
-              recipes: 128, plans: 12, toBuy: 123, timesCooked: 1234)),
           todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
           homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
         ], locale: 'bg');
@@ -352,8 +281,6 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pumpRouted(tester, routes, '/', [
         ...h.overrides,
-        homeSummaryProvider.overrideWithValue(
-            const HomeSummary(recipes: 120, toBuy: 23, timesCooked: 1234)),
         todayMealsProvider.overrideWith(
             (ref) => Stream.value([PlannedMeal(entry: _entry('e1', 'r1', 'A long dinner name that goes on', 3), recipeHere: true)])),
       ], locale: 'bg');

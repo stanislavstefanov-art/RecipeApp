@@ -2174,48 +2174,6 @@ abstract class AppLocalizations {
   /// **'Shopping'**
   String get homeShopping;
 
-  /// No description provided for @homeRecipesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =0{No recipes yet} =1{1 recipe} other{{n} recipes}}'**
-  String homeRecipesCount(int n);
-
-  /// No description provided for @homePlansCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =0{No plans yet} =1{1 plan} other{{n} plans}}'**
-  String homePlansCount(int n);
-
-  /// No description provided for @homeToBuy.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 item to buy} other{{n} items to buy}}'**
-  String homeToBuy(int n);
-
-  /// No description provided for @homeAllBought.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing left to buy'**
-  String get homeAllBought;
-
-  /// No description provided for @homeNothingCooked.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing cooked yet'**
-  String get homeNothingCooked;
-
-  /// No description provided for @homeMonthSpend.
-  ///
-  /// In en, this message translates to:
-  /// **'This month: {amount}'**
-  String homeMonthSpend(String amount);
-
-  /// No description provided for @homeNoSpend.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing spent this month'**
-  String get homeNoSpend;
-
   /// No description provided for @settingsBrightness.
   ///
   /// In en, this message translates to:
@@ -2246,12 +2204,6 @@ abstract class AppLocalizations {
   /// **'People'**
   String get homePeople;
 
-  /// No description provided for @homePeopleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =0{No one yet} =1{1 person} other{{n} people}}'**
-  String homePeopleCount(int n);
-
   /// No description provided for @homeNothingPlanned.
   ///
   /// In en, this message translates to:
@@ -2263,18 +2215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statistics'**
   String get homeStats;
-
-  /// No description provided for @homeToBuyShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} to buy'**
-  String homeToBuyShort(int n);
-
-  /// No description provided for @homeTimesCooked.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 time} other{{n} times}}'**
-  String homeTimesCooked(int n);
 }
 
 class _AppLocalizationsDelegate

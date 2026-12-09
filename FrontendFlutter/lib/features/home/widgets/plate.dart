@@ -7,14 +7,13 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/area_style.dart';
 import '../../meal_plans/data/meal_plan_repository.dart';
 
-/// One quarter of the plate: a daily area with its name and one short line.
+/// One quarter of the plate: a daily area, shown as its icon and name.
 class PlateQuarter {
-  const PlateQuarter({required this.key, required this.style, required this.label, required this.line, required this.onTap});
+  const PlateQuarter({required this.key, required this.style, required this.label, required this.onTap});
 
   final Key key;
   final AreaStyle style;
   final String label;
-  final String line;
   final VoidCallback onTap;
 }
 
@@ -78,8 +77,7 @@ class _QuarterTile extends StatelessWidget {
       _Corner.bottomRight => BorderRadius.only(bottomRight: r),
     };
     // The words sit between the Cook button and the rim. The band between them is narrow, so every quarter has the
-    // same small block (icon, name, one line that ends in "..." when long) and the home screen test checks that it
-    // clears both.
+    // same small block (icon and name) and the home screen test checks that it clears both.
     final left = corner == _Corner.topLeft || corner == _Corner.bottomLeft;
     final top = corner == _Corner.topLeft || corner == _Corner.topRight;
     final cx = size * (left ? 0.565 : 0.435);
@@ -101,25 +99,20 @@ class _QuarterTile extends StatelessWidget {
             top: cy - h / 2,
             width: w,
             height: h,
-            // A long line is cut with "..." instead of the whole block shrinking to fit it (which made some quarters' text
+            // A long name is cut with "..." instead of the block shrinking to fit it (which made some quarters' text
             // smaller than others'); only a very large text size shrinks it, and then all four alike.
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: SizedBox(
                 width: w,
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(quarter.style.icon, color: Colors.white, size: 26),
-                  const SizedBox(height: 2),
+                  Icon(quarter.style.icon, color: Colors.white, size: 34),
+                  const SizedBox(height: 4),
                   Text(quarter.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
-                  Text(quarter.line,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.2)),
+                      style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
                 ]),
               ),
             ),
@@ -249,7 +242,7 @@ enum CornerSide { topRight, bottomLeft, bottomRight }
 
 /// A less frequent area filling one corner of the screen (FL-17, "Plate", corners hugging the plate): everything from
 /// the screen's edges up to a curve that runs around the plate with an even gap. The cut-away part is not drawn and
-/// takes no taps, so the plate under it keeps them. Its name and one short line sit in the screen's corner.
+/// takes no taps, so the plate under it keeps them. Its icon and name sit in the screen's corner.
 ///
 /// Builds a [Positioned], so it must be a direct child of the home screen's [Stack].
 class PlateCorner extends StatelessWidget {
@@ -261,7 +254,6 @@ class PlateCorner extends StatelessWidget {
     required this.cutRadius,
     required this.style,
     required this.label,
-    this.hint,
     required this.onTap,
     this.labelKey,
   });
@@ -274,8 +266,6 @@ class PlateCorner extends StatelessWidget {
   final double cutRadius;
   final AreaStyle style;
   final String label;
-  /// A second line under the name; none for an area that has nothing to say (Measurement units).
-  final String? hint;
   final VoidCallback onTap;
 
   /// On the words, so tests and screen readers find the area by what it says.
@@ -297,21 +287,13 @@ class PlateCorner extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: right ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
-            Icon(style.icon, size: 22, color: dark ? Color.lerp(style.color, Colors.white, 0.45) : style.color),
+            Icon(style.icon, size: 30, color: dark ? Color.lerp(style.color, Colors.white, 0.45) : style.color),
             const SizedBox(height: 4),
             Text(label,
                 maxLines: 2,
                 textAlign: right ? TextAlign.right : TextAlign.left,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(fontSize: 15, fontWeight: FontWeight.w700, height: 1.25)),
-            if (hint != null) ...[
-              const SizedBox(height: 2),
-              Text(hint!,
-                  maxLines: 2,
-                  textAlign: right ? TextAlign.right : TextAlign.left,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-            ],
+                style: theme.textTheme.titleSmall?.copyWith(fontSize: 16, fontWeight: FontWeight.w700, height: 1.25)),
           ],
         ),
       ),

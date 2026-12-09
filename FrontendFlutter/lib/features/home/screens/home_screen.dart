@@ -15,8 +15,9 @@ import '../widgets/plate.dart';
 
 /// The first screen (FL-17, "Plate"): the four daily areas as the quarters of one round plate in the middle of the
 /// screen, today's Cook button at its centre, and the less frequent areas filling three corners around it (the date and
-/// sync status take the fourth). Settings and light/dark are in the title bar.
-/// Everything here comes from the phone's database, so the screen never waits on the network.
+/// sync status take the fourth). Each area is only its icon and name; the details are on its own screen. Settings and
+/// light/dark are in the title bar. Everything here comes from the phone's database, so the screen never waits on the
+/// network.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -24,12 +25,9 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final summary = ref.watch(homeSummaryProvider);
     final today = ref.watch(todayMealsProvider).value ?? const <PlannedMeal>[];
     final now = ref.watch(homeClockProvider)();
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final spend = summary.monthSpend;
-    final money = NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 2);
     final date = DateFormat.MMMMEEEEd(locale).format(now);
     final dark = theme.brightness == Brightness.dark;
     void open(String route) => context.go(route);
@@ -66,32 +64,28 @@ class HomeScreen extends ConsumerWidget {
               key: const Key('home-recipes'),
               style: areaStyles[AppArea.recipes]!,
               label: l10n.recipesTitle,
-              line: l10n.homeRecipesCount(summary.recipes),
               onTap: () => open('/recipes'),
             ),
             PlateQuarter(
               key: const Key('home-plans'),
               style: areaStyles[AppArea.plans]!,
               label: l10n.plansTitle,
-              line: l10n.homePlansCount(summary.plans),
               onTap: () => open('/plans'),
             ),
             PlateQuarter(
               key: const Key('home-shopping'),
               style: areaStyles[AppArea.shopping]!,
               label: l10n.homeShopping,
-              line: summary.toBuy > 0 ? l10n.homeToBuyShort(summary.toBuy) : l10n.homeAllBought,
               onTap: () => open('/shopping'),
             ),
             PlateQuarter(
               key: const Key('home-cooked'),
               style: areaStyles[AppArea.cooked]!,
               label: l10n.homeStats,
-              line: summary.timesCooked == 0 ? l10n.homeNothingCooked : l10n.homeTimesCooked(summary.timesCooked),
               onTap: () => open('/cooking-stats'),
             ),
           ];
-          PlateCorner corner(CornerSide side, Rect area, AppArea a, String key, String label, String? hint, String route) =>
+          PlateCorner corner(CornerSide side, Rect area, AppArea a, String key, String label, String route) =>
               PlateCorner(
                 side: side,
                 area: area,
@@ -99,7 +93,6 @@ class HomeScreen extends ConsumerWidget {
                 cutRadius: cut,
                 style: areaStyles[a]!,
                 label: label,
-                hint: hint,
                 labelKey: Key(key),
                 onTap: () => open(route),
               );
@@ -109,15 +102,11 @@ class HomeScreen extends ConsumerWidget {
               height: height,
               child: Stack(children: [
                 corner(CornerSide.topRight, Rect.fromLTRB(width / 2 + 10, 0, width, centre.dy - 10), AppArea.expenses,
-                    'home-expenses', l10n.expensesTitle,
-                    spend == null
-                        ? l10n.homeNoSpend
-                        : l10n.homeMonthSpend('${money.format(spend.cents / 100)} ${spend.currency}'),
-                    '/expenses'),
+                    'home-expenses', l10n.expensesTitle, '/expenses'),
                 corner(CornerSide.bottomLeft, Rect.fromLTRB(0, centre.dy + 10, width / 2 - 10, height), AppArea.people,
-                    'home-people', l10n.homePeople, l10n.homePeopleCount(summary.people), '/people'),
+                    'home-people', l10n.homePeople, '/people'),
                 corner(CornerSide.bottomRight, Rect.fromLTRB(width / 2 + 10, centre.dy + 10, width, height),
-                    AppArea.units, 'home-units', l10n.unitsTitle, null, '/units'),
+                    AppArea.units, 'home-units', l10n.unitsTitle, '/units'),
                 Positioned(
                   left: 0,
                   top: 8,

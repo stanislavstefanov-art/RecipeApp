@@ -444,49 +444,11 @@
   "homeToday": "Днес",
   "homeCook": "Готви",
   "homeShopping": "Пазаруване",
-  "homeRecipesCount": "{n, plural, =0{Още няма рецепти} =1{1 рецепта} other{{n} рецепти}}",
-  "homePlansCount": "{n, plural, =0{Още няма менюта} =1{1 меню} other{{n} менюта}}",
-  "homeToBuy": "{n, plural, =1{1 продукт за купуване} other{{n} продукта за купуване}}",
-  "homeAllBought": "Всичко е купено",
-  "homeNothingCooked": "Още нищо не е сготвено",
-  "homeMonthSpend": "Този месец: {amount}",
-  "homeNoSpend": "Нищо похарчено този месец",
-  "@homeRecipesCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "@homePlansCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "@homeToBuy": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "@homeMonthSpend": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "settingsBrightness": "Светла или тъмна",
   "settingsBrightnessSystem": "Телефон",
   "settingsBrightnessLight": "Светла",
   "settingsBrightnessDark": "Тъмна",
   "homePeople": "Хора",
-  "homePeopleCount": "{n, plural, =0{Още никой} =1{1 човек} other{{n} души}}",
   "homeNothingPlanned": "Нищо планирано",
-  "homeStats": "Статистика",
-  "homeToBuyShort": "{n} за купуване",
-  "homeTimesCooked": "{n, plural, =1{1 път} other{{n} пъти}}"
+  "homeStats": "Статистика"
 }

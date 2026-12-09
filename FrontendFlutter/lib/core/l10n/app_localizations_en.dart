@@ -1323,55 +1323,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeShopping => 'Shopping';
 
   @override
-  String homeRecipesCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n recipes',
-      one: '1 recipe',
-      zero: 'No recipes yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String homePlansCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n plans',
-      one: '1 plan',
-      zero: 'No plans yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String homeToBuy(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n items to buy',
-      one: '1 item to buy',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get homeAllBought => 'Nothing left to buy';
-
-  @override
-  String get homeNothingCooked => 'Nothing cooked yet';
-
-  @override
-  String homeMonthSpend(String amount) {
-    return 'This month: $amount';
-  }
-
-  @override
-  String get homeNoSpend => 'Nothing spent this month';
-
-  @override
   String get settingsBrightness => 'Light or dark';
 
   @override
@@ -1387,36 +1338,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePeople => 'People';
 
   @override
-  String homePeopleCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n people',
-      one: '1 person',
-      zero: 'No one yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homeNothingPlanned => 'Nothing planned';
 
   @override
   String get homeStats => 'Statistics';
-
-  @override
-  String homeToBuyShort(int n) {
-    return '$n to buy';
-  }
-
-  @override
-  String homeTimesCooked(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n times',
-      one: '1 time',
-    );
-    return '$_temp0';
-  }
 }
