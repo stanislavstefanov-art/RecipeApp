@@ -82,8 +82,8 @@ class _QuarterTile extends StatelessWidget {
     final top = corner == _Corner.topLeft || corner == _Corner.topRight;
     final cx = size * (left ? 0.52 : 0.48);
     final cy = size * (top ? 0.52 : 0.48);
-    final w = size * 0.56;
-    final h = size * 0.4;
+    final w = size * 0.62;
+    final h = size * 0.6;
     final shape = RoundedRectangleBorder(borderRadius: radius);
     return Material(
       key: quarter.key,
@@ -99,15 +99,27 @@ class _QuarterTile extends StatelessWidget {
             top: cy - h / 2,
             width: w,
             height: h,
+            // The words wrap inside the box instead of the whole block shrinking to fit one long line (which made some
+            // quarters' text smaller than others'); only a very large text size shrinks it, and then all four alike.
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(quarter.style.icon, color: Colors.white, size: 26),
-                const SizedBox(height: 2),
-                Text(quarter.label,
-                    style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
-                Text(quarter.line, style: const TextStyle(color: Colors.white, fontSize: 12)),
-              ]),
+              child: SizedBox(
+                width: w,
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(quarter.style.icon, color: Colors.white, size: 26),
+                  const SizedBox(height: 2),
+                  Text(quarter.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
+                  Text(quarter.line,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.2)),
+                ]),
+              ),
             ),
           ),
         ]),

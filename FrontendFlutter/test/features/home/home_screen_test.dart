@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -145,8 +146,8 @@ void main() {
       expect(find.text('Tuesday, December 8'), findsOneWidget);
       expect(text(const Key('home-recipes')), 'Recipes | 42 recipes');
       expect(text(const Key('home-plans')), 'Meal plans | 1 plan');
-      expect(text(const Key('home-shopping')), 'Shopping | 7 items to buy');
-      expect(text(const Key('home-cooked')), 'Cooked | Most: Banitsa');
+      expect(text(const Key('home-shopping')), 'Shopping | 7 to buy');
+      expect(text(const Key('home-cooked')), 'Statistics | Top: Banitsa');
       expect(text(const Key('home-expenses')), contains('This month: 312.50 BGN'));
       expect(text(const Key('home-people')), 'People | 5 people');
       expect(text(const Key('home-units')), 'Measurement units | Needs internet');
@@ -284,6 +285,29 @@ void main() {
       await tester.tap(find.byKey(const Key('toggle-brightness')));
       await tester.pumpAndSettle();
       expect(container.read(settingsProvider).themeMode, ThemeMode.light);
+      await unmountAll(tester);
+    });
+
+    testWidgets('no plate quarter shrinks its text, even with long Bulgarian lines (they wrap instead)', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await pumpRouted(tester, routes, '/', [
+        ...h.overrides,
+        homeSummaryProvider.overrideWithValue(const HomeSummary(
+            recipes: 120, plans: 12, toBuy: 123, mostCooked: 'Пиле с ориз и зеленчуци на фурна')),
+        todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
+        homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
+      ], locale: 'bg');
+
+      for (final key in ['home-recipes', 'home-plans', 'home-shopping', 'home-cooked']) {
+        final fitted = find.descendant(of: find.byKey(Key(key)), matching: find.byType(FittedBox));
+        final box = tester.renderObject<RenderBox>(fitted);
+        final child = (box as RenderFittedBox).child!;
+        expect(child.size.height, lessThanOrEqualTo(box.size.height + 0.01), reason: '$key shrank its text');
+        expect(child.size.width, lessThanOrEqualTo(box.size.width + 0.01), reason: '$key shrank its text');
+      }
+      expect(find.text('Статистика'), findsOneWidget);
       await unmountAll(tester);
     });
 

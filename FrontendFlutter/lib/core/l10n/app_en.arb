@@ -625,12 +625,11 @@
   "homeToday": "Today",
   "homeCook": "Cook",
   "homeShopping": "Shopping",
-  "homeCooked": "Cooked",
   "homeRecipesCount": "{n, plural, =0{No recipes yet} =1{1 recipe} other{{n} recipes}}",
   "homePlansCount": "{n, plural, =0{No plans yet} =1{1 plan} other{{n} plans}}",
   "homeToBuy": "{n, plural, =1{1 item to buy} other{{n} items to buy}}",
   "homeAllBought": "Nothing left to buy",
-  "homeMostCooked": "Most: {name}",
+  "homeMostCooked": "Top: {name}",
   "homeNothingCooked": "Nothing cooked yet",
   "homeMonthSpend": "This month: {amount}",
   "homeNoSpend": "Nothing spent this month",
@@ -678,6 +677,15 @@
   "homePeopleCount": "{n, plural, =0{No one yet} =1{1 person} other{{n} people}}",
   "homeNothingPlanned": "Nothing planned",
   "@homePeopleCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStats": "Statistics",
+  "homeToBuyShort": "{n} to buy",
+  "@homeToBuyShort": {
     "placeholders": {
       "n": {
         "type": "int"

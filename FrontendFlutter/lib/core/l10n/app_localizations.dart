@@ -2174,12 +2174,6 @@ abstract class AppLocalizations {
   /// **'Shopping'**
   String get homeShopping;
 
-  /// No description provided for @homeCooked.
-  ///
-  /// In en, this message translates to:
-  /// **'Cooked'**
-  String get homeCooked;
-
   /// No description provided for @homeRecipesCount.
   ///
   /// In en, this message translates to:
@@ -2207,7 +2201,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeMostCooked.
   ///
   /// In en, this message translates to:
-  /// **'Most: {name}'**
+  /// **'Top: {name}'**
   String homeMostCooked(String name);
 
   /// No description provided for @homeNothingCooked.
@@ -2275,6 +2269,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing planned'**
   String get homeNothingPlanned;
+
+  /// No description provided for @homeStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get homeStats;
+
+  /// No description provided for @homeToBuyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to buy'**
+  String homeToBuyShort(int n);
 }
 
 class _AppLocalizationsDelegate

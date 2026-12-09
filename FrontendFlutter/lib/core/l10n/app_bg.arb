@@ -444,12 +444,11 @@
   "homeToday": "Днес",
   "homeCook": "Готви",
   "homeShopping": "Пазаруване",
-  "homeCooked": "Сготвено",
   "homeRecipesCount": "{n, plural, =0{Още няма рецепти} =1{1 рецепта} other{{n} рецепти}}",
   "homePlansCount": "{n, plural, =0{Още няма менюта} =1{1 меню} other{{n} менюта}}",
   "homeToBuy": "{n, plural, =1{1 продукт за купуване} other{{n} продукта за купуване}}",
   "homeAllBought": "Всичко е купено",
-  "homeMostCooked": "Най-често: {name}",
+  "homeMostCooked": "Топ: {name}",
   "homeNothingCooked": "Още нищо не е сготвено",
   "homeMonthSpend": "Този месец: {amount}",
   "homeNoSpend": "Нищо похарчено този месец",
@@ -495,5 +494,7 @@
   "settingsBrightnessDark": "Тъмна",
   "homePeople": "Хора",
   "homePeopleCount": "{n, plural, =0{Още никой} =1{1 човек} other{{n} души}}",
-  "homeNothingPlanned": "Нищо планирано"
+  "homeNothingPlanned": "Нищо планирано",
+  "homeStats": "Статистика",
+  "homeToBuyShort": "{n} за купуване"
 }

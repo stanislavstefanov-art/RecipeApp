@@ -1328,9 +1328,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homeShopping => 'Пазаруване';
 
   @override
-  String get homeCooked => 'Сготвено';
-
-  @override
   String homeRecipesCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -1370,7 +1367,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String homeMostCooked(String name) {
-    return 'Най-често: $name';
+    return 'Топ: $name';
   }
 
   @override
@@ -1416,4 +1413,12 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get homeNothingPlanned => 'Нищо планирано';
+
+  @override
+  String get homeStats => 'Статистика';
+
+  @override
+  String homeToBuyShort(int n) {
+    return '$n за купуване';
+  }
 }

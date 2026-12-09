@@ -1323,9 +1323,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeShopping => 'Shopping';
 
   @override
-  String get homeCooked => 'Cooked';
-
-  @override
   String homeRecipesCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -1365,7 +1362,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String homeMostCooked(String name) {
-    return 'Most: $name';
+    return 'Top: $name';
   }
 
   @override
@@ -1411,4 +1408,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNothingPlanned => 'Nothing planned';
+
+  @override
+  String get homeStats => 'Statistics';
+
+  @override
+  String homeToBuyShort(int n) {
+    return '$n to buy';
+  }
 }
