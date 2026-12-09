@@ -630,6 +630,6 @@
   "settingsBrightnessLight": "Light",
   "settingsBrightnessDark": "Dark",
   "homePeople": "People",
-  "homeNothingPlanned": "Nothing planned",
-  "homeStats": "Statistics"
+  "homeStats": "Statistics",
+  "homePickRecipe": "Pick a recipe"
 }

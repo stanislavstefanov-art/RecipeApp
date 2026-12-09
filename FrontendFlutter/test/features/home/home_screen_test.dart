@@ -111,13 +111,14 @@ void main() {
       await unmountAll(tester);
     });
 
-    testWidgets('nothing planned today: the middle of the plate says so and opens the meal plans', (tester) async {
+    testWidgets('nothing planned today: the middle of the plate offers to pick a recipe and opens the recipe list', (tester) async {
       await open(tester);
 
-      expect(find.text('Nothing planned'), findsOneWidget);
+      expect(find.text('Cook'), findsOneWidget);
+      expect(find.text('Pick a recipe'), findsOneWidget);
       await tester.tap(find.byKey(const Key('plate-cook')));
       await tester.pumpAndSettle();
-      expect(find.text('at /plans'), findsOneWidget);
+      expect(find.text('at /recipes'), findsOneWidget);
       await unmountAll(tester);
     });
 

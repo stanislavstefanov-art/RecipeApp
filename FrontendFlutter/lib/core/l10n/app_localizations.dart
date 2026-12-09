@@ -2204,17 +2204,17 @@ abstract class AppLocalizations {
   /// **'People'**
   String get homePeople;
 
-  /// No description provided for @homeNothingPlanned.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing planned'**
-  String get homeNothingPlanned;
-
   /// No description provided for @homeStats.
   ///
   /// In en, this message translates to:
   /// **'Statistics'**
   String get homeStats;
+
+  /// No description provided for @homePickRecipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a recipe'**
+  String get homePickRecipe;
 }
 
 class _AppLocalizationsDelegate

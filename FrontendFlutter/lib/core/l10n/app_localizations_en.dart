@@ -1338,8 +1338,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePeople => 'People';
 
   @override
-  String get homeNothingPlanned => 'Nothing planned';
+  String get homeStats => 'Statistics';
 
   @override
-  String get homeStats => 'Statistics';
+  String get homePickRecipe => 'Pick a recipe';
 }

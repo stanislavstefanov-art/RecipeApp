@@ -1343,8 +1343,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get homePeople => 'Хора';
 
   @override
-  String get homeNothingPlanned => 'Нищо планирано';
+  String get homeStats => 'Статистика';
 
   @override
-  String get homeStats => 'Статистика';
+  String get homePickRecipe => 'Избери рецепта';
 }

@@ -124,7 +124,7 @@ class _QuarterTile extends StatelessWidget {
 }
 
 /// The round button in the middle of the plate. With one meal planned for today it goes straight into cooking mode;
-/// with several it asks which; with none it opens the meal plans.
+/// with several it asks which; with none it says "Pick a recipe" and opens the recipe list.
 class PlateCookButton extends StatelessWidget {
   const PlateCookButton({super.key, required this.meals});
 
@@ -139,12 +139,12 @@ class PlateCookButton extends StatelessWidget {
     final cookable = [for (final m in meals) if (m.recipeHere) m];
     final first = meals.isEmpty ? null : (cookable.isEmpty ? meals.first : cookable.first);
     final name = first == null
-        ? l10n.homeNothingPlanned
+        ? l10n.homePickRecipe
         : (meals.length > 1 ? '${first.entry.recipeName} +${meals.length - 1}' : first.entry.recipeName);
 
     void tap() {
       if (meals.isEmpty) {
-        context.go('/plans');
+        context.go('/recipes');
       } else if (meals.length == 1 && meals.single.recipeHere) {
         context.go('/recipes/${meals.single.entry.recipeId}/cook');
       } else {
@@ -154,7 +154,7 @@ class PlateCookButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: meals.isEmpty ? '${l10n.homeToday}: $name' : '${l10n.homeCook}: $name',
+      label: '${l10n.homeCook}: $name',
       excludeSemantics: true,
       child: Material(
         color: theme.colorScheme.surface,
@@ -170,8 +170,8 @@ class PlateCookButton extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(meals.isEmpty ? Icons.event_available_rounded : Icons.play_arrow_rounded, color: accent, size: 30),
-                Text(meals.isEmpty ? l10n.homeToday : l10n.homeCook,
+                Icon(meals.isEmpty ? Icons.restaurant_menu_rounded : Icons.play_arrow_rounded, color: accent, size: 30),
+                Text(l10n.homeCook,
                     style: TextStyle(color: accent, fontSize: 15, fontWeight: FontWeight.w700)),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 110),
