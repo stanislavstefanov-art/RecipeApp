@@ -77,12 +77,14 @@ class _QuarterTile extends StatelessWidget {
       _Corner.bottomLeft => BorderRadius.only(bottomLeft: r),
       _Corner.bottomRight => BorderRadius.only(bottomRight: r),
     };
-    // The words sit on the quarter's diagonal, clear of the rim and of the Cook button in the middle.
+    // The words sit between the Cook button and the rim. The band between them is narrow, so every quarter has the
+    // same small block (icon, name, one line that ends in "..." when long) and the home screen test checks that it
+    // clears both.
     final left = corner == _Corner.topLeft || corner == _Corner.bottomLeft;
     final top = corner == _Corner.topLeft || corner == _Corner.topRight;
-    final cx = size * (left ? 0.52 : 0.48);
-    final cy = size * (top ? 0.52 : 0.48);
-    final w = size * 0.62;
+    final cx = size * (left ? 0.565 : 0.435);
+    final cy = size * (top ? 0.565 : 0.435);
+    final w = size * 0.52;
     final h = size * 0.6;
     final shape = RoundedRectangleBorder(borderRadius: radius);
     return Material(
@@ -99,8 +101,8 @@ class _QuarterTile extends StatelessWidget {
             top: cy - h / 2,
             width: w,
             height: h,
-            // The words wrap inside the box instead of the whole block shrinking to fit one long line (which made some
-            // quarters' text smaller than others'); only a very large text size shrinks it, and then all four alike.
+            // A long line is cut with "..." instead of the whole block shrinking to fit it (which made some quarters' text
+            // smaller than others'); only a very large text size shrinks it, and then all four alike.
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: SizedBox(
@@ -114,7 +116,7 @@ class _QuarterTile extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
                   Text(quarter.line,
-                      maxLines: 2,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.2)),

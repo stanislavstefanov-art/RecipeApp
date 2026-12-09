@@ -9,6 +9,7 @@ import 'package:recipes_flutter/core/settings/settings_providers.dart';
 import 'package:recipes_flutter/features/home/logic/home_summary.dart';
 import 'package:recipes_flutter/features/home/providers/home_providers.dart';
 import 'package:recipes_flutter/features/home/screens/home_screen.dart';
+import 'package:recipes_flutter/features/home/widgets/plate.dart';
 import 'package:recipes_flutter/features/meal_plans/data/meal_plan_outbox.dart';
 import 'package:recipes_flutter/features/meal_plans/data/meal_plan_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -308,6 +309,39 @@ void main() {
         expect(child.size.width, lessThanOrEqualTo(box.size.width + 0.01), reason: '$key shrank its text');
       }
       expect(find.text('Статистика'), findsOneWidget);
+      await unmountAll(tester);
+    });
+
+    testWidgets('the words of every quarter stay clear of the rim and of the Cook button', (tester) async {
+      for (final width in [360.0, 411.0]) {
+        tester.view.physicalSize = Size(width * 3, 2400);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        await pumpRouted(tester, routes, '/', [
+          ...h.overrides,
+          homeSummaryProvider.overrideWithValue(const HomeSummary(
+              recipes: 128, plans: 12, toBuy: 123, mostCooked: 'Бъркани яйца със сирен и домати')),
+          todayMealsProvider.overrideWith((ref) => Stream.value(const <PlannedMeal>[])),
+          homeClockProvider.overrideWithValue(() => DateTime(2026, 12, 8)),
+        ], locale: 'bg');
+
+        final plate = tester.getRect(find.byType(HomePlate));
+        final centre = plate.center;
+        final rim = plate.width / 2;
+        final cookRadius = tester.getSize(find.byKey(const Key('plate-cook'))).width / 2;
+        for (final key in ['home-recipes', 'home-plans', 'home-shopping', 'home-cooked']) {
+          for (final w in find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text)).evaluate()) {
+            final r = tester.getRect(find.byWidget(w.widget));
+            for (final c in [r.topLeft, r.topRight, r.bottomLeft, r.bottomRight]) {
+              final d = (c - centre).distance;
+              expect(d, lessThan(rim - 6), reason: '$key "${(w.widget as Text).data}" runs into the rim at $width dp');
+            }
+            final nearest = Offset(centre.dx.clamp(r.left, r.right), centre.dy.clamp(r.top, r.bottom));
+            expect((nearest - centre).distance, greaterThan(cookRadius + 2),
+                reason: '$key "${(w.widget as Text).data}" touches the Cook button at $width dp');
+          }
+        }
+      }
       await unmountAll(tester);
     });
 
